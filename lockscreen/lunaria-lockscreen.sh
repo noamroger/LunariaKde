@@ -1,9 +1,12 @@
-# Lunaria lock screen (sourced by Plasma at login, from
+# Lunaria lock screen and panel popups (sourced by Plasma at login, from
 # ~/.config/plasma-workspace/env/).
 #
 # Plasma 6 reads the lock screen from the shell package. This copies that
 # package to ~/.local/share and puts the Lunaria lock screen in place of the
-# stock one. It is rebuilt at every login
+# stock one. In the copy, a floating panel keeps floating popups (a gap above
+# the bar and four round corners) even while a window touches the bar, as in
+# desktop mode; stock Plasma glues them to the bar with square corners.
+# It is rebuilt at every login
 # so it follows Plasma updates, and removed if the Lunaria files are gone.
 # It runs in a subshell: nothing here can stop the session from starting.
 (
@@ -31,5 +34,9 @@
   mkdir -p "${dst%/*}" || exit 0
   cp -RL "$src" "$dst" || { rm -rf "$dst"; exit 0; }
   cp -f "$ours"/*.qml "$dst/contents/lockscreen/"
+  panel="$dst/contents/views/Panel.qml"
+  if [ -f "$panel" ]; then
+    sed -i 's/floatingApplets = (panel\.floatingApplets \&\& !floating)$/floatingApplets = floating || panel.floatingApplets/' "$panel"
+  fi
   touch "$dst/.lunaria"
 )

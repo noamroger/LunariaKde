@@ -301,6 +301,11 @@ def plasma_theme():
         write(f"{base}/{sub}widgets/panel-background.svg", glass(16, op, margins=PANEL_SIDE_MARGINS))
         write(f"{base}/{sub}dialogs/background.svg", glass(22, min(op + 0.04, 1)))
         write(f"{base}/{sub}widgets/tooltip.svg", glass(12, min(op + 0.1, 1), center=20))
+    # Plasma draws popups and tooltips from "solid/" while a window touches
+    # the bar (opaque panel). Same glass as in desktop mode, so the popups keep
+    # their round corners and their look.
+    write(f"{base}/solid/dialogs/background.svg", glass(22, 0.84))
+    write(f"{base}/solid/widgets/tooltip.svg", glass(12, 0.90, center=20))
 
 
 # ----------------------------------------------------------------- Aurorae
