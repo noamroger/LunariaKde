@@ -46,6 +46,7 @@ GlassCard {
         anchors.margins: Kirigami.Units.smallSpacing
         spacing: Kirigami.Units.smallSpacing * 2
 
+        Item { Layout.fillHeight: true }
         Row2 {
             Layout.fillWidth: true
             icon: card.networkIcon
