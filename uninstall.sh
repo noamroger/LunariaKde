@@ -31,8 +31,11 @@ fi
 if [ -z "$BACKUP" ] || [ ! -f "$BACKUP/krunnerrc" ]; then
   kwriteconfig6 --file krunnerrc --group General --key FreeFloating --delete
 fi
-# KRunner gets Alt+Space back from the Index launcher
-if [ -z "$BACKUP" ] || [ ! -f "$BACKUP/kglobalshortcutsrc" ]; then
+# KRunner gets Alt+Space back from the Index launcher (the backup may come
+# from a previous Lunaria install, so check the value itself)
+k_tab=$'\t'
+if [ "$(kreadconfig6 --file kglobalshortcutsrc --group services --group org.kde.krunner.desktop \
+        --key _launch 2>/dev/null)" = "Alt+F2${k_tab}Search" ]; then
   kwriteconfig6 --file kglobalshortcutsrc --group services --group org.kde.krunner.desktop \
     --key _launch --delete
 fi
@@ -42,6 +45,19 @@ rm -f "$CONF/plasma-workspace/env/lunaria-lockscreen.sh"
 rm -rf "$DATA/lunaria-lockscreen"
 SHELLPKG="$DATA/plasma/shells/org.kde.plasma.desktop"
 [ -e "$SHELLPKG/.lunaria" ] && rm -rf "$SHELLPKG"
+
+# Login screen: back to the previous SDDM theme (asks for sudo)
+if [ -d /usr/share/sddm/themes/lunaria ] && command -v sudo >/dev/null; then
+  prev="$(cat "$CONF/lunaria-sddm-previous" 2>/dev/null || true)"
+  echo "Restoring the login screen (sudo may ask for your password)"
+  if [ -n "$prev" ]; then
+    sudo kwriteconfig6 --file /etc/sddm.conf.d/kde_settings.conf --group Theme --key Current "$prev" || true
+  else
+    sudo kwriteconfig6 --file /etc/sddm.conf.d/kde_settings.conf --group Theme --key Current --delete || true
+  fi
+  sudo rm -rf /usr/share/sddm/themes/lunaria || true
+  rm -f "$CONF/lunaria-sddm-previous"
+fi
 
 # Turn the Lunaria effects off and the default ones back on
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_openEnabled false

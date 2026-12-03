@@ -8,6 +8,7 @@
 #   ./install.sh --keep-layout   keep your current panels
 #   ./install.sh --logo NAME     launcher logo: orbit (default), crescent, halo,
 #                                classic, or the path to your own .svg/.png
+#   ./install.sh --no-sddm       keep your login screen (the Lunaria one needs sudo)
 #
 # Your current settings are backed up to ~/.config/lunaria-backup-<date>/
 # and ./uninstall.sh restores them.
@@ -22,6 +23,7 @@ PACKAGES=1
 DOWNLOAD=1
 RESET_LAYOUT=1
 LOGO=orbit
+SDDM=1
 while [ $# -gt 0 ]; do
   arg="$1"; shift
   case "$arg" in
@@ -32,7 +34,8 @@ while [ $# -gt 0 ]; do
     --no-packages) PACKAGES=0 ;;
     --no-download) DOWNLOAD=0 ;;
     --keep-layout) RESET_LAYOUT=0 ;;
-    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    --no-sddm) SDDM=0 ;;
+    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -320,6 +323,35 @@ cp -f "$HERE/lockscreen/lunaria-lockscreen.sh" "$CONF/plasma-workspace/env/"
 k --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
 k --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General \
   --key Image "file://$DATA/wallpapers/$LOCK"
+
+# Login screen (SDDM): installed system-wide, so it needs sudo. The previous
+# theme is kept in ~/.config/lunaria-sddm-previous for uninstall.sh.
+SDDM_THEMES=/usr/share/sddm/themes
+if [ "$SDDM" = 1 ] && [ "$PACKAGES" = 1 ] && { have sddm || [ -d /usr/share/sddm ]; } && have sudo; then
+  say "Login screen (SDDM): sudo may ask for your password…"
+  SDDM_CONF=/etc/sddm.conf.d/kde_settings.conf
+  tmp="$(mktemp -d)"
+  cp -r "$HERE/sddm/lunaria" "$tmp/lunaria"
+  cp "$DATA/wallpapers/$LOCK/contents/images/3840x2160.png" "$tmp/lunaria/background.png" 2>/dev/null \
+    || cp "$HERE/wallpapers/$LOCK/contents/images/3840x2160.png" "$tmp/lunaria/background.png" 2>/dev/null || true
+  # the login screen runs as another user: it gets its own copy of the font
+  mkdir -p "$tmp/lunaria/fonts"
+  fc-list "$UI_FONT" file 2>/dev/null | sed 's/: *$//' | grep -vi italic | while IFS= read -r ff; do
+    [ -f "$ff" ] && cp "$ff" "$tmp/lunaria/fonts/"
+  done
+  files="$(cd "$tmp/lunaria" && find fonts -type f \( -iname '*.ttf' -o -iname '*.otf' \) | sort | paste -sd ';' -)"
+  sed -i -e "s/^font=.*/font=$UI_FONT/" -e "s|^fontFiles=.*|fontFiles=$files|" "$tmp/lunaria/theme.conf"
+  prev="$(kreadconfig6 --file "$SDDM_CONF" --group Theme --key Current 2>/dev/null || true)"
+  if sudo sh -c "mkdir -p '$SDDM_THEMES' && rm -rf '$SDDM_THEMES/lunaria' && cp -r '$tmp/lunaria' '$SDDM_THEMES/lunaria' \
+       && chmod -R a+rX '$SDDM_THEMES/lunaria' && mkdir -p /etc/sddm.conf.d" \
+     && sudo kwriteconfig6 --file "$SDDM_CONF" --group Theme --key Current lunaria \
+     && sudo chmod 644 "$SDDM_CONF"; then
+    [ "$prev" = lunaria ] || [ -f "$CONF/lunaria-sddm-previous" ] || printf '%s\n' "$prev" > "$CONF/lunaria-sddm-previous"
+  else
+    warn "The login screen was not changed (sudo refused or failed)."
+  fi
+  rm -rf "$tmp"
+fi
 
 # Plasma 6.5+: automatic light/dark switching between both variants
 k --file kdeglobals --group KDE --key DefaultLightLookAndFeel org.lunaria.desktop
