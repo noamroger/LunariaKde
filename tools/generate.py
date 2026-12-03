@@ -270,6 +270,33 @@ def plasma_theme():
             {"prefix": "shadow", "fill": "#000000", "op": 0.002, "r": 2},
         ], center=center)
 
+    # Text fields (KRunner, launcher, popups): a light glass pill. Plasma draws
+    # the hover and focus frames outside the base, expanded by their own
+    # margins, so they carry a transparent outer band of that width.
+    m = 7
+    ACCENT = PALETTES["light"]["accent"]
+    ring = lambda r, color, op: {"fill": "#FFFFFF", "op": 0, "r": r, "pad": m,
+                                 "border": color, "border_op": op,
+                                 "margins": {"left": m, "right": m, "top": m, "bottom": m}}
+    write(f"{base}/widgets/lineedit.svg", frame_svg([
+        {"prefix": "base", "fill": "#FFFFFF", "op": 0.08, "r": 12,
+         "border": "#FFFFFF", "border_op": 0.10,
+         "margins": {"left": m + 4, "right": m + 4, "top": m, "bottom": m}},
+        dict(ring(12, "#FFFFFF", 0.28), prefix="hover"),
+        dict(ring(12, ACCENT, 0.95), prefix="focus"),
+    ]))
+    # Highlights in lists and grids (KRunner, launcher, desktop icons)
+    vi = {"left": 6, "right": 6, "top": 4, "bottom": 4}
+    write(f"{base}/widgets/viewitem.svg", frame_svg([
+        {"prefix": "normal", "fill": "#FFFFFF", "op": 0.06, "r": 10, "margins": vi},
+        {"prefix": "hover", "fill": "#FFFFFF", "op": 0.12, "r": 10,
+         "border": "#FFFFFF", "border_op": 0.10, "margins": vi},
+        {"prefix": "selected", "fill": ACCENT, "op": 0.55, "r": 10,
+         "border": "#FFFFFF", "border_op": 0.18, "margins": vi},
+        {"prefix": "selected+hover", "fill": ACCENT, "op": 0.70, "r": 10,
+         "border": "#FFFFFF", "border_op": 0.22, "margins": vi},
+    ]))
+
     for sub, op in (("", 0.80), ("translucent/", 0.80), ("opaque/", 1.0)):
         write(f"{base}/{sub}widgets/panel-background.svg", glass(16, op, margins=PANEL_SIDE_MARGINS))
         write(f"{base}/{sub}dialogs/background.svg", glass(22, min(op + 0.04, 1)))
