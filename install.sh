@@ -147,7 +147,7 @@ has_font "$UI_FONT" || UI_FONT="Noto Sans"
 # ------------------------------------------------------------ backup
 BACKUP="$CONF/lunaria-backup-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BACKUP"
-for f in kdeglobals kwinrc plasmarc kscreenlockerrc kcminputrc ksplashrc \
+for f in kdeglobals kwinrc plasmarc kscreenlockerrc kcminputrc ksplashrc krunnerrc \
          plasma-org.kde.plasma.desktop-appletsrc plasmashellrc; do
   [ -f "$CONF/$f" ] && cp -a "$CONF/$f" "$BACKUP/"
 done
@@ -294,6 +294,9 @@ k --file kwinrc --group Effect-blur --key NoiseStrength 2
 k --file kwinrc --group Effect-slide --key HorizontalGap 48
 k --file kwinrc --group Effect-slide --key SlideBackground false
 k --file kdeglobals --group KDE --key AnimationDurationFactor 1
+
+# KRunner (Alt+F2): a floating search box in the middle of the screen
+k --file krunnerrc --group General --key FreeFloating true
 
 # One-key multitasking: tapping Super opens the Overview
 k --file kwinrc --group ModifierOnlyShortcuts --key Meta \

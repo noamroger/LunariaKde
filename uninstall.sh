@@ -27,6 +27,11 @@ else
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
 fi
 
+# KRunner back to its default place, unless the backup had its own setting
+if [ -z "$BACKUP" ] || [ ! -f "$BACKUP/krunnerrc" ]; then
+  kwriteconfig6 --file krunnerrc --group General --key FreeFloating --delete
+fi
+
 # Turn the Lunaria effects off and the default ones back on
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_openEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_minimizeEnabled false
