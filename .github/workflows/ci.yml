@@ -20,8 +20,10 @@ jobs:
 
       - name: Shell scripts
         run: |
-          bash -n install.sh uninstall.sh get.sh set-logo.sh tools/render-wallpapers.sh
-          shellcheck -S warning install.sh uninstall.sh get.sh set-logo.sh tools/render-wallpapers.sh
+          bash -n install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh
+          shellcheck -S warning install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh
+          sh -n lockscreen/lunaria-lockscreen.sh
+          shellcheck -S warning -s sh lockscreen/lunaria-lockscreen.sh
 
       - name: Valid SVG
         run: find . -name '*.svg' -not -path './.git/*' -print0 | xargs -0 -n1 xmllint --noout
@@ -47,6 +49,20 @@ jobs:
           for n in orbit crescent halo classic; do test -f "icons/logos/$n.svg"; done
           for d in kvantum/*/; do n="$(basename "$d")"; test -f "$d/$n.kvconfig" && test -f "$d/$n.svg"; done
           test -f desktoptheme/lunaria/metadata.json
+          for f in desktoptheme/lunaria/widgets/{panel-background,lineedit,viewitem}.svg; do test -f "$f"; done
+          test -f lockscreen/LockScreen.qml && test -f lockscreen/lunaria-lockscreen.sh
+          for f in Main.qml metadata.desktop theme.conf; do test -f "sddm/lunaria/$f"; done
+          grep -q '^    property string clockStyle:' lockscreen/LockScreen.qml
+          grep -q '^clockStyle=' sddm/lunaria/theme.conf
+
+      - name: Lock and login screens share their components
+        run: |
+          for f in Clock.qml RoundButton.qml; do
+            cmp "lockscreen/$f" "sddm/lunaria/$f" || {
+              echo "::error::lockscreen/$f and sddm/lunaria/$f differ: keep them identical."
+              exit 1
+            }
+          done
 
       - name: Generated files up to date
         run: |
