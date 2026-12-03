@@ -277,12 +277,19 @@ def plasma_theme():
 
 
 # ----------------------------------------------------------------- Aurorae
+# Window opacity shared by the decoration and the Kvantum app style
+# (reduce_window_opacity = 100 - 100 * WINDOW_OPACITY): you can make out what
+# is under a window, blurred, without the heavy "glassmorphism" look.
+WINDOW_OPACITY = 0.80
+
+
 def aurorae(key):
     p = PALETTES[key]
     name = "Lunaria" if key == "light" else "LunariaDark"
     base = f"aurorae/{name}"
     pad, r = PAD, 14
-    common = {"fill": p["title_bg"], "op": 1, "border": p["title_border"],
+    # slightly see-through, like the app body (Kvantum reduce_window_opacity)
+    common = {"fill": p["title_bg"], "op": WINDOW_OPACITY, "border": p["title_border"],
               "border_op": p["title_border_op"]}
     frames = [
         dict(common, prefix="decoration", r=r, pad=pad, shadow=p["shadow"]),

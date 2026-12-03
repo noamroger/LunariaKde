@@ -3220,7 +3220,7 @@
      y="359.27"
      width="20"
      height="20"
-     style="fill:#ffffff;fill-opacity:1;opacity:1" />
+     style="fill:#ffffff;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-left"
      transform="rotate(90)"
@@ -3228,7 +3228,7 @@
      y="-307.53"
      width="20"
      height="5"
-     style="fill:#ffffff;fill-opacity:1;opacity:1" />
+     style="fill:#ffffff;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-topleft"
      transform="rotate(90)"
@@ -3236,14 +3236,14 @@
      y="-307.53"
      width="5"
      height="5"
-     style="fill:#ffffff;fill-opacity:1;opacity:1" />
+     style="fill:#ffffff;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-top"
      x="307.53"
      y="354.27"
      width="20"
      height="5"
-     style="fill:#ffffff;fill-opacity:1;opacity:1" />
+     style="fill:#ffffff;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-right"
      transform="rotate(90)"
@@ -3251,7 +3251,7 @@
      y="-332.53"
      width="20"
      height="5"
-     style="fill:#ffffff;fill-opacity:1;opacity:1" />
+     style="fill:#ffffff;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-topright"
      transform="rotate(90)"
@@ -3259,8 +3259,8 @@
      y="-332.53"
      width="5"
      height="5"
-     style="fill:#ffffff;fill-opacity:1;opacity:1" />
-  <g
+     style="fill:#ffffff;fill-opacity:1;opacity:0.55" />
+  <g opacity="0.55"
      id="menubar-normal-bottomleft"
      transform="matrix(1,0,0,0.25,2.5269,225.02)">
     <rect
@@ -3279,7 +3279,7 @@
          id="path1159" />
     </g>
   </g>
-  <g
+  <g opacity="0.55"
      id="menubar-normal-bottomright"
      transform="matrix(1,0,0,0.25,2.5269,225.02)">
     <rect
@@ -3299,7 +3299,7 @@
          id="path1166" />
     </g>
   </g>
-  <g
+  <g opacity="0.55"
      id="menubar-normal-bottom"
      transform="matrix(1,0,0,0.25,2.5269,225.02)">
     <rect
@@ -3323,7 +3323,7 @@
      y="359.27"
      width="20"
      height="20"
-     style="fill:#f4f7fb;fill-opacity:1;opacity:1" />
+     style="fill:#f4f7fb;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-inactive-left"
      transform="rotate(90)"
@@ -3331,7 +3331,7 @@
      y="-342.53"
      width="20"
      height="5"
-     style="fill:#f4f7fb;fill-opacity:1;opacity:1" />
+     style="fill:#f4f7fb;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-inactive-topleft"
      transform="rotate(90)"
@@ -3339,14 +3339,14 @@
      y="-342.53"
      width="5"
      height="5"
-     style="fill:#f4f7fb;fill-opacity:1;opacity:1" />
+     style="fill:#f4f7fb;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-inactive-top"
      x="342.53"
      y="354.27"
      width="20"
      height="5"
-     style="fill:#f4f7fb;fill-opacity:1;opacity:1" />
+     style="fill:#f4f7fb;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-inactive-right"
      transform="rotate(90)"
@@ -3354,7 +3354,7 @@
      y="-367.53"
      width="20"
      height="5"
-     style="fill:#f4f7fb;fill-opacity:1;opacity:1" />
+     style="fill:#f4f7fb;fill-opacity:1;opacity:0.55" />
   <rect
      id="menubar-normal-inactive-topright"
      transform="rotate(90)"
@@ -3362,8 +3362,8 @@
      y="-367.53"
      width="5"
      height="5"
-     style="fill:#f4f7fb;fill-opacity:1;opacity:1" />
-  <g
+     style="fill:#f4f7fb;fill-opacity:1;opacity:0.55" />
+  <g opacity="0.55"
      id="menubar-normal-inactive-bottomleft"
      transform="matrix(1,0,0,0.25,37.527,225.02)">
     <rect
@@ -3382,7 +3382,7 @@
          id="path1184" />
     </g>
   </g>
-  <g
+  <g opacity="0.55"
      id="menubar-normal-inactive-bottomright"
      transform="matrix(1,0,0,0.25,37.527,225.02)">
     <rect
@@ -3402,7 +3402,7 @@
          id="path1191" />
     </g>
   </g>
-  <g
+  <g opacity="0.55"
      id="menubar-normal-inactive-bottom"
      transform="matrix(1,0,0,0.25,37.527,225.02)">
     <rect
