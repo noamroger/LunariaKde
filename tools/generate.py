@@ -217,12 +217,25 @@ def frame_svg(frames, center=40):
         parts.append(corner("bottomleft", 0, y + S + center, 270))
         parts.append(hedge("bottom", S, y + S + center, True))
         parts.append(corner("bottomright", S + center, y + S + center, 180))
+        # optional content margins (Plasma "hint-*-margin" elements): the
+        # element's width or height is the margin, whatever the radius
+        for side, m in fr.get("margins", {}).items():
+            w, h = (m, 1) if side in ("left", "right") else (1, m)
+            parts.append(f'<rect id="{pid("hint-" + side + "-margin")}" x="0" y="{y + W + 2}" '
+                         f'width="{w}" height="{h}" fill="#000000" fill-opacity="0.002"/>')
         y0 += W + 20
 
     css = ('<style type="text/css" id="current-color-scheme">'
            '.ColorScheme-Background{color:#2f3749;}.ColorScheme-Text{color:#f2f5f8;}</style>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{maxw}" height="{y0}" '
             f'viewBox="0 0 {maxw} {y0}">\n{css}\n' + "\n".join(parts) + "\n</svg>\n")
+
+
+# The taskbar's side margins are 8 px narrower than its 16 px radius: the
+# org.lunaria.edgespacer widgets add those 8 px back while the bar floats and
+# drop them when it touches a window, so the logo keeps the same distance to
+# the bar's edge in both states.
+PANEL_SIDE_MARGINS = {"left": 8, "right": 8}
 
 
 def plasma_theme():
@@ -246,10 +259,11 @@ def plasma_theme():
           "[ContrastEffect]\nenabled=true\ncontrast=0.8\nintensity=0.9\nsaturation=1.7\n\n"
           "[BlurBehindEffect]\nenabled=true\n\n[AdaptiveTransparency]\nenabled=true\n")
 
-    def glass(r, op, center=40, border_op=0.09):
+    def glass(r, op, center=40, border_op=0.09, margins=None):
         return frame_svg([
             {"prefix": "", "fill": "theme", "op": op, "r": r,
-             "border": "#FFFFFF", "border_op": border_op if op < 1 else 0},
+             "border": "#FFFFFF", "border_op": border_op if op < 1 else 0,
+             "margins": margins or {}},
             {"prefix": "mask", "fill": "#000000", "op": 1, "r": r},
             # an (almost) empty shadow: otherwise Breeze's shadow is used and
             # shows as a grey band under popups that touch the taskbar
@@ -257,7 +271,7 @@ def plasma_theme():
         ], center=center)
 
     for sub, op in (("", 0.80), ("translucent/", 0.80), ("opaque/", 1.0)):
-        write(f"{base}/{sub}widgets/panel-background.svg", glass(16, op))
+        write(f"{base}/{sub}widgets/panel-background.svg", glass(16, op, margins=PANEL_SIDE_MARGINS))
         write(f"{base}/{sub}dialogs/background.svg", glass(22, min(op + 0.04, 1)))
         write(f"{base}/{sub}widgets/tooltip.svg", glass(12, min(op + 0.1, 1), center=20))
 

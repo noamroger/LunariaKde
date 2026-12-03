@@ -26,6 +26,12 @@ bar.floating = true;
 bar.hiding = "none";
 try { bar.lengthMode = "fill"; } catch (e) {}
 
+// keeps the first and last items centred in the bar's rounded ends,
+// floating or docked
+if (has("org.lunaria.edgespacer")) {
+    bar.addWidget("org.lunaria.edgespacer");
+}
+
 var launcher = bar.addWidget("org.kde.plasma.kickoff");
 launcher.currentConfigGroup = ["General"];
 launcher.writeConfig("icon", "lunaria-start");
@@ -77,3 +83,7 @@ clock.writeConfig("dateDisplayFormat", "BesideTime");
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd d");
 clock.writeConfig("use24hFormat", "2");
+
+if (has("org.lunaria.edgespacer")) {
+    bar.addWidget("org.lunaria.edgespacer");
+}

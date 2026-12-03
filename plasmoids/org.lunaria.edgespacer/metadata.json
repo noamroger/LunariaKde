@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "Windows and Tasks",
+        "Description": "Invisible spacer that keeps the first and last taskbar items at the same distance from the bar's edge, whether the bar floats or touches the screen edges",
+        "Icon": "distribute-horizontal-x",
+        "Id": "org.lunaria.edgespacer",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria Edge Spacer",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
