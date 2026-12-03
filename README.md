@@ -39,20 +39,27 @@ Un thème complet qui reprend le style de LunariaOS (tel qu'on le voit dans les 
 curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | bash
 ```
 
-Version sombre :
+Un menu s'ouvre :
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | bash -s -- --dark
+```
+  ◐  Lunaria pour KDE Plasma 6
+
+  1) Installer (version claire)
+  2) Installer (version sombre)
+  3) Désinstaller
+  4) Quitter
 ```
 
-Puis **déconnecte-toi et reconnecte-toi**.
+Après l'installation, **déconnecte-toi et reconnecte-toi**.
 
-La commande détecte ta distribution (Debian/Ubuntu, Fedora, Arch, openSUSE), installe ce qui manque (`curl`, `git`, polices Inter et JetBrains Mono), télécharge la [dernière release](https://github.com/noamroger/LunariaKde/releases/latest) et lance l'installation. `sudo` te demandera ton mot de passe pour les paquets. Ne lance pas la commande en root.
+Pour installer, la commande détecte ta distribution (Debian/Ubuntu, Fedora, Arch, openSUSE), installe ce qui manque (`curl`, `git`, polices Inter et JetBrains Mono), télécharge la [dernière release](https://github.com/noamroger/LunariaKde/releases/latest) et lance l'installation. `sudo` te demandera ton mot de passe pour les paquets. Ne lance pas la commande en root.
 
-Options (à mettre après `bash -s --`) :
+Pour sauter le menu, ajoute des options après `bash -s --`, par exemple `... | bash -s -- --install --dark` :
 
 | Option | Effet |
 |---|---|
+| `--install` | installe directement |
+| `--uninstall` | désinstalle directement |
 | `--dark` | version sombre |
 | `--no-packages` | n'installe aucun paquet (pas de `sudo`) |
 | `--no-download` | ne télécharge ni icônes, ni curseur, ni police, ni widget |
@@ -84,16 +91,18 @@ Avant tout changement, ta config est sauvegardée dans `~/.config/lunaria-backup
 
 ## Désinstaller
 
+Relance la commande d'installation et choisis **3) Désinstaller**, ou directement :
+
 ```bash
-~/.local/share/lunaria-kde/uninstall.sh
+curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | bash -s -- --uninstall
 ```
 
-(ou `./uninstall.sh` dans le dossier de l'archive si tu as installé à la main). Restaure ta dernière sauvegarde, remet Breeze et supprime les fichiers Lunaria. Déconnecte-toi ensuite.
+Si tu as installé à la main, lance `./uninstall.sh` dans le dossier de l'archive. La désinstallation restaure ta dernière sauvegarde, remet Breeze et supprime les fichiers Lunaria. Déconnecte-toi ensuite.
 
 ## Contenu du dépôt
 
 ```
-get.sh                          installation en une ligne (télécharge la dernière release)
+get.sh                          menu installer / désinstaller en une ligne
 install.sh / uninstall.sh       installation et retour arrière
 color-schemes/                  LunariaLight.colors, LunariaDark.colors
 desktoptheme/lunaria/           style Plasma : barre, popups, infobulles en verre ardoise
