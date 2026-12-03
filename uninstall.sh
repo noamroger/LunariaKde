@@ -31,6 +31,11 @@ fi
 if [ -z "$BACKUP" ] || [ ! -f "$BACKUP/krunnerrc" ]; then
   kwriteconfig6 --file krunnerrc --group General --key FreeFloating --delete
 fi
+# KRunner gets Alt+Space back from the Index launcher
+if [ -z "$BACKUP" ] || [ ! -f "$BACKUP/kglobalshortcutsrc" ]; then
+  kwriteconfig6 --file kglobalshortcutsrc --group services --group org.kde.krunner.desktop \
+    --key _launch --delete
+fi
 
 # Turn the Lunaria effects off and the default ones back on
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_openEnabled false

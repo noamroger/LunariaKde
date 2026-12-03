@@ -147,7 +147,7 @@ has_font "$UI_FONT" || UI_FONT="Noto Sans"
 # ------------------------------------------------------------ backup
 BACKUP="$CONF/lunaria-backup-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BACKUP"
-for f in kdeglobals kwinrc plasmarc kscreenlockerrc kcminputrc ksplashrc krunnerrc \
+for f in kdeglobals kwinrc plasmarc kscreenlockerrc kcminputrc ksplashrc krunnerrc kglobalshortcutsrc \
          plasma-org.kde.plasma.desktop-appletsrc plasmashellrc; do
   [ -f "$CONF/$f" ] && cp -a "$CONF/$f" "$BACKUP/"
 done
@@ -231,6 +231,12 @@ if [ "$RESET_LAYOUT" = 1 ] && [ "$NEW_WIDGETS" = 1 ] && pgrep -u "$(id -u)" -x p
   done
   sleep 2
 fi
+
+# Alt+Space opens Index Search (the Lunaria launcher): KRunner keeps Alt+F2
+# and the Search key. Applied at the next login.
+k_tab=$'\t'
+kwriteconfig6 --file kglobalshortcutsrc --group services --group org.kde.krunner.desktop \
+  --key _launch "Alt+F2${k_tab}Search"
 
 say "Applying the global theme ($LNF)…"
 if [ "$RESET_LAYOUT" = 1 ]; then
