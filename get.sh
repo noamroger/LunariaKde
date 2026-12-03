@@ -5,7 +5,7 @@
 #
 # Without options a menu opens: install (light or dark), uninstall, quit.
 # Skip the menu with options after "bash -s --":
-#   ... | bash -s -- --install [--dark] [--no-packages] [--keep-layout]
+#   ... | bash -s -- --install [--dark] [--logo crescent] [--no-packages] [--keep-layout]
 #   ... | bash -s -- --uninstall
 # Choose what to install:
 #   (default)          latest release, built from the main branch

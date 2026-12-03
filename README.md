@@ -54,10 +54,24 @@ curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | 
 | `--no-packages` | do not install any package (no `sudo`) |
 | `--no-download` | do not download icons, cursor, font or widget |
 | `--keep-layout` | keep your current panels |
+| `--logo NAME` | launcher logo: `orbit` (default), `crescent`, `halo`, `classic`, or a path to your own `.svg`/`.png` |
 
 `--dev` and `--version` also work with the menu: `... | bash -s -- --dev` opens the menu with "Source: dev branch".
 
 Before changing anything, your settings are backed up to `~/.config/lunaria-backup-<date>/`.
+
+Your pinned taskbar apps are kept when you reinstall or update Lunaria, and also across an uninstall followed by a new install.
+
+### Change the launcher logo
+
+Pick one of the built-in logos, or use your own image (SVG or PNG), at any time:
+
+```bash
+~/.local/share/lunaria-kde/set-logo.sh crescent
+~/.local/share/lunaria-kde/set-logo.sh ~/Pictures/my-logo.svg
+```
+
+Plasma restarts on its own so the new logo shows right away. Running the script without an argument lists the built-in logos. You can also choose it at install time with `--logo`.
 
 ### Requirements
 
@@ -82,30 +96,30 @@ Before changing anything, your settings are backed up to `~/.config/lunaria-back
 | Vivid blue accent | `#2F7BF5` everywhere (selections, buttons, links, focus) |
 | Window buttons: dash, filled rounded square, cross, in black | Same glyphs, monochrome, grey pill on hover, red for close |
 | One floating bar at the bottom, dark slate glass | **lunaria** Plasma style (`#2F3749` at 80 %, strong blur, 16 px radius) |
-| Bar: logo, separator, apps on the left; music, tray, date and time on the right | Layout installed as is (launcher, separator, pinned apps, spacer, music widget, system tray, "Thu 3 13:23" clock) |
+| Bar: logo, separator, apps on the left; music, tray, date and time on the right | Layout installed as is (launcher, separator, pinned apps, spacer, Activity Bar pills, system tray, "Thu 3 13:23" clock) |
+| Activity Bar: a music pill (cover and title) and a wifi/battery pill; the music pill opens a glass player tinted with the cover's colors | **Lunaria Activity Bar** widget (included): same pills, a player card tinted with the album color (seek bar, previous/play/next), and a status card with shortcuts to the network, Bluetooth, sound and battery settings |
 | Launcher and notifications in dark glass | Same slate glass for every popup |
-| Smooth springy animations | **Lunaria Open** effect (zoom with a slight bounce, rise and fade) and **Lunaria Minimize** effect (the window dives into its taskbar icon and bounces back), plus sliding desktops and fading popups |
+| Bold animations with real frosted glass | **Lunaria Open** effect: the window rises from below as a blurred, milky, see-through glass pane and the glass clears with a bounce. **Lunaria Minimize** effect: the window frosts over and dives into its taskbar icon, then springs back. Popups of the Activity Bar fade in from blurred to sharp. Desktops slide, popups fade |
 | Colorful glossy icons | **WhiteSur** icon pack (the closest match), Papirus as fallback |
 | Rounded white cursor with a black outline | **Bibata Modern Ice** |
 | Rounded geometric font | **DM Sans** (Inter as fallback) |
 | Day and night wallpapers | Original **Halo**, **Halo Night**, **Clouds**, **Clouds Night** and **Glass** wallpapers (4K) |
-| Activity Bar (media pill) | **Plasmusic Toolbar** widget (cover art and title) |
 | Index (file search) | KRunner: `Alt+Space`, or type in the launcher |
 | One-key multitasking | Press `Super` alone → Overview |
 | Automatic light/dark | Lunaria during the day, Lunaria Dark at night (Plasma 6.5+) |
 
 ## Finishing touches (5 minutes, optional)
 
-1. **Pills in the bar** (like the wifi/battery and music pills in the videos): right-click the bar › *Add Widgets* › *Get New Widgets* › install **Panel Colorizer**. Add it to the bar, then enable *Widget background* with the maximum radius and a 15 % white border.
-2. **Wallpaper**: right-click the desktop › *Configure Desktop* › pick **Lunaria Halo**, **Lunaria Clouds**, **Lunaria Glass** or a Night version.
-3. **Effect timings**: *System Settings › Window Management › Desktop Effects* lists **Lunaria window open/close** and **Lunaria minimize**.
+1. **Wallpaper**: right-click the desktop › *Configure Desktop* › pick **Lunaria Halo**, **Lunaria Clouds**, **Lunaria Glass** or a Night version.
+2. **Effect timings**: *System Settings › Window Management › Desktop Effects* lists **Lunaria window open/close** and **Lunaria minimize**.
 
 ## Known limits
 
 - **App content** (Dolphin, System Settings…) keeps the structure of KDE apps. The theme changes colors, roundness, fonts and animations, not the window layouts shown in the LunariaOS mockups.
 - **Lock screen**: it gets the Clouds wallpaper, but the clock stays centered (LunariaOS shows it at the top left).
 - **Launcher**: Kickoff has no category pills ("Productivity", "Games"…). It has search, favorites and categories in a list.
-- **Animations** need a working GPU compositor. On a virtual machine without 3D acceleration KWin turns them off.
+- **Animations** need a working GPU compositor. On a virtual machine without 3D acceleration KWin turns them off. Without OpenGL shaders, the windows still zoom and fade but without the frosted glass.
+- **Activity Bar**: the timer pill and the "Connected to phone" pill of the videos are not reproduced yet. The network part needs Plasma's network applet (`plasma-nm`, installed with Plasma on most distributions).
 
 ## Uninstall
 
@@ -126,10 +140,12 @@ color-schemes/                  LunariaLight.colors, LunariaDark.colors
 desktoptheme/lunaria/           Plasma style: bar, popups, tooltips in slate glass
 aurorae/Lunaria, LunariaDark/   light and dark window decorations
 kvantum/KvLunaria, ...Dark/     app style (based on KvLibadwaita)
-kwin-effects/lunaria_*/         window open/close and minimize animations
+kwin-effects/lunaria_*/         window open/close and minimize animations (+ frosted glass shader)
+plasmoids/org.lunaria.activitybar/  Activity Bar widget (music and status pills)
+set-logo.sh                     change the launcher logo
 look-and-feel/org.lunaria.*     light and dark global themes + bar layout
 wallpapers/Lunaria*/            4K wallpapers
-icons/lunaria-start.svg         launcher icon (half moon)
+icons/logos/                    built-in launcher logos (orbit, crescent, halo, classic)
 tools/generate.py               regenerates everything from the palette (colors at the top of the file)
 tools/render-wallpapers.sh      renders tools/wallpaper-src/*.svg to 4K PNG
 docs/                           screenshots
@@ -145,6 +161,6 @@ docs/                           screenshots
 ## Credits
 
 - KvLunaria is a recolor of [KvLibadwaita](https://github.com/GabePoel/KvLibadwaita) by GabePoel (GPL-3.0, see `kvantum/LICENSE-KvLibadwaita`).
-- Downloaded at install time: [WhiteSur icons](https://github.com/vinceliuice/WhiteSur-icon-theme), [Bibata cursor](https://github.com/ful1e5/Bibata_Cursor), [DM Sans](https://fonts.google.com/specimen/DM+Sans), [Plasmusic Toolbar](https://github.com/ccatterina/plasmusic-toolbar).
+- Downloaded at install time: [WhiteSur icons](https://github.com/vinceliuice/WhiteSur-icon-theme), [Bibata cursor](https://github.com/ful1e5/Bibata_Cursor), [DM Sans](https://fonts.google.com/specimen/DM+Sans), [Plasmusic Toolbar](https://github.com/ccatterina/plasmusic-toolbar) (fallback music widget).
 
 This theme is not affiliated with LunariaOS or the Dimension Team.

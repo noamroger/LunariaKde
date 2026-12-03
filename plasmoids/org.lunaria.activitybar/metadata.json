@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "System Information",
+        "Description": "Lunaria Activity Bar: music and status pills for the taskbar, with a glass player tinted by the album cover",
+        "Icon": "media-playback-start",
+        "Id": "org.lunaria.activitybar",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria Activity Bar",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

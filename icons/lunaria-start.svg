@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<circle cx="32" cy="32" r="22" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-<path d="M32 10 A22 22 0 0 0 32 54 Z" fill="#FFFFFF"/>
-<circle cx="44" cy="22" r="3.2" fill="#8EC1FF"/>
+<defs>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DEFF"/></linearGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8EC1FF" stop-opacity="0.2"/><stop offset="0.55" stop-color="#8EC1FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<mask id="c"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="24" r="17" fill="#000"/></mask>
+</defs>
+<circle cx="30" cy="34" r="21" fill="url(#m)" mask="url(#c)"/>
+<ellipse cx="32" cy="32" rx="29" ry="9" fill="none" stroke="url(#o)" stroke-width="3" transform="rotate(-24 32 32)"/>
+<circle cx="56.5" cy="21.5" r="4.6" fill="#2F7BF5" stroke="#FFFFFF" stroke-width="2"/>
 </svg>

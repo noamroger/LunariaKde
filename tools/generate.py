@@ -251,6 +251,9 @@ def plasma_theme():
             {"prefix": "", "fill": "theme", "op": op, "r": r,
              "border": "#FFFFFF", "border_op": border_op if op < 1 else 0},
             {"prefix": "mask", "fill": "#000000", "op": 1, "r": r},
+            # an (almost) empty shadow: otherwise Breeze's shadow is used and
+            # shows as a grey band under popups that touch the taskbar
+            {"prefix": "shadow", "fill": "#000000", "op": 0.002, "r": 2},
         ], center=center)
 
     for sub, op in (("", 0.80), ("translucent/", 0.80), ("opaque/", 1.0)):
@@ -334,15 +337,53 @@ def aurorae(key):
 
 
 # ------------------------------------------------------------------ icon
-def start_icon():
-    """Launcher icon: a half moon (one half filled, one half outlined),
-    original drawing, white to stand out on the dark taskbar."""
-    write("icons/lunaria-start.svg", '''<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<circle cx="32" cy="32" r="22" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+# Launcher logos (original drawings). They sit on the dark taskbar, so they
+# are mostly white with a blue accent. install.sh --logo <name|file> picks one;
+# the chosen file is copied to the "lunaria-start" icon.
+LOGO_HEAD = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">\n'
+LOGOS = {
+    # Crescent moon crossed by a tilted orbit with a small blue planet
+    "orbit": LOGO_HEAD + '''<defs>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DEFF"/></linearGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8EC1FF" stop-opacity="0.2"/><stop offset="0.55" stop-color="#8EC1FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<mask id="c"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="24" r="17" fill="#000"/></mask>
+</defs>
+<circle cx="30" cy="34" r="21" fill="url(#m)" mask="url(#c)"/>
+<ellipse cx="32" cy="32" rx="29" ry="9" fill="none" stroke="url(#o)" stroke-width="3" transform="rotate(-24 32 32)"/>
+<circle cx="56.5" cy="21.5" r="4.6" fill="#2F7BF5" stroke="#FFFFFF" stroke-width="2"/>
+</svg>
+''',
+    # Thick crescent with a small blue star
+    "crescent": LOGO_HEAD + '''<defs>
+<linearGradient id="m" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B8D4FF"/></linearGradient>
+<mask id="c"><rect width="64" height="64" fill="#fff"/><circle cx="43" cy="22" r="19" fill="#000"/></mask>
+</defs>
+<circle cx="49" cy="15" r="4" fill="#8EC1FF"/>
+<circle cx="30" cy="33" r="25" fill="url(#m)" mask="url(#c)"/>
+</svg>
+''',
+    # Glowing ring, blue to white, with a white moon dot on it
+    "halo": LOGO_HEAD + '''<defs>
+<linearGradient id="r" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2F7BF5"/><stop offset="0.6" stop-color="#8EC1FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+</defs>
+<circle cx="32" cy="32" r="21" fill="none" stroke="url(#r)" stroke-width="7"/>
+<circle cx="47" cy="17" r="7" fill="#FFFFFF"/>
+</svg>
+''',
+    # The 1.x logo: half-filled moon
+    "classic": LOGO_HEAD + '''<circle cx="32" cy="32" r="22" fill="none" stroke="#FFFFFF" stroke-width="4"/>
 <path d="M32 10 A22 22 0 0 0 32 54 Z" fill="#FFFFFF"/>
 <circle cx="44" cy="22" r="3.2" fill="#8EC1FF"/>
 </svg>
-''')
+''',
+}
+DEFAULT_LOGO = "orbit"
+
+
+def start_icon():
+    for name, svg in LOGOS.items():
+        write(f"icons/logos/{name}.svg", svg)
+    write("icons/lunaria-start.svg", LOGOS[DEFAULT_LOGO])
 
 
 # ------------------------------------------------------------ wallpapers

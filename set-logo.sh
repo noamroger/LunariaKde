@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Changes the Lunaria launcher logo (the icon on the left of the taskbar).
+#
+#   ./set-logo.sh orbit|crescent|halo|classic   one of the built-in logos
+#   ./set-logo.sh ~/Pictures/my-logo.svg         your own SVG or PNG
+#
+# After a one-line install this script is in ~/.local/share/lunaria-kde/.
+# Plasma is restarted so the new logo shows right away (add --no-reload to skip).
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+ICONS="$DATA/icons/hicolor"
+
+LOGO="${1:-}"
+RELOAD=1
+[ "${2:-}" = --no-reload ] && RELOAD=0
+if [ -z "$LOGO" ] || [ "$LOGO" = -h ] || [ "$LOGO" = --help ]; then
+  sed -n '2,8p' "$0"
+  printf 'Built-in logos: %s\n' "$(cd "$HERE/icons/logos" && ls ./*.svg | sed 's|^\./||; s|\.svg$||' | tr '\n' ' ')"
+  exit 0
+fi
+
+if [ -f "$HERE/icons/logos/$LOGO.svg" ]; then
+  SRC="$HERE/icons/logos/$LOGO.svg"
+elif [ -f "$LOGO" ]; then
+  SRC="$LOGO"
+else
+  echo "Unknown logo: $LOGO (use a built-in name or an existing .svg/.png file)" >&2
+  exit 1
+fi
+
+rm -f "$ICONS/scalable/apps/lunaria-start.svg" "$ICONS/256x256/apps/lunaria-start.png"
+case "$SRC" in
+  *.svg|*.SVG) mkdir -p "$ICONS/scalable/apps"; cp -f "$SRC" "$ICONS/scalable/apps/lunaria-start.svg" ;;
+  *.png|*.PNG) mkdir -p "$ICONS/256x256/apps"; cp -f "$SRC" "$ICONS/256x256/apps/lunaria-start.png" ;;
+  *) echo "The logo must be an .svg or .png file." >&2; exit 1 ;;
+esac
+command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -f -t "$ICONS" 2>/dev/null || true
+echo "Launcher logo set to: $SRC"
+
+if [ "$RELOAD" = 1 ] && pgrep -x plasmashell >/dev/null; then
+  echo "Restarting Plasma to show it…"
+  if command -v kquitapp6 >/dev/null; then kquitapp6 plasmashell >/dev/null 2>&1 || true; fi
+  if command -v kstart >/dev/null; then kstart plasmashell >/dev/null 2>&1; else (setsid plasmashell >/dev/null 2>&1 &); fi
+fi

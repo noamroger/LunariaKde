@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="44" height="128" viewBox="0 0 44 128">
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="172" viewBox="0 0 44 172">
 <style type="text/css" id="current-color-scheme">.ColorScheme-Background{color:#2f3749;}.ColorScheme-Text{color:#f2f5f8;}</style>
 <g id="topleft">
 <path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
@@ -57,5 +57,34 @@
 <g id="mask-bottomright">
 <path d="M 32 108 A 12 12 0 0 0 44 96 L 32 96 Z" fill="#000000" fill-opacity="1"/>
 <rect x="32" y="96" width="12" height="12" fill="#000000" fill-opacity="0.002"/>
+</g>
+<g id="shadow-topleft">
+<path d="M 2 128 A 2 2 0 0 0 0 130 L 2 130 Z" fill="#000000" fill-opacity="0.002"/>
+<rect x="0" y="128" width="2" height="2" fill="#000000" fill-opacity="0.002"/>
+</g>
+<g id="shadow-top">
+<rect x="2" y="128" width="20" height="2" fill="#000000" fill-opacity="0.002"/>
+</g>
+<g id="shadow-topright">
+<path d="M 22 128 A 2 2 0 0 1 24 130 L 22 130 Z" fill="#000000" fill-opacity="0.002"/>
+<rect x="22" y="128" width="2" height="2" fill="#000000" fill-opacity="0.002"/>
+</g>
+<g id="shadow-left">
+<rect x="0" y="130" width="2" height="20" fill="#000000" fill-opacity="0.002"/>
+</g>
+<rect id="shadow-center" x="2" y="130" width="20" height="20" fill="#000000" fill-opacity="0.002"/>
+<g id="shadow-right">
+<rect x="22" y="130" width="2" height="20" fill="#000000" fill-opacity="0.002"/>
+</g>
+<g id="shadow-bottomleft">
+<path d="M 2 152 A 2 2 0 0 1 0 150 L 2 150 Z" fill="#000000" fill-opacity="0.002"/>
+<rect x="0" y="150" width="2" height="2" fill="#000000" fill-opacity="0.002"/>
+</g>
+<g id="shadow-bottom">
+<rect x="2" y="150" width="20" height="2" fill="#000000" fill-opacity="0.002"/>
+</g>
+<g id="shadow-bottomright">
+<path d="M 22 152 A 2 2 0 0 0 24 150 L 22 150 Z" fill="#000000" fill-opacity="0.002"/>
+<rect x="22" y="150" width="2" height="2" fill="#000000" fill-opacity="0.002"/>
 </g>
 </svg>

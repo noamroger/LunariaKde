@@ -1,0 +1,48 @@
+// A rounded "capsule" in the taskbar, as in the LunariaOS Activity Bar.
+import QtQuick
+import org.kde.kirigami as Kirigami
+
+Rectangle {
+    id: pill
+    property color tint: "transparent"
+    property bool active: false
+    signal clicked()
+    default property alias content: row.data
+
+    implicitWidth: row.implicitWidth + height * 0.9
+    radius: height / 2
+    color: Qt.rgba(1, 1, 1, mouse.containsMouse || active ? 0.13 : 0.05)
+    border.width: 1
+    border.color: tint.a > 0 ? Qt.rgba(tint.r, tint.g, tint.b, 0.55) : Qt.rgba(1, 1, 1, 0.24)
+    Behavior on color { ColorAnimation { duration: 150 } }
+    Behavior on implicitWidth { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+
+    // album tint glowing from the left, like the music pill in the videos
+    Rectangle {
+        anchors.fill: parent
+        radius: parent.radius
+        visible: pill.tint.a > 0
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: Qt.rgba(pill.tint.r, pill.tint.g, pill.tint.b, 0.45) }
+            GradientStop { position: 1; color: Qt.rgba(pill.tint.r, pill.tint.g, pill.tint.b, 0.0) }
+        }
+    }
+
+    Row {
+        id: row
+        anchors.centerIn: parent
+        spacing: Kirigami.Units.smallSpacing * 2
+    }
+
+    scale: mouse.pressed ? 0.94 : 1
+    Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+
+    MouseArea {
+        id: mouse
+        anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        onClicked: pill.clicked()
+    }
+}

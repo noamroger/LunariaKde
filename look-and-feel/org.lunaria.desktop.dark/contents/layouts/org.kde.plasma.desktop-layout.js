@@ -1,7 +1,10 @@
 // Lunaria layout (matched to the LunariaOS videos):
 // a single floating bottom taskbar in slate glass.
 //  left  : launcher (half moon) | pinned and running apps
-//  right : music pill ("Activity Bar") · system tray · date and time
+//  right : Activity Bar pills (music, network/battery) · system tray · date and time
+
+// install.sh fills this in with your previous pinned apps (comma separated)
+var savedLaunchers = "";
 
 var known = (typeof knownWidgetTypes !== "undefined") ? knownWidgetTypes : [];
 function has(id) { return known.indexOf(id) !== -1; }
@@ -18,7 +21,7 @@ for (var i = 0; i < allDesktops.length; i++) {
 // ---------- taskbar
 var bar = new Panel;
 bar.location = "bottom";
-bar.height = Math.round(gridUnit * 2.4);
+bar.height = Math.round(gridUnit * 2.8);
 bar.floating = true;
 bar.hiding = "none";
 try { bar.lengthMode = "fill"; } catch (e) {}
@@ -34,7 +37,7 @@ bar.addWidget("org.kde.plasma.marginsseparator");
 
 var tasks = bar.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
-tasks.writeConfig("launchers", [
+tasks.writeConfig("launchers", savedLaunchers !== "" ? savedLaunchers : [
     "applications:org.kde.discover.desktop",
     "preferred://filemanager",
     "applications:org.kde.konsole.desktop",
@@ -49,14 +52,23 @@ tasks.writeConfig("fill", "false");
 
 bar.addWidget("org.kde.plasma.panelspacer");
 
-// "Activity Bar": album art and title in a pill
-if (has("plasmusic-toolbar")) {
+// "Activity Bar": music pill (cover + title) and network/battery pill
+if (has("org.lunaria.activitybar")) {
+    bar.addWidget("org.lunaria.activitybar");
+} else if (has("plasmusic-toolbar")) {
     bar.addWidget("plasmusic-toolbar");
 } else {
     bar.addWidget("org.kde.plasma.mediacontroller");
 }
 
-bar.addWidget("org.kde.plasma.systemtray");
+// System tray for app icons and notifications; network, battery and media
+// already live in the Activity Bar pills
+var tray = bar.addWidget("org.kde.plasma.systemtray");
+if (has("org.lunaria.activitybar")) {
+    tray.currentConfigGroup = ["General"];
+    tray.writeConfig("hiddenItems", ["org.kde.plasma.networkmanagement",
+        "org.kde.plasma.battery", "org.kde.plasma.mediacontroller"]);
+}
 
 var clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];

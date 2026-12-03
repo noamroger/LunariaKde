@@ -7,6 +7,11 @@ CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 BACKUP=""
 [ -f "$CONF/lunaria-last-backup" ] && BACKUP="$(cat "$CONF/lunaria-last-backup")"
 
+# Remember the pinned taskbar apps so a later reinstall keeps them
+PINS="$(awk -F= '/^\[/{sec=$0} /^launchers=/ && sec ~ /\[Configuration\]\[General\]/ && $2 != "" {sub(/^launchers=/, ""); print; exit}' \
+  "$CONF/plasma-org.kde.plasma.desktop-appletsrc" 2>/dev/null || true)"
+[ -n "$PINS" ] && printf '%s\n' "$PINS" > "$CONF/lunaria-launchers"
+
 plasma-apply-lookandfeel -a org.kde.breeze.desktop >/dev/null 2>&1 || true
 
 if [ -n "$BACKUP" ] && [ -d "$BACKUP" ]; then
@@ -33,6 +38,8 @@ rm -rf "$DATA/plasma/desktoptheme/lunaria" \
        "$DATA/aurorae/themes/Lunaria" "$DATA/aurorae/themes/LunariaDark" \
        "$DATA"/wallpapers/Lunaria* \
        "$DATA"/kwin*/effects/lunaria_* \
+       "$DATA/plasma/plasmoids/org.lunaria.activitybar" \
+       "$DATA/icons/hicolor/256x256/apps/lunaria-start.png" \
        "$CONF/Kvantum/KvLunaria" "$CONF/Kvantum/KvLunariaDark" \
        "$DATA/icons/hicolor/scalable/apps/lunaria-start.svg" \
        "$DATA/color-schemes/LunariaDark.colors" "$DATA/color-schemes/LunariaLight.colors"

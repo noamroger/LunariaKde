@@ -43,7 +43,8 @@ jobs:
         run: |
           mkdir -p dist/lunaria-kde
           cp -r install.sh uninstall.sh README.md VERSION color-schemes desktoptheme \
-                aurorae look-and-feel wallpapers icons kwin-effects kvantum dist/lunaria-kde/
+                set-logo.sh aurorae look-and-feel wallpapers icons kwin-effects kvantum plasmoids \
+                dist/lunaria-kde/
           tar -C dist -czf lunaria-kde.tar.gz lunaria-kde
           sha256sum lunaria-kde.tar.gz > lunaria-kde.tar.gz.sha256
 

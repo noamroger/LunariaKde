@@ -6,6 +6,8 @@
 #   ./install.sh --no-packages   do not use the package manager (no sudo)
 #   ./install.sh --no-download   download nothing (icons, cursor, font, widget)
 #   ./install.sh --keep-layout   keep your current panels
+#   ./install.sh --logo NAME     launcher logo: orbit (default), crescent, halo,
+#                                classic, or the path to your own .svg/.png
 #
 # Your current settings are backed up to ~/.config/lunaria-backup-<date>/
 # and ./uninstall.sh restores them.
@@ -19,14 +21,18 @@ VARIANT=light
 PACKAGES=1
 DOWNLOAD=1
 RESET_LAYOUT=1
-for arg in "$@"; do
+LOGO=orbit
+while [ $# -gt 0 ]; do
+  arg="$1"; shift
   case "$arg" in
+    --logo) LOGO="${1:?--logo needs a name (orbit, crescent, halo, classic) or a file}"; shift ;;
+    --logo=*) LOGO="${arg#--logo=}" ;;
     --dark) VARIANT=dark ;;
     --light) VARIANT=light ;;
     --no-packages) PACKAGES=0 ;;
     --no-download) DOWNLOAD=0 ;;
     --keep-layout) RESET_LAYOUT=0 ;;
-    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -146,6 +152,19 @@ for f in kdeglobals kwinrc plasmarc kscreenlockerrc kcminputrc ksplashrc \
   [ -f "$CONF/$f" ] && cp -a "$CONF/$f" "$BACKUP/"
 done
 [ -d "$CONF/Kvantum" ] && cp -a "$CONF/Kvantum" "$BACKUP/"
+
+# Pinned taskbar apps survive a reinstall: uninstall.sh saves them to
+# lunaria-launchers; when reinstalling over Lunaria, the current pins are used.
+read_launchers() { # first non-empty "launchers=" of a task manager in the panel config
+  awk -F= '/^\[/{sec=$0} /^launchers=/ && sec ~ /\[Configuration\]\[General\]/ && $2 != "" {sub(/^launchers=/, ""); print; exit}' \
+    "$CONF/plasma-org.kde.plasma.desktop-appletsrc" 2>/dev/null
+}
+LAUNCHERS=""
+if [ -s "$CONF/lunaria-launchers" ]; then
+  LAUNCHERS="$(head -1 "$CONF/lunaria-launchers")"
+elif [ -f "$CONF/lunaria-last-backup" ]; then
+  LAUNCHERS="$(read_launchers || true)"
+fi
 echo "$BACKUP" > "$CONF/lunaria-last-backup"
 say "Current settings backed up to $BACKUP"
 
@@ -166,11 +185,25 @@ copy_dirs "$HERE/look-and-feel" "$DATA/plasma/look-and-feel"
 copy_dirs "$HERE/aurorae" "$DATA/aurorae/themes"
 copy_dirs "$HERE/wallpapers" "$DATA/wallpapers"
 copy_dirs "$HERE/kvantum" "$CONF/Kvantum"
+mkdir -p "$DATA/plasma/plasmoids"; copy_dirs "$HERE/plasmoids" "$DATA/plasma/plasmoids"
 # KWin effects: Plasma 6.6+ splits X11 and Wayland data folders, older versions use kwin/
 for k in kwin kwin-wayland kwin-x11; do
   mkdir -p "$DATA/$k/effects"; copy_dirs "$HERE/kwin-effects" "$DATA/$k/effects"
 done
-cp -f "$HERE/icons/lunaria-start.svg" "$DATA/icons/hicolor/scalable/apps/"
+
+# Launcher logo: a built-in name or the user's own file
+"$HERE/set-logo.sh" "$LOGO" --no-reload || warn "Logo '$LOGO' not found: using the default one."
+[ -e "$DATA/icons/hicolor/scalable/apps/lunaria-start.svg" ] || [ -e "$DATA/icons/hicolor/256x256/apps/lunaria-start.png" ] \
+  || cp -f "$HERE/icons/lunaria-start.svg" "$DATA/icons/hicolor/scalable/apps/"
+
+# Keep the pinned apps in the new layout
+if [ -n "$LAUNCHERS" ]; then
+  for js in "$DATA"/plasma/look-and-feel/org.lunaria.desktop*/contents/layouts/org.kde.plasma.desktop-layout.js; do
+    esc="$(printf '%s' "$LAUNCHERS" | sed 's/[\\"&|]/\\&/g')"
+    sed -i "s|^var savedLaunchers = \"\";|var savedLaunchers = \"$esc\";|" "$js"
+  done
+  say "Keeping your pinned taskbar apps."
+fi
 
 # ------------------------------------------------------------ global theme
 if [ "$VARIANT" = dark ]; then

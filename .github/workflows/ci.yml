@@ -20,8 +20,8 @@ jobs:
 
       - name: Shell scripts
         run: |
-          bash -n install.sh uninstall.sh get.sh tools/render-wallpapers.sh
-          shellcheck -S warning install.sh uninstall.sh get.sh tools/render-wallpapers.sh
+          bash -n install.sh uninstall.sh get.sh set-logo.sh tools/render-wallpapers.sh
+          shellcheck -S warning install.sh uninstall.sh get.sh set-logo.sh tools/render-wallpapers.sh
 
       - name: Valid SVG
         run: find . -name '*.svg' -not -path './.git/*' -print0 | xargs -0 -n1 xmllint --noout
@@ -42,6 +42,9 @@ jobs:
           for d in aurorae/*/; do n="$(basename "$d")"; test -f "$d/${n}rc" && test -f "$d/decoration.svg"; done
           for d in wallpapers/*/; do test -f "$d/metadata.json" && ls "$d"/contents/images/*.png > /dev/null; done
           for d in kwin-effects/*/; do test -f "$d/metadata.json" && test -f "$d/contents/code/main.js"; done
+          for d in plasmoids/*/; do test -f "$d/metadata.json" && test -f "$d/contents/ui/main.qml"; done
+          for d in kwin-effects/*/; do test -f "$d/contents/shaders/lunaria_glass.frag" && test -f "$d/contents/shaders/lunaria_glass_core.frag"; done
+          for n in orbit crescent halo classic; do test -f "icons/logos/$n.svg"; done
           for d in kvantum/*/; do n="$(basename "$d")"; test -f "$d/$n.kvconfig" && test -f "$d/$n.svg"; done
           test -f desktoptheme/lunaria/metadata.json
 
