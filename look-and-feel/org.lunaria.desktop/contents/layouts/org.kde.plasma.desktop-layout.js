@@ -32,12 +32,22 @@ if (has("org.lunaria.edgespacer")) {
     bar.addWidget("org.lunaria.edgespacer");
 }
 
-var launcher = bar.addWidget("org.kde.plasma.kickoff");
-launcher.currentConfigGroup = ["General"];
-launcher.writeConfig("icon", "lunaria-start");
-launcher.writeConfig("favoritesDisplay", "0");      // icon grid
-launcher.writeConfig("applicationsDisplay", "0");   // icon grid
-launcher.writeConfig("showActionButtonCaptions", "false");
+// Index launcher (search, category pills, app grid); Alt+Space opens Index
+// Search in the middle of the screen. Kickoff if the widget is missing.
+var launcher;
+if (has("org.lunaria.index")) {
+    launcher = bar.addWidget("org.lunaria.index");
+    launcher.currentConfigGroup = ["General"];
+    launcher.writeConfig("icon", "lunaria-start");
+    launcher.globalShortcut = "Alt+Space";
+} else {
+    launcher = bar.addWidget("org.kde.plasma.kickoff");
+    launcher.currentConfigGroup = ["General"];
+    launcher.writeConfig("icon", "lunaria-start");
+    launcher.writeConfig("favoritesDisplay", "0");      // icon grid
+    launcher.writeConfig("applicationsDisplay", "0");   // icon grid
+    launcher.writeConfig("showActionButtonCaptions", "false");
+}
 
 bar.addWidget("org.kde.plasma.marginsseparator");
 
