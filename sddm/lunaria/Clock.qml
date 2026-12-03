@@ -84,20 +84,13 @@ Item {
             font.pixelSize: clock.size
             font.weight: Font.DemiBold
         }
-        // stacked hours and minutes
+        // stacked hours and minutes, set tight
         Line {
             visible: clock.style === "stacked"
-            text: clock.hours
+            text: clock.hours + "\n" + clock.minutes
             font.pixelSize: Math.round(clock.size * 1.1)
             font.weight: Font.Bold
-            lineHeight: 0.85
-        }
-        Line {
-            visible: clock.style === "stacked"
-            text: clock.minutes
-            font.pixelSize: Math.round(clock.size * 1.1)
-            font.weight: Font.Bold
-            lineHeight: 0.85
+            lineHeight: 0.82
         }
         // the time in words
         Line {
@@ -106,7 +99,6 @@ Item {
                   + clock.minuteWords(clock.now.getMinutes())
             font.pixelSize: Math.round(clock.size * 0.62)
             font.weight: Font.DemiBold
-            lineHeight: 0.95
         }
         // date below (inverted, text)
         Line {

@@ -315,6 +315,11 @@ k --file kwinrc --group ModifierOnlyShortcuts --key Meta \
 # run at each login (plasma-workspace/env) overlays a copy of that package.
 mkdir -p "$DATA/lunaria-lockscreen" "$CONF/plasma-workspace/env"
 cp -f "$HERE"/lockscreen/*.qml "$DATA/lunaria-lockscreen/"
+# clock style chosen with set-clock-style.sh, kept across reinstalls
+CLOCK_STYLE="$(cat "$CONF/lunaria-clock-style" 2>/dev/null || echo classic)"
+case "$CLOCK_STYLE" in classic|inverted|stacked|text|one) ;; *) CLOCK_STYLE=classic ;; esac
+sed -i "s|^    property string clockStyle:.*|    property string clockStyle: \"$CLOCK_STYLE\"|" \
+  "$DATA/lunaria-lockscreen/LockScreen.qml"
 cp -f "$HERE/lockscreen/lunaria-lockscreen.sh" "$CONF/plasma-workspace/env/"
 # shellcheck disable=SC1091
 . "$CONF/plasma-workspace/env/lunaria-lockscreen.sh"
@@ -340,7 +345,8 @@ if [ "$SDDM" = 1 ] && [ "$PACKAGES" = 1 ] && { have sddm || [ -d /usr/share/sddm
     [ -f "$ff" ] && cp "$ff" "$tmp/lunaria/fonts/"
   done
   files="$(cd "$tmp/lunaria" && find fonts -type f \( -iname '*.ttf' -o -iname '*.otf' \) | sort | paste -sd ';' -)"
-  sed -i -e "s/^font=.*/font=$UI_FONT/" -e "s|^fontFiles=.*|fontFiles=$files|" "$tmp/lunaria/theme.conf"
+  sed -i -e "s/^font=.*/font=$UI_FONT/" -e "s|^fontFiles=.*|fontFiles=$files|" \
+    -e "s/^clockStyle=.*/clockStyle=$CLOCK_STYLE/" "$tmp/lunaria/theme.conf"
   prev="$(kreadconfig6 --file "$SDDM_CONF" --group Theme --key Current 2>/dev/null || true)"
   if sudo sh -c "mkdir -p '$SDDM_THEMES' && rm -rf '$SDDM_THEMES/lunaria' && cp -r '$tmp/lunaria' '$SDDM_THEMES/lunaria' \
        && chmod -R a+rX '$SDDM_THEMES/lunaria' && mkdir -p /etc/sddm.conf.d" \
