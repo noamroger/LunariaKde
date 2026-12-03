@@ -185,7 +185,10 @@ copy_dirs "$HERE/look-and-feel" "$DATA/plasma/look-and-feel"
 copy_dirs "$HERE/aurorae" "$DATA/aurorae/themes"
 copy_dirs "$HERE/wallpapers" "$DATA/wallpapers"
 copy_dirs "$HERE/kvantum" "$CONF/Kvantum"
-mkdir -p "$DATA/plasma/plasmoids"; copy_dirs "$HERE/plasmoids" "$DATA/plasma/plasmoids"
+mkdir -p "$DATA/plasma/plasmoids"
+NEW_WIDGETS=0
+for w in "$HERE"/plasmoids/*/; do [ -d "$DATA/plasma/plasmoids/$(basename "$w")" ] || NEW_WIDGETS=1; done
+copy_dirs "$HERE/plasmoids" "$DATA/plasma/plasmoids"
 # KWin effects: Plasma 6.6+ splits X11 and Wayland data folders, older versions use kwin/
 for k in kwin kwin-wayland kwin-x11; do
   mkdir -p "$DATA/$k/effects"; copy_dirs "$HERE/kwin-effects" "$DATA/$k/effects"
@@ -212,6 +215,21 @@ if [ "$VARIANT" = dark ]; then
 else
   LNF=org.lunaria.desktop; SCHEME=LunariaLight; DECO=Lunaria; ICONS=$ICONS_LIGHT
   KVANTUM=KvLunaria; WALL=LunariaHalo; LOCK=LunariaClouds
+fi
+
+# A running Plasma only knows the widgets it found at startup: restart it so the
+# layout script can place the widgets installed above.
+if [ "$RESET_LAYOUT" = 1 ] && [ "$NEW_WIDGETS" = 1 ] && pgrep -u "$(id -u)" -x plasmashell >/dev/null; then
+  say "Restarting Plasma to load the Lunaria widgets…"
+  if have kquitapp6; then kquitapp6 plasmashell >/dev/null 2>&1 || true; else pkill -u "$(id -u)" -x plasmashell || true; fi
+  for _ in $(seq 20); do pgrep -u "$(id -u)" -x plasmashell >/dev/null || break; sleep 0.5; done
+  if have kstart; then kstart plasmashell >/dev/null 2>&1; else (setsid plasmashell >/dev/null 2>&1 &); fi
+  for _ in $(seq 40); do
+    busctl --user status org.kde.plasmashell >/dev/null 2>&1 && break
+    qdbus6 org.kde.plasmashell /PlasmaShell >/dev/null 2>&1 && break
+    sleep 0.5
+  done
+  sleep 2
 fi
 
 say "Applying the global theme ($LNF)…"
