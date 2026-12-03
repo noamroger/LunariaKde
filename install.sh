@@ -308,6 +308,14 @@ k --file krunnerrc --group General --key FreeFloating true
 k --file kwinrc --group ModifierOnlyShortcuts --key Meta \
   "org.kde.kglobalaccel,/component/kwin,org.kde.kglobalaccel.Component,invokeShortcut,Overview"
 
+# Lunaria lock screen: Plasma 6 reads it from the shell package, so a script
+# run at each login (plasma-workspace/env) overlays a copy of that package.
+mkdir -p "$DATA/lunaria-lockscreen" "$CONF/plasma-workspace/env"
+cp -f "$HERE"/lockscreen/*.qml "$DATA/lunaria-lockscreen/"
+cp -f "$HERE/lockscreen/lunaria-lockscreen.sh" "$CONF/plasma-workspace/env/"
+# shellcheck disable=SC1091
+. "$CONF/plasma-workspace/env/lunaria-lockscreen.sh"
+
 # Lock screen with the Clouds wallpaper
 k --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
 k --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General \

@@ -37,6 +37,12 @@ if [ -z "$BACKUP" ] || [ ! -f "$BACKUP/kglobalshortcutsrc" ]; then
     --key _launch --delete
 fi
 
+# Stock lock screen again: drop the shell package copy made at login
+rm -f "$CONF/plasma-workspace/env/lunaria-lockscreen.sh"
+rm -rf "$DATA/lunaria-lockscreen"
+SHELLPKG="$DATA/plasma/shells/org.kde.plasma.desktop"
+[ -e "$SHELLPKG/.lunaria" ] && rm -rf "$SHELLPKG"
+
 # Turn the Lunaria effects off and the default ones back on
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_openEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_minimizeEnabled false
