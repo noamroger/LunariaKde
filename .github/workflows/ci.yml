@@ -15,35 +15,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Outils
+      - name: Tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck libxml2-utils
 
-      - name: Scripts shell
+      - name: Shell scripts
         run: |
-          bash -n install.sh uninstall.sh get.sh
-          shellcheck -S warning install.sh uninstall.sh get.sh
+          bash -n install.sh uninstall.sh get.sh tools/render-wallpapers.sh
+          shellcheck -S warning install.sh uninstall.sh get.sh tools/render-wallpapers.sh
 
-      - name: SVG valides
+      - name: Valid SVG
         run: find . -name '*.svg' -not -path './.git/*' -print0 | xargs -0 -n1 xmllint --noout
 
-      - name: JSON valides
+      - name: Valid JSON
         run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
 
-      - name: Dispositions Plasma (JavaScript)
-        run: for f in look-and-feel/*/contents/layouts/*.js; do node --check "$f"; done
+      - name: JavaScript (Plasma layouts and KWin effects)
+        run: |
+          for f in look-and-feel/*/contents/layouts/*.js kwin-effects/*/contents/code/main.js; do
+            node --check "$f"
+          done
 
-      - name: Structure des paquets
+      - name: Package structure
         run: |
           test -f VERSION
           for d in look-and-feel/*/; do test -f "$d/metadata.json" && test -f "$d/contents/defaults"; done
           for d in aurorae/*/; do n="$(basename "$d")"; test -f "$d/${n}rc" && test -f "$d/decoration.svg"; done
           for d in wallpapers/*/; do test -f "$d/metadata.json" && ls "$d"/contents/images/*.png > /dev/null; done
+          for d in kwin-effects/*/; do test -f "$d/metadata.json" && test -f "$d/contents/code/main.js"; done
+          for d in kvantum/*/; do n="$(basename "$d")"; test -f "$d/$n.kvconfig" && test -f "$d/$n.svg"; done
           test -f desktoptheme/lunaria/metadata.json
 
-      - name: Fichiers générés à jour
+      - name: Generated files up to date
         run: |
           python3 tools/generate.py
           git diff --exit-code -- . ':(exclude)wallpapers/**/*.png' || {
-            echo "::error::Les fichiers générés ne correspondent pas à tools/generate.py. Lance python3 tools/generate.py et commite le résultat."
+            echo "::error::Generated files do not match tools/generate.py. Run python3 tools/generate.py and commit the result."
             exit 1
           }

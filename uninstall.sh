@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Désinstalle Lunaria et restaure la config sauvegardée par install.sh.
+# Removes Lunaria and restores the settings backed up by install.sh.
 set -euo pipefail
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -10,24 +10,36 @@ BACKUP=""
 plasma-apply-lookandfeel -a org.kde.breeze.desktop >/dev/null 2>&1 || true
 
 if [ -n "$BACKUP" ] && [ -d "$BACKUP" ]; then
-  echo "Restauration de $BACKUP"
-  # plasmashell réécrit sa config en quittant : on l'arrête pendant la copie
+  echo "Restoring $BACKUP"
+  # plasmashell rewrites its config when it quits: stop it during the copy
   command -v kquitapp6 >/dev/null && kquitapp6 plasmashell >/dev/null 2>&1 || true
   cp -a "$BACKUP"/. "$CONF/"
   command -v kstart >/dev/null && (kstart plasmashell >/dev/null 2>&1 &) || true
 else
-  echo "Aucune sauvegarde trouvée : retour au thème Breeze par défaut."
+  echo "No backup found: switching back to the default Breeze theme."
+  kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
 fi
+
+# Turn the Lunaria effects off and the default ones back on
+kwriteconfig6 --file kwinrc --group Plugins --key lunaria_openEnabled false
+kwriteconfig6 --file kwinrc --group Plugins --key lunaria_minimizeEnabled false
+kwriteconfig6 --file kwinrc --group Plugins --key scaleEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled true
 
 rm -rf "$DATA/plasma/desktoptheme/lunaria" \
        "$DATA"/plasma/look-and-feel/org.lunaria.desktop* \
        "$DATA/aurorae/themes/Lunaria" "$DATA/aurorae/themes/LunariaDark" \
        "$DATA"/wallpapers/Lunaria* \
+       "$DATA"/kwin*/effects/lunaria_* \
+       "$CONF/Kvantum/KvLunaria" "$CONF/Kvantum/KvLunariaDark" \
        "$DATA/icons/hicolor/scalable/apps/lunaria-start.svg" \
        "$DATA/color-schemes/LunariaDark.colors" "$DATA/color-schemes/LunariaLight.colors"
-# Les icônes WhiteSur, le curseur Bibata et la police DM Sans restent installés
-# (tu peux les garder pour d'autres thèmes). Pour les retirer :
+# WhiteSur icons, the Bibata cursor and the DM Sans font stay installed
+# (other themes can use them). To remove them too:
 #   rm -rf ~/.local/share/icons/WhiteSur* ~/.local/share/icons/Bibata-Modern-Ice ~/.local/share/fonts/DMSans*.ttf
 rm -f "$CONF/lunaria-last-backup"
 
-echo "Lunaria est désinstallé. Déconnecte-toi puis reconnecte-toi pour finir."
+command -v qdbus6 >/dev/null && qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+echo "Lunaria is uninstalled. Log out and back in to finish."

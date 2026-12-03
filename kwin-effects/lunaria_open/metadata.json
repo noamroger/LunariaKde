@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "Window Open/Close Animation",
+        "Description": "Lunaria-style window open and close: zoom with a slight bounce, slide and fade",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-effect-scale",
+        "Id": "lunaria_open",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria window open/close"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

@@ -1,12 +1,12 @@
-// Disposition Lunaria (calée sur les vidéos LunariaOS) :
-// une seule barre flottante en bas, en verre ardoise.
-//  gauche  : lanceur (demi-lune) | applis épinglées et ouvertes
-//  droite  : capsule musique (« Activity Bar ») · zone de notification · date + heure
+// Lunaria layout (matched to the LunariaOS videos):
+// a single floating bottom taskbar in slate glass.
+//  left  : launcher (half moon) | pinned and running apps
+//  right : music pill ("Activity Bar") · system tray · date and time
 
 var known = (typeof knownWidgetTypes !== "undefined") ? knownWidgetTypes : [];
 function has(id) { return known.indexOf(id) !== -1; }
 
-// ---------- fond d'écran
+// ---------- wallpaper
 var allDesktops = desktops();
 for (var i = 0; i < allDesktops.length; i++) {
     var d = allDesktops[i];
@@ -15,7 +15,7 @@ for (var i = 0; i < allDesktops.length; i++) {
     d.writeConfig("Image", "file://" + userDataPath() + "/wallpapers/LunariaHalo");
 }
 
-// ---------- barre du bas
+// ---------- taskbar
 var bar = new Panel;
 bar.location = "bottom";
 bar.height = Math.round(gridUnit * 2.4);
@@ -26,8 +26,8 @@ try { bar.lengthMode = "fill"; } catch (e) {}
 var launcher = bar.addWidget("org.kde.plasma.kickoff");
 launcher.currentConfigGroup = ["General"];
 launcher.writeConfig("icon", "lunaria-start");
-launcher.writeConfig("favoritesDisplay", "0");      // grille d'icônes
-launcher.writeConfig("applicationsDisplay", "0");   // grille d'icônes
+launcher.writeConfig("favoritesDisplay", "0");      // icon grid
+launcher.writeConfig("applicationsDisplay", "0");   // icon grid
 launcher.writeConfig("showActionButtonCaptions", "false");
 
 bar.addWidget("org.kde.plasma.marginsseparator");
@@ -49,7 +49,7 @@ tasks.writeConfig("fill", "false");
 
 bar.addWidget("org.kde.plasma.panelspacer");
 
-// « Activity Bar » : pochette + titre dans une capsule
+// "Activity Bar": album art and title in a pill
 if (has("plasmusic-toolbar")) {
     bar.addWidget("plasmusic-toolbar");
 } else {

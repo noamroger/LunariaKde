@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="24" viewBox="0 0 160 24">
-<g id="active" transform="translate(0,0)" opacity="1"><rect width="28" height="24" fill="none" opacity="0"/>
+<g id="active-center" transform="translate(0,0)" opacity="1"><rect width="28" height="24" fill="none" opacity="0"/>
 <circle cx="9.5" cy="12" r="1.6" fill="#E8EDF3"/><circle cx="14" cy="12" r="1.6" fill="#E8EDF3"/><circle cx="18.5" cy="12" r="1.6" fill="#E8EDF3"/>
 </g>
-<g id="hover" transform="translate(32,0)" opacity="1"><rect width="28" height="24" fill="none" opacity="0"/>
+<g id="hover-center" transform="translate(32,0)" opacity="1"><rect width="28" height="24" fill="none" opacity="0"/>
 <rect x="1" y="0" width="26" height="24" rx="8" fill="#2E3642"/>
 <circle cx="9.5" cy="12" r="1.6" fill="#E8EDF3"/><circle cx="14" cy="12" r="1.6" fill="#E8EDF3"/><circle cx="18.5" cy="12" r="1.6" fill="#E8EDF3"/>
 </g>
-<g id="pressed" transform="translate(64,0)" opacity="0.75"><rect width="28" height="24" fill="none" opacity="0"/>
+<g id="pressed-center" transform="translate(64,0)" opacity="0.75"><rect width="28" height="24" fill="none" opacity="0"/>
 <rect x="1" y="0" width="26" height="24" rx="8" fill="#2E3642"/>
 <circle cx="9.5" cy="12" r="1.6" fill="#E8EDF3"/><circle cx="14" cy="12" r="1.6" fill="#E8EDF3"/><circle cx="18.5" cy="12" r="1.6" fill="#E8EDF3"/>
 </g>
-<g id="inactive" transform="translate(96,0)" opacity="1"><rect width="28" height="24" fill="none" opacity="0"/>
+<g id="inactive-center" transform="translate(96,0)" opacity="1"><rect width="28" height="24" fill="none" opacity="0"/>
 <circle cx="9.5" cy="12" r="1.6" fill="#6B7480"/><circle cx="14" cy="12" r="1.6" fill="#6B7480"/><circle cx="18.5" cy="12" r="1.6" fill="#6B7480"/>
 </g>
-<g id="deactivated" transform="translate(128,0)" opacity="0.4"><rect width="28" height="24" fill="none" opacity="0"/>
+<g id="deactivated-center" transform="translate(128,0)" opacity="0.4"><rect width="28" height="24" fill="none" opacity="0"/>
 <circle cx="9.5" cy="12" r="1.6" fill="#6B7480"/><circle cx="14" cy="12" r="1.6" fill="#6B7480"/><circle cx="18.5" cy="12" r="1.6" fill="#6B7480"/>
 </g>
 </svg>

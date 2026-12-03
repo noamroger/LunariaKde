@@ -1,23 +1,29 @@
 #!/usr/bin/env bash
-# Lunaria pour KDE Plasma 6 : installation / désinstallation en une ligne.
+# Lunaria for KDE Plasma 6: one-line install / uninstall.
 #
 #   curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | bash
 #
-# Sans option, un menu s'ouvre : installer (clair ou sombre), désinstaller, quitter.
-# Pour sauter le menu :
-#   ... | bash -s -- --install [--dark] [--no-packages] [--keep-layout] [--version vX.Y.Z]
+# Without options a menu opens: install (light or dark), uninstall, quit.
+# Skip the menu with options after "bash -s --":
+#   ... | bash -s -- --install [--dark] [--no-packages] [--keep-layout]
 #   ... | bash -s -- --uninstall
+# Choose what to install:
+#   (default)          latest release, built from the main branch
+#   --version vX.Y.Z   a specific release
+#   --dev              the current state of the dev branch (may be unstable)
 set -euo pipefail
 
 REPO="noamroger/LunariaKde"
 VERSION="latest"
+CHANNEL="release"
 ACTION=""
 ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --install) ACTION=install; shift ;;
     --uninstall) ACTION=uninstall; shift ;;
-    --version) VERSION="${2:?--version attend un numéro, ex. v1.0.0}"; shift 2 ;;
+    --dev) CHANNEL="dev"; shift ;;
+    --version) VERSION="${2:?--version needs a release tag, e.g. v1.2.0}"; shift 2 ;;
     *) ARGS+=("$1"); [ -n "$ACTION" ] || ACTION=install; shift ;;
   esac
 done
@@ -26,33 +32,37 @@ say()  { printf '\033[1;34m◐\033[0m %s\n' "$*"; }
 die()  { printf '\033[1;31m✗\033[0m %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
-[ "$(id -u)" -ne 0 ] || die "Lance ce script avec ton utilisateur normal, pas en root (sudo sera demandé si besoin)."
+[ "$(id -u)" -ne 0 ] || die "Run this as your normal user, not as root (sudo is asked for when needed)."
 
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/lunaria-kde"
+SOURCE_LABEL="latest release"
+[ "$VERSION" != latest ] && SOURCE_LABEL="release $VERSION"
+[ "$CHANNEL" = dev ] && SOURCE_LABEL="dev branch"
 
 # ------------------------------------------------------------ menu
-# Avec « curl | bash », l'entrée standard est le script lui-même : on lit le
-# clavier sur /dev/tty.
+# With "curl | bash" standard input is the script itself, so the keyboard is
+# read from /dev/tty.
 if [ -z "$ACTION" ]; then
   if [ -r /dev/tty ] && [ -w /dev/tty ]; then
     INSTALLED=""
-    [ -x "$DEST/uninstall.sh" ] && INSTALLED=" (installé : v$(cat "$DEST/VERSION" 2>/dev/null || echo '?'))"
+    [ -x "$DEST/uninstall.sh" ] && INSTALLED=" (installed: $(cat "$DEST/VERSION" 2>/dev/null || echo '?'))"
     {
-      printf '\n\033[1m  ◐  Lunaria pour KDE Plasma 6\033[0m%s\n\n' "$INSTALLED"
-      printf '  1) Installer (version claire)\n'
-      printf '  2) Installer (version sombre)\n'
-      printf '  3) Désinstaller\n'
-      printf '  4) Quitter\n\n'
+      printf '\n\033[1m  ◐  Lunaria for KDE Plasma 6\033[0m%s\n' "$INSTALLED"
+      printf '     Source: %s\n\n' "$SOURCE_LABEL"
+      printf '  1) Install (light)\n'
+      printf '  2) Install (dark)\n'
+      printf '  3) Uninstall\n'
+      printf '  4) Quit\n\n'
     } > /dev/tty
     while :; do
-      printf '  Ton choix [1-4] : ' > /dev/tty
+      printf '  Your choice [1-4]: ' > /dev/tty
       read -r choice < /dev/tty || choice=4
       case "$choice" in
         1) ACTION=install; break ;;
         2) ACTION=install; ARGS+=(--dark); break ;;
         3) ACTION=uninstall; break ;;
-        4|q|Q) say "Rien n'a été modifié."; exit 0 ;;
-        *) printf '  Choix invalide.\n' > /dev/tty ;;
+        4|q|Q) say "Nothing was changed."; exit 0 ;;
+        *) printf '  Invalid choice.\n' > /dev/tty ;;
       esac
     done
   else
@@ -73,49 +83,59 @@ if [ -r /etc/os-release ]; then
   esac
 fi
 
-download_release() {
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+
+# Downloads the theme into $TMP/lunaria-kde
+fetch_theme() {
   local url
-  if [ "$VERSION" = latest ]; then
+  if [ "$CHANNEL" = dev ]; then
+    url="https://github.com/$REPO/archive/refs/heads/dev.tar.gz"
+  elif [ "$VERSION" = latest ]; then
     url="https://github.com/$REPO/releases/latest/download/lunaria-kde.tar.gz"
   else
     url="https://github.com/$REPO/releases/download/$VERSION/lunaria-kde.tar.gz"
   fi
-  say "Téléchargement de Lunaria ($VERSION)…"
-  curl -fL --progress-bar "$url" -o "$TMP/lunaria-kde.tar.gz" || die "Téléchargement impossible : $url"
-  tar -xzf "$TMP/lunaria-kde.tar.gz" -C "$TMP"
-  [ -x "$TMP/lunaria-kde/install.sh" ] || die "Archive inattendue : install.sh introuvable."
+  say "Downloading Lunaria ($SOURCE_LABEL)…"
+  curl -fL --progress-bar "$url" -o "$TMP/lunaria.tar.gz" || die "Download failed: $url"
+  mkdir -p "$TMP/extract"
+  tar -xzf "$TMP/lunaria.tar.gz" -C "$TMP/extract"
+  local dir
+  dir="$(find "$TMP/extract" -mindepth 1 -maxdepth 1 -type d | head -1)"
+  [ -n "$dir" ] && [ -x "$dir/install.sh" ] || die "Unexpected archive: install.sh not found."
+  mv "$dir" "$TMP/lunaria-kde"
+  if [ "$CHANNEL" = dev ]; then
+    printf 'dev (%s)\n' "$(date +%Y-%m-%d)" > "$TMP/lunaria-kde/VERSION"
+  fi
 }
 
-TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-
-# ------------------------------------------------------------ désinstallation
+# ------------------------------------------------------------ uninstall
 if [ "$ACTION" = uninstall ]; then
   if [ -x "$DEST/uninstall.sh" ]; then
     UNINSTALL="$DEST/uninstall.sh"
   else
-    have curl && have tar || die "curl et tar sont nécessaires."
-    download_release
+    { have curl && have tar; } || die "curl and tar are required."
+    fetch_theme
     UNINSTALL="$TMP/lunaria-kde/uninstall.sh"
   fi
-  say "Désinstallation de Lunaria…"
+  say "Uninstalling Lunaria…"
   "$UNINSTALL"
   rm -rf "$DEST"
   exit 0
 fi
 
-# ------------------------------------------------------------ installation
-say "Distribution détectée : ${PRETTY_NAME:-inconnue} ($DISTRO)"
+# ------------------------------------------------------------ install
+say "Detected distribution: ${PRETTY_NAME:-unknown} ($DISTRO)"
 
 need=()
 for c in curl tar git fc-list; do have "$c" || need+=("$c"); done
 if [ ${#need[@]} -gt 0 ]; then
-  say "Outils manquants : ${need[*]}, installation…"
+  say "Missing tools: ${need[*]}, installing…"
   case "$DISTRO" in
     debian) sudo apt-get update -qq && sudo apt-get install -y curl tar git fontconfig ;;
     fedora) sudo dnf install -y curl tar git fontconfig ;;
     arch)   sudo pacman -S --needed --noconfirm curl tar git fontconfig ;;
     suse)   sudo zypper install -y curl tar git fontconfig ;;
-    *) die "Installe à la main : ${need[*]}" ;;
+    *) die "Please install: ${need[*]}" ;;
   esac
 fi
 
@@ -125,16 +145,16 @@ if ! have plasmashell || ! have kwriteconfig6; then
     fedora) hint="sudo dnf install @kde-desktop-environment" ;;
     arch)   hint="sudo pacman -S plasma-meta" ;;
     suse)   hint="sudo zypper install -t pattern kde_plasma" ;;
-    *)      hint="installe KDE Plasma 6 avec ton gestionnaire de paquets" ;;
+    *)      hint="install KDE Plasma 6 with your package manager" ;;
   esac
-  die "KDE Plasma 6 n'est pas installé. Installe-le d'abord ($hint), connecte-toi à une session Plasma, puis relance cette commande."
+  die "KDE Plasma 6 is not installed. Install it first ($hint), log in to a Plasma session, then run this command again."
 fi
 
-download_release
+fetch_theme
 
-# Copie locale gardée pour pouvoir désinstaller plus tard (même hors ligne)
+# Keep a local copy so it can be uninstalled later, even offline
 rm -rf "$DEST"; cp -r "$TMP/lunaria-kde" "$DEST"
 
-say "Lancement de l'installation…"
+say "Starting the installation…"
 "$DEST/install.sh" ${ARGS[@]+"${ARGS[@]}"}
-say "Pour désinstaller plus tard, relance la même commande et choisis « Désinstaller »."
+say "To uninstall later, run the same command again and choose \"Uninstall\"."

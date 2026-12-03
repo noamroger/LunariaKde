@@ -2,7 +2,7 @@
   "KPlugin": {
     "Id": "lunaria",
     "Name": "Lunaria",
-    "Description": "Barre flottante et popups en verre ardoise, inspirés de LunariaOS",
+    "Description": "Floating taskbar and popups in slate glass, inspired by LunariaOS",
     "Authors": [
       {
         "Name": "Noam"

@@ -3,10 +3,11 @@
   "KPlugin": {
     "Id": "org.lunaria.desktop",
     "Name": "Lunaria",
-    "Description": "Bureau inspiré de LunariaOS : applis claires, barre flottante en verre ardoise, accent bleu",
+    "Description": "LunariaOS-inspired desktop: light apps, floating slate glass taskbar, blue accent",
     "Authors": [
       {
-        "Name": "Noam"
+        "Name": "Noam",
+        "Email": "contact@noamroger.fr"
       }
     ],
     "License": "GPL-2.0-or-later",

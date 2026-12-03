@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Génère les fichiers du thème Lunaria (couleurs, style Plasma, décorations
-de fenêtre Aurorae, icône du lanceur, fonds d'écran) depuis une seule palette.
+"""Generates the Lunaria theme files (color schemes, Plasma style, Aurorae
+window decorations, launcher icon, wallpaper sources) from a single palette.
 
-Style calé sur les vidéos de référence de LunariaOS (dossier lunaria-reference) :
-- applis claires, presque blanches, coins très arrondis, grandes ombres douces ;
-- accent bleu vif ;
-- barre des tâches flottante en bas et popups (lanceur, notifications) en
-  verre ardoise sombre ;
-- boutons de fenêtre monochromes : tiret, carré plein arrondi, croix.
+Style matched to the LunariaOS preview videos:
+- light, almost white apps, very rounded corners, large soft shadows;
+- vivid blue accent;
+- floating bottom taskbar and popups (launcher, notifications) in dark
+  slate glass;
+- monochrome window buttons: dash, filled rounded square, cross.
 
-Usage : python3 tools/generate.py   puis relancer ./install.sh
+Usage: python3 tools/generate.py   then run ./install.sh again
 """
 import json
 import os
 import random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+PAD = int(os.environ.get("LUNARIA_PAD", "28"))
 
 PALETTES = {
     "light": {
@@ -48,7 +50,7 @@ PALETTES = {
     },
 }
 
-# « Coquille » : barre des tâches, lanceur, notifications (toujours sombres)
+# "Shell": taskbar, launcher, notifications (always dark)
 SHELL = {
     "id": "LunariaShell", "name": "Lunaria Shell",
     "window": "#2F3749", "view": "#283042", "alt": "#363F52",
@@ -117,13 +119,14 @@ def color_schemes():
 
 # ------------------------------------------------- cadres SVG (Plasma / Aurorae)
 def frame_svg(frames, center=40):
-    """Construit un SVG contenant un ou plusieurs cadres 9-parties
-    (topleft, top, topright, left, center, right, bottomleft, bottom,
-    bottomright). Chaque cadre est un dict :
-      prefix, fill, op, r (rayon), pad (marge d'ombre), shadow (opacité max),
+    """Builds an SVG holding one or more 9-slice frames (topleft, top,
+    topright, left, center, right, bottomleft, bottom, bottomright).
+    Each frame is a dict:
+      prefix, fill, op, r (radius), pad (shadow margin), shadow (max opacity),
       border, border_op.
-    L'ombre est dessinée en anneaux concentriques car QtSvg ne gère pas les
-    filtres de flou."""
+    The shadow is drawn as concentric filled rings because QtSvg does not
+    support blur filters. Only fills are used: a stroke grows the element's
+    bounding box by half a pixel, which creates visible seams between slices."""
     parts = []
     y0 = 0
     maxw = 0
@@ -146,45 +149,61 @@ def frame_svg(frames, center=40):
         def pid(name):
             return f"{prefix}-{name}" if prefix else name
 
-        def corner(name, tx, ty, rot):
-            g = [f'<g id="{pid(name)}" transform="translate({tx},{ty})">',
-                 f'<rect width="{S}" height="{S}" fill="none" opacity="0"/>',
-                 f'<g transform="rotate({rot} {S/2} {S/2})">']
+        def mapper(kind):
+            # canonical coordinates: outer corner at (0,0), arc center at (S,S)
+            mx = kind in ("topright", "bottomright")
+            my = kind in ("bottomleft", "bottomright")
+            return (lambda x, y: (round(S - x if mx else x, 3), round(S - y if my else y, 3))), (1 if mx == my else 0)
+
+        def ring(m, sweep, r_out, r_in):
+            """Filled quarter ring (no stroke, see frame_svg)."""
+            o = 0 if sweep else 1   # outer arc direction
+            i = 1 - o               # inner arc goes back the other way
+            p1 = m(S, S - r_out); p2 = m(S - r_out, S)
+            p3 = m(S - r_in, S); p4 = m(S, S - r_in)
+            d = f"M {p1[0]} {p1[1]} A {r_out} {r_out} 0 0 {o} {p2[0]} {p2[1]} L {p3[0]} {p3[1]} "
+            if r_in > 0:
+                d += f"A {r_in} {r_in} 0 0 {i} {p4[0]} {p4[1]} Z"
+            else:
+                d += "Z"
+            return d
+
+        def corner(name, tx, ty, _rot):
+            m0, keep = mapper(name)
+            m = lambda x, y: (lambda a, b: (round(a + tx, 3), round(b + ty, 3)))(*m0(x, y))
+            sweep = keep
+            g = [f'<g id="{pid(name)}">']
             for d in layers:
-                rad = S - d - 0.5
-                g.append(f'<path d="M {S} {d+0.5} A {rad} {rad} 0 0 0 {d+0.5} {S}" fill="none" '
-                         f'stroke="#000000" stroke-opacity="{a(d)}" stroke-width="1"/>')
-            g.append(f'<path d="M {S} {pad} A {r} {r} 0 0 0 {pad} {S} L {S} {S} Z" '
-                     f'{fill_attr} fill-opacity="{f_op}"/>')
+                g.append(f'<path d="{ring(m, sweep, S - d, S - d - 1)}" fill="#000000" fill-opacity="{a(d)}"/>')
+            g.append(f'<path d="{ring(m, sweep, r, 0)}" {fill_attr} fill-opacity="{f_op}"/>')
             if border_op:
-                br = r - 0.5
-                g.append(f'<path d="M {S} {pad+0.5} A {br} {br} 0 0 0 {pad+0.5} {S}" fill="none" '
-                         f'stroke="{border}" stroke-opacity="{border_op}" stroke-width="1"/>')
-            g += ['</g>', '</g>']
+                g.append(f'<path d="{ring(m, sweep, r, r - 1)}" fill="{border}" fill-opacity="{border_op}"/>')
+            if pad == 0:
+                ox, oy = m(0, 0); px, py = m(S, S)
+                g.append(f'<rect x="{min(ox,px)}" y="{min(oy,py)}" width="{S}" height="{S}" fill="#000000" fill-opacity="0.002"/>')
+            g.append('</g>')
             return "\n".join(g)
 
         def hedge(name, tx, ty, flip):
-            g = [f'<g id="{pid(name)}" transform="translate({tx},{ty})">',
-                 f'<rect width="{center}" height="{S}" fill="none" opacity="0"/>',
-                 f'<g transform="matrix(1 0 0 {-1 if flip else 1} 0 {S if flip else 0})">']
+            yy = (lambda y, h: ty + (S - y - h if flip else y))
+            g = [f'<g id="{pid(name)}">']
             for d in layers:
-                g.append(f'<rect x="0" y="{d}" width="{center}" height="1" fill="#000000" fill-opacity="{a(d)}"/>')
-            g.append(f'<rect x="0" y="{pad}" width="{center}" height="{r}" {fill_attr} fill-opacity="{f_op}"/>')
+                g.append(f'<rect x="{tx}" y="{yy(d, 1)}" width="{center}" height="1" fill="#000000" fill-opacity="{a(d)}"/>')
+            g.append(f'<rect x="{tx}" y="{yy(pad, r)}" width="{center}" height="{r}" {fill_attr} fill-opacity="{f_op}"/>')
             if border_op:
-                g.append(f'<rect x="0" y="{pad}" width="{center}" height="1" fill="{border}" fill-opacity="{border_op}"/>')
-            g += ['</g>', '</g>']
+                g.append(f'<rect x="{tx}" y="{yy(pad, 1)}" width="{center}" height="1" fill="{border}" fill-opacity="{border_op}"/>')
+            g.append('</g>')
             return "\n".join(g)
 
         def vedge(name, tx, ty, flip):
-            g = [f'<g id="{pid(name)}" transform="translate({tx},{ty})">',
-                 f'<rect width="{S}" height="{center}" fill="none" opacity="0"/>',
-                 f'<g transform="matrix({-1 if flip else 1} 0 0 1 {S if flip else 0} 0)">']
+            xx = (lambda x, w: tx + (S - x - w if flip else x))
+            g = [f'<g id="{pid(name)}">']
             for d in layers:
-                g.append(f'<rect x="{d}" y="0" width="1" height="{center}" fill="#000000" fill-opacity="{a(d)}"/>')
-            g.append(f'<rect x="{pad}" y="0" width="{r}" height="{center}" {fill_attr} fill-opacity="{f_op}"/>')
+                g.append(f'<rect x="{xx(d, 1)}" y="{ty}" width="1" height="{center}" fill="#000000" fill-opacity="{a(d)}"/>')
+            g.append(f'<rect x="{xx(pad, r)}" y="{ty}" width="{r}" height="{center}" {fill_attr} fill-opacity="{f_op}"/>')
             if border_op:
-                g.append(f'<rect x="{pad}" y="0" width="1" height="{center}" fill="{border}" fill-opacity="{border_op}"/>')
-            g += ['</g>', '</g>']
+                g.append(f'<rect x="{xx(pad, 1)}" y="{ty}" width="1" height="{center}" fill="{border}" fill-opacity="{border_op}"/>')
+            g.append('</g>')
             return "\n".join(g)
 
         y = y0
@@ -207,15 +226,15 @@ def frame_svg(frames, center=40):
 
 
 def plasma_theme():
-    """Style Plasma « lunaria » : verre ardoise sombre pour la barre, le
-    lanceur, les notifications et les infobulles, comme dans les vidéos.
-    Le fichier "colors" force ces couleurs sombres quel que soit le jeu de
-    couleurs des applis. Les éléments non fournis retombent sur Breeze."""
+    """Plasma style "lunaria": dark slate glass for the taskbar, launcher,
+    notifications and tooltips, as in the videos. The "colors" file forces
+    these dark colors whatever the app color scheme. Missing elements fall
+    back to Breeze."""
     base = "desktoptheme/lunaria"
     meta = {
         "KPlugin": {
             "Id": "lunaria", "Name": "Lunaria",
-            "Description": "Barre flottante et popups en verre ardoise, inspirés de LunariaOS",
+            "Description": "Floating taskbar and popups in slate glass, inspired by LunariaOS",
             "Authors": [{"Name": "Noam"}], "License": "GPL-2.0-or-later",
             "Version": "2.0", "Category": "",
         },
@@ -245,7 +264,7 @@ def aurorae(key):
     p = PALETTES[key]
     name = "Lunaria" if key == "light" else "LunariaDark"
     base = f"aurorae/{name}"
-    pad, r = 28, 16
+    pad, r = PAD, 14
     common = {"fill": p["title_bg"], "op": 1, "border": p["title_border"],
               "border_op": p["title_border_op"]}
     frames = [
@@ -256,8 +275,9 @@ def aurorae(key):
     ]
     write(f"{base}/decoration.svg", frame_svg(frames))
 
-    # Boutons monochromes comme dans les vidéos : tiret, carré plein arrondi,
-    # croix. Au survol : pastille gris clair (rouge pour fermer).
+    # Monochrome buttons as in the videos: dash, filled rounded square, cross.
+    # On hover: light grey pill (red for close). Aurorae reads buttons as
+    # frames, so each state is named "<state>-center".
     BW, BH = 28, 24
     glyphs = {
         "minimize": '<path d="M9 12 H19" stroke="{c}" stroke-width="2.2" stroke-linecap="round"/>',
@@ -280,7 +300,7 @@ def aurorae(key):
                   ("deactivated", None, p["glyph_inactive"], 0.4)]
         els = []
         for i, (state, bg, fg, op) in enumerate(states):
-            els.append(f'<g id="{state}" transform="translate({i*(BW+4)},0)" opacity="{op}">'
+            els.append(f'<g id="{state}-center" transform="translate({i*(BW+4)},0)" opacity="{op}">'
                        f'<rect width="{BW}" height="{BH}" fill="none" opacity="0"/>')
             if bg:
                 els.append(f'<rect x="1" y="0" width="{BW-2}" height="{BH}" rx="8" fill="{bg}"/>')
@@ -292,7 +312,7 @@ def aurorae(key):
               + "\n".join(els) + "\n</svg>\n")
 
     write(f"{base}/metadata.desktop",
-          f"[Desktop Entry]\nName={p['name']}\nComment=Décoration de fenêtre Lunaria\n"
+          f"[Desktop Entry]\nName={p['name']}\nComment=Lunaria window decoration\n"
           f"X-KDE-PluginInfo-Author=Noam\nX-KDE-PluginInfo-Name={name}\n"
           f"X-KDE-PluginInfo-Version=2.0\nX-KDE-PluginInfo-License=GPL\n")
     write(f"{base}/{name}rc",
@@ -303,7 +323,8 @@ def aurorae(key):
           "Shadow=true\nDecorationPosition=0\n\n"
           "[Layout]\n"
           f"PaddingTop={pad}\nPaddingBottom={pad}\nPaddingLeft={pad}\nPaddingRight={pad}\n"
-          "BorderLeft=0\nBorderRight=0\nBorderBottom=0\n"
+          "BorderLeft=0\nBorderRight=0\nBorderBottom=" + str(r) + "\n"
+          "BorderBottomMaximized=0\n"
           "TitleEdgeTop=10\nTitleEdgeBottom=8\nTitleEdgeLeft=14\nTitleEdgeRight=12\n"
           "TitleEdgeTopMaximized=6\nTitleEdgeBottomMaximized=6\n"
           "TitleEdgeLeftMaximized=10\nTitleEdgeRightMaximized=8\n"
@@ -312,10 +333,10 @@ def aurorae(key):
           "ExplicitButtonSpacer=10\n")
 
 
-# ------------------------------------------------------------------ icône
+# ------------------------------------------------------------------ icon
 def start_icon():
-    """Icône du lanceur : une demi-lune (moitié pleine, moitié en contour),
-    dessin original, blanc pour ressortir sur la barre sombre."""
+    """Launcher icon: a half moon (one half filled, one half outlined),
+    original drawing, white to stand out on the dark taskbar."""
     write("icons/lunaria-start.svg", '''<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
 <circle cx="32" cy="32" r="22" fill="none" stroke="#FFFFFF" stroke-width="4"/>
 <path d="M32 10 A22 22 0 0 0 32 54 Z" fill="#FFFFFF"/>
@@ -324,7 +345,7 @@ def start_icon():
 ''')
 
 
-# ------------------------------------------------------------ fonds d'écran
+# ------------------------------------------------------------ wallpapers
 FILTERS = '''<filter id="b2"><feGaussianBlur stdDeviation="2"/></filter>
 <filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
 <filter id="b30"><feGaussianBlur stdDeviation="30"/></filter>
@@ -342,7 +363,7 @@ def svg_wrap(defs, body):
 
 
 def wp_halo(dark):
-    """« Halo » : grand disque bleu flou traversé de fins arcs lumineux."""
+    """Halo: a large blurred blue disc crossed by thin glowing arcs."""
     if dark:
         bg = ("#0B1220", "#0E1B33", "#12305C")
         disc = ("#1E90FF", "#1747D6")
@@ -366,8 +387,8 @@ def wp_halo(dark):
 
 
 def wp_nuages(dark, seed=3):
-    """« Nuages » : nuages en pilule et nuages ronds en diagonale.
-    Ciel du matin en clair, nuit bleue en sombre."""
+    """Clouds: pill and round clouds drifting diagonally.
+    Morning sky for the day version, deep blue night for the night version."""
     rnd = random.Random(seed)
     if dark:
         bg = ("#0E2440", "#163A63", "#1E4C7E")
@@ -384,11 +405,11 @@ def wp_nuages(dark, seed=3):
             x = col * 760 + (row % 2) * 380 + rnd.uniform(-120, 120)
             y = row * 520 + rnd.uniform(-80, 80) - 100
             s = rnd.uniform(0.7, 1.25)
-            if rnd.random() < 0.6:  # pilule
+            if rnd.random() < 0.6:  # pill
                 w, h = 420 * s, 150 * s
                 shapes.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{h/2:.0f}" '
                               f'fill="url(#cl)" opacity="{op}" transform="rotate(-38 {x+w/2:.0f} {y+h/2:.0f})" filter="url(#drop)"/>')
-            else:  # nuage rond
+            else:  # round cloud
                 c = (f'<g transform="translate({x:.0f},{y:.0f}) scale({s:.2f}) rotate(-38 160 90)" opacity="{op}" filter="url(#drop)">'
                      f'<path d="M60 170 A60 60 0 0 1 70 52 A85 85 0 0 1 230 60 A62 62 0 0 1 270 170 Z" fill="url(#cl)"/></g>')
                 shapes.append(c)
@@ -405,8 +426,7 @@ def wp_nuages(dark, seed=3):
 
 
 def wp_verre():
-    """« Verre » : plaques de verre arrondies qui brillent orange et bleu
-    sur fond noir (sombre uniquement, utilisé aussi en clair)."""
+    """Glass: rounded glass plates glowing orange and blue on black."""
     defs = '''<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D4ED8"/><stop offset="0.55" stop-color="#F97316"/><stop offset="1" stop-color="#FDBA74"/></linearGradient>
 <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.01"/></linearGradient>'''
     plates = []
@@ -424,17 +444,18 @@ def wp_verre():
 
 
 def wallpapers():
+    # One package per image: Plasma picks a package's dark variant from the
+    # Plasma style, which is always dark here, so day and night are separate.
     out = {
-        "Halo": (wp_halo(False), wp_halo(True)),
-        "Nuages": (wp_nuages(False), wp_nuages(True)),
-        "Verre": (wp_verre(), None),
+        "Halo": wp_halo(False), "HaloNight": wp_halo(True),
+        "Clouds": wp_nuages(False), "CloudsNight": wp_nuages(True),
+        "Glass": wp_verre(),
     }
-    for name, (light, dark) in out.items():
-        write(f"tools/wallpaper-src/{name}-light.svg", light)
-        if dark:
-            write(f"tools/wallpaper-src/{name}-dark.svg", dark)
+    names = {"HaloNight": "Halo Night", "CloudsNight": "Clouds Night"}
+    for name, svg in out.items():
+        write(f"tools/wallpaper-src/{name}.svg", svg)
         write(f"wallpapers/Lunaria{name}/metadata.json", json.dumps({
-            "KPlugin": {"Id": f"Lunaria{name}", "Name": f"Lunaria {name}",
+            "KPlugin": {"Id": f"Lunaria{name}", "Name": f"Lunaria {names.get(name, name)}",
                         "Authors": [{"Name": "Noam"}], "License": "CC-BY-SA-4.0"}},
             indent=2, ensure_ascii=False) + "\n")
 
@@ -446,4 +467,4 @@ if __name__ == "__main__":
     aurorae("dark")
     start_icon()
     wallpapers()
-    print("ok (les PNG des fonds se rendent depuis tools/wallpaper-src avec Inkscape ou un navigateur)")
+    print("ok (render wallpaper PNGs from tools/wallpaper-src with tools/render-wallpapers.sh)")
