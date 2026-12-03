@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="128" viewBox="0 0 44 128">
+<style type="text/css" id="current-color-scheme">.ColorScheme-Background{color:#2f3749;}.ColorScheme-Text{color:#f2f5f8;}</style>
+<g id="topleft" transform="translate(0,0)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(0 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<g id="top" transform="translate(12,0)">
+<rect width="20" height="12" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="20" height="12" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<g id="topright" transform="translate(32,0)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(90 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<g id="left" transform="translate(0,12)">
+<rect width="12" height="20" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="12" height="20" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<rect id="center" x="12" y="12" width="20" height="20" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+<g id="right" transform="translate(32,12)">
+<rect width="12" height="20" fill="none" opacity="0"/>
+<g transform="matrix(-1 0 0 1 12 0)">
+<rect x="0" y="0" width="12" height="20" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<g id="bottomleft" transform="translate(0,32)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(270 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<g id="bottom" transform="translate(12,32)">
+<rect width="20" height="12" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 -1 0 12)">
+<rect x="0" y="0" width="20" height="12" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<g id="bottomright" transform="translate(32,32)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(180 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-topleft" transform="translate(0,64)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(0 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-top" transform="translate(12,64)">
+<rect width="20" height="12" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="20" height="12" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-topright" transform="translate(32,64)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(90 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-left" transform="translate(0,76)">
+<rect width="12" height="20" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="12" height="20" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<rect id="mask-center" x="12" y="76" width="20" height="20" fill="#000000" fill-opacity="1"/>
+<g id="mask-right" transform="translate(32,76)">
+<rect width="12" height="20" fill="none" opacity="0"/>
+<g transform="matrix(-1 0 0 1 12 0)">
+<rect x="0" y="0" width="12" height="20" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-bottomleft" transform="translate(0,96)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(270 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-bottom" transform="translate(12,96)">
+<rect width="20" height="12" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 -1 0 12)">
+<rect x="0" y="0" width="20" height="12" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-bottomright" transform="translate(32,96)">
+<rect width="12" height="12" fill="none" opacity="0"/>
+<g transform="rotate(180 6.0 6.0)">
+<path d="M 12 0 A 12 12 0 0 0 0 12 L 12 12 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+</svg>

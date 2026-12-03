@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="184" viewBox="0 0 72 184">
+<style type="text/css" id="current-color-scheme">.ColorScheme-Background{color:#2f3749;}.ColorScheme-Text{color:#f2f5f8;}</style>
+<g id="topleft" transform="translate(0,0)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(0 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<g id="top" transform="translate(16,0)">
+<rect width="40" height="16" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="40" height="16" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<g id="topright" transform="translate(56,0)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(90 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<g id="left" transform="translate(0,16)">
+<rect width="16" height="40" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="16" height="40" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<rect id="center" x="16" y="16" width="40" height="40" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+<g id="right" transform="translate(56,16)">
+<rect width="16" height="40" fill="none" opacity="0"/>
+<g transform="matrix(-1 0 0 1 16 0)">
+<rect x="0" y="0" width="16" height="40" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<g id="bottomleft" transform="translate(0,56)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(270 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<g id="bottom" transform="translate(16,56)">
+<rect width="40" height="16" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 -1 0 16)">
+<rect x="0" y="0" width="40" height="16" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<g id="bottomright" transform="translate(56,56)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(180 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" class="ColorScheme-Background" fill="currentColor" fill-opacity="1.0"/>
+</g>
+</g>
+<g id="mask-topleft" transform="translate(0,92)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(0 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-top" transform="translate(16,92)">
+<rect width="40" height="16" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="40" height="16" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-topright" transform="translate(56,92)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(90 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-left" transform="translate(0,108)">
+<rect width="16" height="40" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 1 0 0)">
+<rect x="0" y="0" width="16" height="40" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<rect id="mask-center" x="16" y="108" width="40" height="40" fill="#000000" fill-opacity="1"/>
+<g id="mask-right" transform="translate(56,108)">
+<rect width="16" height="40" fill="none" opacity="0"/>
+<g transform="matrix(-1 0 0 1 16 0)">
+<rect x="0" y="0" width="16" height="40" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-bottomleft" transform="translate(0,148)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(270 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-bottom" transform="translate(16,148)">
+<rect width="40" height="16" fill="none" opacity="0"/>
+<g transform="matrix(1 0 0 -1 0 16)">
+<rect x="0" y="0" width="40" height="16" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+<g id="mask-bottomright" transform="translate(56,148)">
+<rect width="16" height="16" fill="none" opacity="0"/>
+<g transform="rotate(180 8.0 8.0)">
+<path d="M 16 0 A 16 16 0 0 0 0 16 L 16 16 Z" fill="#000000" fill-opacity="1"/>
+</g>
+</g>
+</svg>

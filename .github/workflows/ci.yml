@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Outils
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck libxml2-utils
+
+      - name: Scripts shell
+        run: |
+          bash -n install.sh uninstall.sh get.sh
+          shellcheck -S warning install.sh uninstall.sh get.sh
+
+      - name: SVG valides
+        run: find . -name '*.svg' -not -path './.git/*' -print0 | xargs -0 -n1 xmllint --noout
+
+      - name: JSON valides
+        run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
+
+      - name: Dispositions Plasma (JavaScript)
+        run: for f in look-and-feel/*/contents/layouts/*.js; do node --check "$f"; done
+
+      - name: Structure des paquets
+        run: |
+          test -f VERSION
+          for d in look-and-feel/*/; do test -f "$d/metadata.json" && test -f "$d/contents/defaults"; done
+          for d in aurorae/*/; do n="$(basename "$d")"; test -f "$d/${n}rc" && test -f "$d/decoration.svg"; done
+          for d in wallpapers/*/; do test -f "$d/metadata.json" && ls "$d"/contents/images/*.png > /dev/null; done
+          test -f desktoptheme/lunaria/metadata.json
+
+      - name: Fichiers générés à jour
+        run: |
+          python3 tools/generate.py
+          git diff --exit-code -- . ':(exclude)wallpapers/**/*.png' || {
+            echo "::error::Les fichiers générés ne correspondent pas à tools/generate.py. Lance python3 tools/generate.py et commite le résultat."
+            exit 1
+          }

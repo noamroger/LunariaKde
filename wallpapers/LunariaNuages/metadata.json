@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "LunariaNuages",
+    "Name": "Lunaria Nuages",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}

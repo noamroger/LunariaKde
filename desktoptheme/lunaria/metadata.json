@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "lunaria",
+    "Name": "Lunaria",
+    "Description": "Barre flottante et popups en verre ardoise, inspirés de LunariaOS",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "GPL-2.0-or-later",
+    "Version": "2.0",
+    "Category": ""
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

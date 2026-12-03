@@ -1,0 +1,17 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Id": "org.lunaria.desktop.dark",
+    "Name": "Lunaria Dark",
+    "Description": "Variante sombre de Lunaria",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "GPL-2.0-or-later",
+    "Version": "2.0",
+    "Category": ""
+  },
+  "X-Plasma-APIVersion": "2"
+}

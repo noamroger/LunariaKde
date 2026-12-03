@@ -1,0 +1,57 @@
+name: Release
+
+# main = production : chaque push sur main dont le fichier VERSION est nouveau
+# publie une release vX.Y.Z avec l'archive lunaria-kde.tar.gz.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Version
+        id: v
+        run: |
+          V="$(tr -d '[:space:]' < VERSION)"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$V" > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "La release v$V existe déjà : rien à publier (augmente VERSION pour en créer une)."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Archive
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          mkdir -p dist/lunaria-kde
+          cp -r install.sh uninstall.sh README.md VERSION color-schemes desktoptheme \
+                aurorae look-and-feel wallpapers icons dist/lunaria-kde/
+          tar -C dist -czf lunaria-kde.tar.gz lunaria-kde
+          sha256sum lunaria-kde.tar.gz > lunaria-kde.tar.gz.sha256
+
+      - name: Publier
+        if: steps.v.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "v$V" lunaria-kde.tar.gz lunaria-kde.tar.gz.sha256 \
+            --target "$GITHUB_SHA" --title "Lunaria $V" --generate-notes --latest
