@@ -46,7 +46,8 @@ Status: **Done** (shipped), **New** (added in this release),
 | 16 | Desktop icons with rounded glass selection squares | Plasma style `viewitem` (used by the desktop folder view) | New |
 | 17 | Window open: frosted glass pane that rises and clears; minimize into the taskbar icon | `lunaria_open`, `lunaria_minimize` KWin effects with the glass shader | Done |
 | 18 | Popups appear blurred then sharp | Activity Bar cards | Done |
-| 19 | Weather, Settings, Clock, "UI Test" and Customization apps | These are LunariaOS applications, not a theme; KDE's own apps take the Lunaria style instead | Not reproduced |
+| 19 | **Weather** app: sidebar with cities (temperature and local time), Add, Standby, Settings; big temperature with "feels like", condition, high and low on a live sky; daily list, hourly graph, sunrise and sunset with a countdown | `org.lunaria.weather` widget: same layout on the desktop or in a popup from the bar. Open-Meteo data (no key), cities found with Open-Meteo geocoding, sky and weather icons drawn in code. The window buttons of the app are replaced by refresh and Standby | New |
+| 19b | Settings, Clock, "UI Test" and Customization apps | These are LunariaOS applications, not a theme; KDE's own apps take the Lunaria style instead | Not reproduced |
 
 ## Look
 
