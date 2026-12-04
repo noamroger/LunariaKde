@@ -31,7 +31,7 @@ Status: **Done** (shipped), **New** (added in this release),
 
 | # | Feature | Lunaria | Status |
 |---|---|---|---|
-| 9 | **Index launcher**: "Search anything" field, category pills (All apps, Productivity, Developing, Multimedia, Games, Social), 5-column app grid, user name with power / files / list buttons at the bottom | `org.lunaria.index` widget in the bar. The pills are the menu categories of your distribution (Development, Games, Graphics…); the list button switches the grid to a list | New |
+| 9 | **Index launcher**: "Search anything" field, category pills (All apps, Productivity, Developing, Multimedia, Games, Social), 5-column app grid, user name with power / files / list buttons at the bottom; the power button opens a small menu with Sleep, Log out and Shut down (1.5.2) | `org.lunaria.index` widget in the bar. The pills are the menu categories of your distribution (Development, Games, Graphics…); the list button switches the grid to a list | New |
 | 10 | **Index Search**: a small centered search box with "View all apps" that expands into the app grid | Dropped in 1.5.1: `Super` opens the Index launcher and `Alt+Space` opens KRunner, one thing per key | Replaced |
 | 11 | Search results look like the rest of the system | KRunner (`Alt+Space`) centered on screen, with Lunaria text fields and highlights | Done |
 
