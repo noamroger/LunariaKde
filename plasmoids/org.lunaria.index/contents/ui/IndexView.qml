@@ -35,6 +35,7 @@ FocusScope {
     implicitHeight: compact ? (column.implicitHeight + pad * 2) : Math.round(gu * 28)
 
     function reset() {
+        powerMenu.close();
         searchField.text = "";
         category = 0;
         appsView.currentIndex = -1;
@@ -66,7 +67,7 @@ FocusScope {
     readonly property var results: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
 
     KCoreAddons.KUser { id: kuser }
-    Sessions.SessionManagement { id: sessions }
+    Sessions.SessionManagement { id: sessionManagement }
 
     ColumnLayout {
         id: column
@@ -279,15 +280,24 @@ FocusScope {
                 elide: Text.ElideRight
             }
             PC3.ToolButton {
+                id: powerButton
                 icon.name: "system-shutdown-symbolic"
                 display: PC3.AbstractButton.IconOnly
                 text: i18n("Power")
+                checked: powerMenu.visible
                 PC3.ToolTip.text: text
-                PC3.ToolTip.visible: hovered
+                PC3.ToolTip.visible: hovered && !powerMenu.visible
                 PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
-                onClicked: {
-                    view.closeRequested();
-                    sessions.requestShutdown();
+                onClicked: powerMenu.visible ? powerMenu.close() : powerMenu.open()
+
+                // Sleep / Log out / Shut down, opening upwards
+                PowerMenu {
+                    id: powerMenu
+                    sessions: sessionManagement
+                    x: powerButton.width - width
+                    y: -height - Math.round(view.gu * 0.3)
+                    onActionTriggered: view.closeRequested()
+                    onClosed: view.focusSearch()
                 }
             }
             PC3.ToolButton {
