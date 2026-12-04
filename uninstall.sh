@@ -71,6 +71,7 @@ rm -rf "$DATA/plasma/desktoptheme/lunaria" \
        "$DATA"/wallpapers/Lunaria* \
        "$DATA"/kwin*/effects/lunaria_* \
        "$DATA/plasma/plasmoids/org.lunaria.activitybar" \
+       "$DATA/plasma/plasmoids/org.lunaria.weather" \
        "$DATA/icons/hicolor/256x256/apps/lunaria-start.png" \
        "$CONF/Kvantum/KvLunaria" "$CONF/Kvantum/KvLunariaDark" \
        "$DATA/icons/hicolor/scalable/apps/lunaria-start.svg" \

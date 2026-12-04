@@ -110,6 +110,7 @@ Styles: `classic` (date above the time, default), `inverted` (time above the dat
 | Activity Bar: a music pill (cover and title) and a wifi/battery pill; the music pill opens a glass player tinted with the cover's colors | **Lunaria Activity Bar** widget (included): same pills, a player card tinted with the album color (draggable seek bar, shuffle, previous/play/next, repeat all/one, volume; click the cover to open the player app), and a status card with shortcuts to the network, Bluetooth, sound and battery settings |
 | Index launcher: "Search anything", category pills, app grid, user bar | **Lunaria Index** widget (included): search field, category pills, 5-column app grid (or a list), user with a power menu (Sleep, Log out, Shut down), files and view buttons. Search uses the KRunner plugins (apps, settings, files, calculator…) |
 | Shortcuts | `Super` (Windows key) alone opens the Index launcher, `Alt+Space` opens KRunner (centered, same style). Each key opens one thing only |
+| Weather app: city list with local times, live sky with the current conditions, daily and hourly forecast, sunrise and sunset | **Lunaria Weather** widget (included, add it from *Add Widgets*): the same layout on the desktop, or a temperature in the bar that opens it. Sky drawn live for the weather and time of day (clouds, sun rays, rain, snow, stars), colour weather icons, Standby clock, search to add cities. Data from [Open-Meteo](https://open-meteo.com) (free, no account or key). Follows the light or dark color scheme |
 | Login and lock screens: large clock, user picture, rounded password field, round corner buttons | **Lunaria** lock screen and **Lunaria** SDDM login screen, same design. On the lock screen the clock moves up when you touch the mouse or keyboard |
 | Clock styles (Customization app) | Classic, Inverted, Stacked, Text and One with `set-clock-style.sh` |
 | Launcher and notifications in dark glass | Same slate glass for every popup, with glass search fields and rounded highlights |
@@ -159,6 +160,7 @@ kvantum/KvLunaria, ...Dark/     app style (based on KvLibadwaita)
 kwin-effects/lunaria_*/         window open/close and minimize animations (+ frosted glass shader)
 plasmoids/org.lunaria.activitybar/  Activity Bar widget (music and status pills)
 plasmoids/org.lunaria.index/    Index launcher (Super key)
+plasmoids/org.lunaria.weather/  Weather widget (Open-Meteo)
 plasmoids/org.lunaria.edgespacer/   keeps the logo in place when the bar docks
 lockscreen/                     lock screen + the login script that installs it
 sddm/lunaria/                   SDDM login screen (Clock.qml, RoundButton.qml shared with lockscreen/)

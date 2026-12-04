@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "Environment and Weather",
+        "Description": "Lunaria Weather: cities with their local time, current conditions on a live sky, daily and hourly forecast, sunrise and sunset. Data from Open-Meteo (free, no key)",
+        "Icon": "weather-few-clouds",
+        "Id": "org.lunaria.weather",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria Weather",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
