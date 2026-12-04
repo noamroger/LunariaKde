@@ -3,7 +3,7 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Application Launchers",
-        "Description": "Lunaria Index: app launcher with search, category pills and an app grid, plus a centered search box on Alt+Space",
+        "Description": "Lunaria Index: app launcher with search, category pills and an app grid (opens with the Meta key)",
         "Icon": "lunaria-start",
         "Id": "org.lunaria.index",
         "License": "GPL-2.0-or-later",

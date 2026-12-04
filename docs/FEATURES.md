@@ -32,8 +32,8 @@ Status: **Done** (shipped), **New** (added in this release),
 | # | Feature | Lunaria | Status |
 |---|---|---|---|
 | 9 | **Index launcher**: "Search anything" field, category pills (All apps, Productivity, Developing, Multimedia, Games, Social), 5-column app grid, user name with power / files / list buttons at the bottom | `org.lunaria.index` widget in the bar. The pills are the menu categories of your distribution (Development, Games, Graphics…); the list button switches the grid to a list | New |
-| 10 | **Index Search**: a small centered search box with "View all apps" that expands into the app grid | Same widget, opened at the center of the screen with `Alt+Space` (KRunner keeps `Alt+F2`; the new shortcut works after the next login) | New |
-| 11 | Search results look like the rest of the system | KRunner (`Alt+F2`) centered on screen, with Lunaria text fields and highlights | New |
+| 10 | **Index Search**: a small centered search box with "View all apps" that expands into the app grid | Dropped in 1.5.1: `Super` opens the Index launcher and `Alt+Space` opens KRunner, one thing per key | Replaced |
+| 11 | Search results look like the rest of the system | KRunner (`Alt+Space`) centered on screen, with Lunaria text fields and highlights | Done |
 
 ## Windows and apps
 
@@ -56,4 +56,4 @@ Status: **Done** (shipped), **New** (added in this release),
 | 21 | Automatic light / dark switching | Lunaria by day, Lunaria Dark by night (Plasma 6.5+) | Done |
 | 22 | Colorful glossy icons, white rounded cursor, geometric font | WhiteSur icons, Bibata Modern Ice, DM Sans | Done |
 | 23 | Notifications stacked in dark glass at the bottom right | Plasma notifications with the Lunaria style | Done |
-| 24 | One-key multitasking | `Super` alone opens the Overview | Done |
+| 24 | One-key multitasking | `Super` alone opens the Index launcher; the Overview is on `Meta+W` | Changed |

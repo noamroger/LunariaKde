@@ -1,9 +1,9 @@
 /*
  * Lunaria Index: the LunariaOS launcher for Plasma 6.
- * - In the taskbar: the Lunaria logo. A click opens the full launcher
- *   ("Search anything", category pills, app grid, user bar).
- * - Global shortcut (Alt+Space by default): "Index Search", a small search
- *   box in the middle of the screen; "View all apps" grows it into the grid.
+ * - In the taskbar: the Lunaria logo. A click, or the Meta key (Plasma's
+ *   "Activate Application Launcher"), opens the full launcher ("Search
+ *   anything", category pills, app grid, user bar).
+ * - Alt+Space is left to KRunner.
  */
 import QtQuick
 import QtQuick.Layouts
@@ -20,10 +20,8 @@ PlasmoidItem {
     switchWidth: Kirigami.Units.gridUnit * 10
     switchHeight: Kirigami.Units.gridUnit * 10
     preferredRepresentation: compactRepresentation
-    // the shortcut opens Index Search instead of the panel popup
-    activationTogglesExpanded: false
 
-    // Categories and apps, shared by the popup and Index Search
+    // Categories and apps for the popup
     Kicker.RootModel {
         id: rootModel
         appletInterface: root
@@ -41,27 +39,12 @@ PlasmoidItem {
         Component.onCompleted: refresh()
     }
 
-    function toggleSearch() {
-        if (root.expanded) {
-            root.expanded = false;
-        }
-        searchWindow.toggle();
-    }
-
-    Connections {
-        target: Plasmoid
-        function onActivated() { root.toggleSearch(); }
-    }
-
     compactRepresentation: MouseArea {
         id: compact
         hoverEnabled: true
         Layout.minimumWidth: Kirigami.Units.iconSizes.small
         Layout.preferredWidth: height
-        onClicked: {
-            searchWindow.close();
-            root.expanded = !root.expanded;
-        }
+        onClicked: root.expanded = !root.expanded
 
         Kirigami.Icon {
             anchors.fill: parent
@@ -90,11 +73,5 @@ PlasmoidItem {
                 }
             }
         }
-    }
-
-    SearchWindow {
-        id: searchWindow
-        appsModel: rootModel
-        plasmoidItem: root
     }
 }

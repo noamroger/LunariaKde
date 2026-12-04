@@ -32,14 +32,14 @@ if (has("org.lunaria.edgespacer")) {
     bar.addWidget("org.lunaria.edgespacer");
 }
 
-// Index launcher (search, category pills, app grid); Alt+Space opens Index
-// Search in the middle of the screen. Kickoff if the widget is missing.
+// Index launcher (search, category pills, app grid), opened by the Meta key
+// through Plasma's "Activate Application Launcher". No widget shortcut of its
+// own, so Alt+Space stays with KRunner. Kickoff if the widget is missing.
 var launcher;
 if (has("org.lunaria.index")) {
     launcher = bar.addWidget("org.lunaria.index");
     launcher.currentConfigGroup = ["General"];
     launcher.writeConfig("icon", "lunaria-start");
-    launcher.globalShortcut = "Alt+Space";
 } else {
     launcher = bar.addWidget("org.kde.plasma.kickoff");
     launcher.currentConfigGroup = ["General"];

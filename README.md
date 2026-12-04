@@ -109,7 +109,7 @@ Styles: `classic` (date above the time, default), `inverted` (time above the dat
 | Bar: logo, separator, apps on the left; music, tray, date and time on the right | Layout installed as is (launcher, separator, pinned apps, spacer, Activity Bar pills, system tray, "Thu 3 13:23" clock). The logo keeps its place whether the bar floats or touches a maximized window |
 | Activity Bar: a music pill (cover and title) and a wifi/battery pill; the music pill opens a glass player tinted with the cover's colors | **Lunaria Activity Bar** widget (included): same pills, a player card tinted with the album color (draggable seek bar, shuffle, previous/play/next, repeat all/one, volume; click the cover to open the player app), and a status card with shortcuts to the network, Bluetooth, sound and battery settings |
 | Index launcher: "Search anything", category pills, app grid, user bar | **Lunaria Index** widget (included): search field, category pills, 5-column app grid (or a list), user with power, files and view buttons. Search uses the KRunner plugins (apps, settings, files, calculator…) |
-| Index Search: a small centered search box, "View all apps" grows it into the grid | `Alt+Space` opens Index Search in the middle of the screen. KRunner moves to `Alt+F2`, centered and in the same style |
+| Shortcuts | `Super` (Windows key) alone opens the Index launcher, `Alt+Space` opens KRunner (centered, same style). Each key opens one thing only |
 | Login and lock screens: large clock, user picture, rounded password field, round corner buttons | **Lunaria** lock screen and **Lunaria** SDDM login screen, same design. On the lock screen the clock moves up when you touch the mouse or keyboard |
 | Clock styles (Customization app) | Classic, Inverted, Stacked, Text and One with `set-clock-style.sh` |
 | Launcher and notifications in dark glass | Same slate glass for every popup, with glass search fields and rounded highlights |
@@ -119,8 +119,8 @@ Styles: `classic` (date above the time, default), `inverted` (time above the dat
 | Rounded white cursor with a black outline | **Bibata Modern Ice** |
 | Rounded geometric font | **DM Sans** (Inter as fallback) |
 | Day and night wallpapers | Original **Halo**, **Halo Night**, **Clouds**, **Clouds Night** and **Glass** wallpapers (4K) |
-| Index (file search) | Type in Index or Index Search (`Alt+Space`) |
-| One-key multitasking | Press `Super` alone → Overview |
+| Index (file search) | Type in Index (`Super`) or in KRunner (`Alt+Space`) |
+| Multitasking | `Meta+W` opens the Overview |
 | Automatic light/dark | Lunaria during the day, Lunaria Dark at night (Plasma 6.5+) |
 
 ## Finishing touches (5 minutes, optional)
@@ -133,7 +133,6 @@ Styles: `classic` (date above the time, default), `inverted` (time above the dat
 - **App content** (Dolphin, System Settings…) keeps the structure of KDE apps. The theme changes colors, roundness, fonts and animations, not the window layouts shown in the LunariaOS mockups.
 - **Lock screen**: Plasma 6 reads the lock screen from its shell package. A script run at each login (`~/.config/plasma-workspace/env/lunaria-lockscreen.sh`) copies that package into `~/.local/share/plasma/shells/` with the Lunaria lock screen in it, so it follows Plasma updates at the next login. Uninstalling removes the copy.
 - **Launcher**: the category pills are the menu categories of your distribution (Development, Games, Graphics…), not the LunariaOS ones ("Productivity", "Developing"…).
-- **Alt+Space** opens Index Search after the next login (KRunner holds the shortcut until then).
 - **Translucent windows** need Kvantum and a compositor with blur. Apps that draw their own background (Firefox, Electron apps) stay opaque.
 - **Animations** need a working GPU compositor. On a virtual machine without 3D acceleration KWin turns them off. Without OpenGL shaders, the windows still zoom and fade but without the frosted glass.
 - **Activity Bar**: there is no "like" button, because players (Spotify included) do not share that action with the desktop on Linux. The timer pill and the "Connected to phone" pill of the videos are not reproduced yet. The network part needs Plasma's network applet (`plasma-nm`, installed with Plasma on most distributions).
@@ -159,7 +158,7 @@ aurorae/Lunaria, LunariaDark/   light and dark window decorations
 kvantum/KvLunaria, ...Dark/     app style (based on KvLibadwaita)
 kwin-effects/lunaria_*/         window open/close and minimize animations (+ frosted glass shader)
 plasmoids/org.lunaria.activitybar/  Activity Bar widget (music and status pills)
-plasmoids/org.lunaria.index/    Index launcher and Index Search (Alt+Space)
+plasmoids/org.lunaria.index/    Index launcher (Super key)
 plasmoids/org.lunaria.edgespacer/   keeps the logo in place when the bar docks
 lockscreen/                     lock screen + the login script that installs it
 sddm/lunaria/                   SDDM login screen (Clock.qml, RoundButton.qml shared with lockscreen/)

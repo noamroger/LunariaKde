@@ -1,6 +1,6 @@
 /*
- * The Index launcher itself, used in the taskbar popup and in Index Search.
- * compact = true shows only the search box and "View all apps" (Index Search).
+ * The Index launcher itself, shown in the taskbar popup.
+ * compact = true shows only the search box and "View all apps".
  */
 import QtCore
 import QtQuick
