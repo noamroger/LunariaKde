@@ -2,13 +2,17 @@
 
 An all-in-one theme that brings the LunariaOS look (as shown in the videos on its website) to any Linux distribution running KDE Plasma 6. Colors, shapes, layout and animations are matched to the LunariaOS presentation videos. The wallpapers, launcher icon, window decorations and effects are original work: no LunariaOS logo or wallpaper is copied.
 
-![Lunaria on Plasma 6.6](docs/preview.png)
+![Lunaria light: Dolphin and the music player of the Activity Bar](docs/preview.png)
 
-![Launcher in slate glass](docs/preview-launcher.png)
+![Lunaria dark: Index launcher and the Lunaria Konsole profile](docs/preview-dark.png)
+
+![Lock screen: bold clock and music card tinted with the album colors](docs/preview-lock.png)
+
+![Notification center with Do not disturb](docs/preview-notifications.png)
 
 ![Window animations](docs/animations.gif)
 
-> These captures come from a headless Plasma 6.6 test session, without the WhiteSur icon pack (hence the "?" icons in the taskbar). On a real install the icons, cursor and font are downloaded too.
+> Captured on Lunaria 1.7.1 in a headless Plasma 6.6 test session. The track in the player is a test track.
 
 ## Install in one line
 
