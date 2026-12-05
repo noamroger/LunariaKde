@@ -1,0 +1,106 @@
+# Changelog
+
+Every release of Lunaria is listed here. The release workflow copies the
+section of the version being published into the GitHub release notes, so
+each new version needs its own `## X.Y.Z` section before VERSION is bumped
+on `main` (CI checks it).
+
+## 1.7.1
+
+### Fixed
+- **Install from a release failed on 1.7.0**: the release archive did not
+  contain the new `konsole/` folder, so `install.sh` stopped when it copied
+  the Konsole profile. The archive now ships every folder of the repository
+  except the developer tools and docs, so a new folder can no longer be
+  forgotten.
+
+### Changed
+- Release notes are now written by hand in `CHANGELOG.md` and published with
+  each release. CI fails if VERSION has no matching section.
+
+## 1.7.0
+
+Matches the LunariaOS 2026 screenshots and videos, detail by detail.
+
+### Taskbar
+- New navy glass bar (`#0E1923` at 80 %) that gives its widgets the full bar
+  height.
+- New default launcher logo **sparkle** (a crescent with a four-point star).
+  The other logos are still available with `set-logo.sh`.
+- New **separator** widget (`org.lunaria.separator`): the thin white line
+  between the logo and the apps.
+- New app indicators: a short bar under the active app, a dot under other
+  open apps, a dimmer dot for minimized apps and a bright dot for apps that
+  ask for attention. Hovered apps get a rounded glass tile.
+- Activity Bar redesigned: music pill, **Do not disturb** pill (click to turn
+  it off) and a status pill with network, Bluetooth, volume and battery.
+- Clock with a fixed medium-weight font.
+- New **notifications** widget (`org.lunaria.notifications`): a ring with the
+  number of unread notifications. It opens a notification center with
+  **Do not disturb** and **Clear all** buttons and rounded notification rows.
+- System tray icons that the Activity Bar already shows are hidden.
+
+### Windows and colors
+- New light palette (window `#F5F8FB`, accent `#4781FF`) and dark palette
+  (window `#0C0E11`, views `#17191D`, accent `#2F8CFF`).
+- Window corners are rounder (18 px) and have a thin bright rim.
+- Title bar buttons are grouped in a single pill (minimize, maximize, close)
+  with round hover highlights. The restore button shows two stacked squares.
+- Windows are almost opaque (apps 93 %, title bars 97 %) with the desktop
+  blurred behind them.
+- Rounder selections in lists and grids in apps (Kvantum).
+- Rounder popups (18 px) and tooltips (14 px).
+
+### Launcher (Index)
+- Logo centred and sized to the bar.
+- Category pills: the selected one is white with dark text, the others are
+  glass.
+
+### Lock and login screens
+- New default clock style **bold**: a large, heavy clock at the top.
+- Music card under the clock, tinted with the colors of the album cover, with
+  a large cover, seek bar, playback controls and an album pill.
+- User row with a large avatar and name, and a wide glass password field with
+  a button to show the password.
+- The SDDM login screen uses the same clock, user row and password field.
+
+### Terminal
+- New **Konsole** profile and color scheme (Lunaria): dark navy, translucent
+  and blurred, JetBrains Mono, with comfortable margins. It is set as the
+  default profile and removed again by `uninstall.sh`.
+
+### Wallpapers
+- Two new original wallpapers, **Arc** (light) and **Arc Night** (dark). They
+  are the new defaults for the desktop and the lock screen.
+
+### Install
+- `get.sh` works for a user who has no `~/.local/share` folder yet.
+- The DM Sans font is downloaded from `raw.githubusercontent.com`.
+- The dark version falls back to the WhiteSur icons when WhiteSur-dark is
+  missing.
+
+## 1.6.0
+- New **Lunaria Weather** widget (Open-Meteo): current conditions, hourly and
+  daily forecasts in the LunariaOS style.
+
+## 1.5.2
+- The power button of the Index launcher opens a menu: Sleep, Log out, Shut
+  down.
+
+## 1.5.1
+- Super opens the Index launcher and Alt+Space opens KRunner.
+
+## 1.5.0
+- Index launcher, Lunaria lock screen and SDDM login screen,
+  `set-clock-style.sh`, see-through windows, centred KRunner.
+
+## 1.4.0
+- Player card inside a glass frame with a rim, optically centred logos,
+  shuffle, repeat and volume in the player.
+
+## 1.3.0
+- Activity Bar widget, frosted-glass open and minimize effects, logos and
+  `set-logo.sh`, pinned apps kept across reinstalls.
+
+## 1.1.0
+- One-line install with an Install / Uninstall menu.

@@ -184,7 +184,7 @@ docs/                           screenshots, FEATURES.md (every LunariaOS featur
 
 - `main` = production. Every push to `main` runs the checks, then, if the number in `VERSION` is new, publishes the `vX.Y.Z` release with the `lunaria-kde.tar.gz` archive. The one-line install uses that release.
 - `dev` = work in progress. The checks (CI) run on every push, and `get.sh --dev` installs it.
-- To ship a version: work on `dev`, bump `VERSION`, then merge `dev` into `main`.
+- To ship a version: work on `dev`, bump `VERSION`, add its section to `CHANGELOG.md` (it becomes the release notes), then merge `dev` into `main`.
 - Colors, decorations and wallpaper sources live in `tools/generate.py`. After a change, run `python3 tools/generate.py` and commit the generated files (CI checks they are up to date). Wallpaper PNGs are rendered with `tools/render-wallpapers.sh` (needs Node and Playwright).
 
 ## Credits

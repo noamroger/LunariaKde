@@ -41,13 +41,34 @@ jobs:
       - name: Archive
         if: steps.v.outputs.exists == 'false'
         run: |
+          # Ship every top-level file and folder except the developer ones,
+          # so a new folder can never be left out of the release.
           mkdir -p dist/lunaria-kde
-          cp -r install.sh uninstall.sh README.md VERSION color-schemes desktoptheme \
-                set-logo.sh set-clock-style.sh aurorae look-and-feel wallpapers icons kwin-effects \
-                kvantum plasmoids lockscreen sddm \
-                dist/lunaria-kde/
+          for f in *; do
+            case "$f" in
+              dist|tools|docs) ;;
+              *) cp -r "$f" dist/lunaria-kde/ ;;
+            esac
+          done
           tar -C dist -czf lunaria-kde.tar.gz lunaria-kde
           sha256sum lunaria-kde.tar.gz > lunaria-kde.tar.gz.sha256
+
+      - name: Release notes
+        if: steps.v.outputs.exists == 'false'
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          awk -v v="$V" '
+            /^## / { on = ($2 == v); next }
+            on
+          ' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "CHANGELOG.md has no section for $V"; exit 1; }
+          PREV="$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || true)"
+          if [ -n "$PREV" ]; then
+            printf '\n**Full changelog**: https://github.com/%s/compare/%s...v%s\n' \
+              "$GITHUB_REPOSITORY" "$PREV" "$V" >> notes.md
+          fi
+          cat notes.md
 
       - name: Publish
         if: steps.v.outputs.exists == 'false'
@@ -56,4 +77,4 @@ jobs:
           V: ${{ steps.v.outputs.version }}
         run: |
           gh release create "v$V" lunaria-kde.tar.gz lunaria-kde.tar.gz.sha256 \
-            --target "$GITHUB_SHA" --title "Lunaria $V" --generate-notes --latest
+            --target "$GITHUB_SHA" --title "Lunaria $V" --notes-file notes.md --latest

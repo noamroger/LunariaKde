@@ -37,6 +37,11 @@ jobs:
             node --check "$f"
           done
 
+      - name: Changelog entry for VERSION
+        run: |
+          V="$(tr -d '[:space:]' < VERSION)"
+          grep -qx "## $V" CHANGELOG.md || { echo "CHANGELOG.md needs a '## $V' section"; exit 1; }
+
       - name: Package structure
         run: |
           test -f VERSION
