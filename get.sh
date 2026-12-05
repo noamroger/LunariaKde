@@ -153,7 +153,7 @@ fi
 fetch_theme
 
 # Keep a local copy so it can be uninstalled later, even offline
-rm -rf "$DEST"; cp -r "$TMP/lunaria-kde" "$DEST"
+rm -rf "$DEST"; mkdir -p "${DEST%/*}"; cp -r "$TMP/lunaria-kde" "$DEST"
 
 say "Starting the installation…"
 "$DEST/install.sh" ${ARGS[@]+"${ARGS[@]}"}
