@@ -117,7 +117,7 @@ Styles: `bold` (a huge, heavy time, default), `classic` (date above the time), `
 | Terminal: dark see-through glass | **Lunaria** Konsole profile (dark navy, 82 % opaque, blurred) set as the default |
 | Clock styles (Customization app) | Bold, Classic, Inverted, Stacked, Text and One with `set-clock-style.sh` |
 | Launcher and notifications in dark glass | Same slate glass for every popup, with glass search fields and rounded highlights |
-| You can see what is behind windows | Apps and title bars are 80 % opaque with the desktop blurred behind them. Video players, image and document viewers, editors and creative apps stay opaque |
+| You can see what is behind windows | Apps are 93 % and title bars 97 % opaque with the desktop blurred behind them. Video players, image and document viewers, editors and creative apps stay opaque |
 | Bold animations with real frosted glass | **Lunaria Open** effect: the window rises from below as a blurred, milky, see-through glass pane and the glass clears with a bounce. **Lunaria Minimize** effect: the window frosts over and dives into its taskbar icon, then springs back. Popups of the Activity Bar fade in from blurred to sharp. Desktops slide, popups fade |
 | Colorful glossy icons | **WhiteSur** icon pack (the closest match), Papirus as fallback |
 | Rounded white cursor with a black outline | **Bibata Modern Ice** |

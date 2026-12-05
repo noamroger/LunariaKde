@@ -397,7 +397,10 @@ def tasks_svg(base):
 # Window opacity shared by the decoration and the Kvantum app style
 # (reduce_window_opacity = 100 - 100 * WINDOW_OPACITY): you can make out what
 # is under a window, blurred, without the heavy "glassmorphism" look.
-WINDOW_OPACITY = 0.80
+# 2026 screenshots: windows are almost opaque, so only a hint of the desktop
+# shows through (the title bar gets no blur from KWin, so it is a bit more
+# opaque than the app body to keep text behind it unreadable)
+WINDOW_OPACITY = 0.93
 
 
 def aurorae(key):
@@ -408,7 +411,7 @@ def aurorae(key):
     # The title bar has the window's own colour, slightly see-through like
     # the app body (Kvantum reduce_window_opacity), with a light rim around
     # the whole window as in the LunariaOS screenshots.
-    common = {"fill": p["title_bg"], "op": WINDOW_OPACITY, "border": p["title_border"],
+    common = {"fill": p["title_bg"], "op": min(1.0, WINDOW_OPACITY + 0.04), "border": p["title_border"],
               "border_op": p["title_border_op"], "border_w": p["rim"]}
     frames = [
         dict(common, prefix="decoration", r=r, pad=pad, shadow=p["shadow"]),

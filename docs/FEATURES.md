@@ -41,7 +41,7 @@ Status: **Done** (shipped), **New** (added in this release),
 |---|---|---|---|
 | 12 | Light and dark windows, very rounded, soft large shadows | Lunaria / Lunaria Dark color schemes, Aurorae decorations, KvLunaria app style | Done |
 | 13 | Title bar buttons: dash, filled rounded square, cross | Aurorae Lunaria buttons | Done |
-| 14 | You can make out what is behind windows (light translucency, blurred) | Apps and title bars 80 % opaque with KWin blur behind (Kvantum translucent windows + Aurorae). Video players, image and document viewers, editors and creative apps stay opaque | New |
+| 14 | You can make out what is behind windows (light translucency, blurred) | Apps 93 % and title bars 97 % opaque with KWin blur behind (Kvantum translucent windows + Aurorae). Video players, image and document viewers, editors and creative apps stay opaque | New |
 | 15 | Rounded text fields, pill buttons, rounded selections in lists and grids | Plasma style `lineedit` and `viewitem`, Kvantum widgets | New |
 | 16 | Desktop icons with rounded glass selection squares | Plasma style `viewitem` (used by the desktop folder view) | New |
 | 17 | Window open: frosted glass pane that rises and clears; minimize into the taskbar icon | `lunaria_open`, `lunaria_minimize` KWin effects with the glass shader | Done |
