@@ -9,11 +9,11 @@ Rectangle {
     signal clicked()
     default property alias content: row.data
 
-    implicitWidth: row.implicitWidth + height * 0.9
+    implicitWidth: row.implicitWidth + height * 0.8
     radius: height / 2
-    color: Qt.rgba(1, 1, 1, mouse.containsMouse || active ? 0.13 : 0.05)
+    color: Qt.rgba(1, 1, 1, mouse.containsMouse || active ? 0.14 : 0.06)
     border.width: 1
-    border.color: tint.a > 0 ? Qt.rgba(tint.r, tint.g, tint.b, 0.55) : Qt.rgba(1, 1, 1, 0.24)
+    border.color: tint.a > 0 ? Qt.rgba(tint.r, tint.g, tint.b, 0.55) : Qt.rgba(1, 1, 1, 0.26)
     Behavior on color { ColorAnimation { duration: 150 } }
     Behavior on implicitWidth { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
 
@@ -32,7 +32,7 @@ Rectangle {
     Row {
         id: row
         anchors.centerIn: parent
-        spacing: Kirigami.Units.smallSpacing * 2
+        spacing: Kirigami.Units.smallSpacing * 1.5
     }
 
     scale: mouse.pressed ? 0.94 : 1

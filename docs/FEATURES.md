@@ -58,3 +58,22 @@ Status: **Done** (shipped), **New** (added in this release),
 | 22 | Colorful glossy icons, white rounded cursor, geometric font | WhiteSur icons, Bibata Modern Ice, DM Sans | Done |
 | 23 | Notifications stacked in dark glass at the bottom right | Plasma notifications with the Lunaria style | Done |
 | 24 | One-key multitasking | `Super` alone opens the Index launcher; the Overview is on `Meta+W` | Changed |
+
+## LunariaOS 2026 screenshots (Lunaria 1.7)
+
+Matched to newer screenshots of LunariaOS (light and dark desktops, Settings,
+Files, lock screen, terminal, clipboard). Status **New** = added in 1.7.
+
+| # | Feature in the screenshots | Lunaria | Status |
+|---|---|---|---|
+| 25 | Taskbar: an almost black navy glass, crescent-and-star logo, a short light line, app icons without tiles, a short white bar under the app in use and a dot under the other open apps | Darker `lunaria` Plasma style, `sparkle` logo (default, original drawing), `org.lunaria.separator`, `widgets/tasks.svg` indicators, a faint rounded tile on hover and behind an open popup | New |
+| 26 | Right side: outlined pills for the music, "Do not disturb" and status (wifi, Bluetooth, volume, battery %), a plain "Sat 21 22:57" clock and a ring with the number of notifications | Activity Bar pills (DND and status reworked), clock with a fixed medium font, `org.lunaria.notifications` ring and glass notification center (Do not disturb, Clear all) | New |
+| 27 | Window buttons grouped in one pill (white on light windows, dark grey on dark ones); restore drawn as two overlapping squares | Aurorae: each button draws its part of the pill | New |
+| 28 | Very rounded windows with a light rim; dark mode in near-black with `#17191D` cards | 18 px radius, 2 px rim, new Lunaria Dark palette, Kvantum recoloured | New |
+| 29 | Sidebar selection filled with the blue accent, white text, rounded | KvLunaria item views (`#4781FF`, 7 px radius) | New |
+| 30 | Launcher: selected category pill white with dark text | Index category pills | New |
+| 31 | Lock screen: huge bold clock, glass music card tinted with the album, album pill, user picture and name side by side, wide glass password field with an eye | `bold` clock style (default), `MusicCard.qml`, new user row and field; the SDDM login screen shares the clock, user row and field | New |
+| 32 | Terminal in dark see-through glass, tabs as pills | Lunaria Konsole profile and colors (82 % opaque, blur). Konsole keeps its own tab bar | Partial |
+| 33 | Dark wallpaper with the edge of a huge glowing blue disc and diagonal beams | Original **Arc** / **Arc Night** wallpapers (default; Arc Night on the lock and login screens) | New |
+| 34 | Settings / Files / Notes / Music apps with split sidebar cards | These are LunariaOS applications; KDE apps keep their layouts with the Lunaria colors | Not reproduced |
+| 35 | Clipboard popup: glass card, "Clear all" pill, rows as rounded cards | Plasma's clipboard applet takes the Lunaria glass and highlights | Partial |

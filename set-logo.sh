@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Changes the Lunaria launcher logo (the icon on the left of the taskbar).
 #
-#   ./set-logo.sh orbit|crescent|halo|classic   one of the built-in logos
-#   ./set-logo.sh ~/Pictures/my-logo.svg         your own SVG or PNG
+#   ./set-logo.sh sparkle|orbit|crescent|halo|classic   a built-in logo
+#   ./set-logo.sh ~/Pictures/my-logo.svg               your own SVG or PNG
 #
 # After a one-line install this script is in ~/.local/share/lunaria-kde/.
 # Plasma is restarted so the new logo shows right away (add --no-reload to skip).

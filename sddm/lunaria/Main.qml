@@ -1,20 +1,24 @@
 /*
  * Lunaria login screen for SDDM (Qt 6, SDDM 0.21+), matching the Lunaria
- * lock screen: a large clock on the wallpaper, the user and a glass password
- * pill at the bottom, round buttons in the corners (session and user on the
- * left, restart and shut down on the right).
+ * lock screen: a huge clock at the top of the wallpaper, the user (picture
+ * and name side by side) above a wide glass password field with an eye
+ * button, round buttons in the corners (session and user on the left,
+ * restart and shut down on the right).
  */
 import QtQml
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Effects
+import QtQuick.Shapes
 
 Rectangle {
     id: root
 
     readonly property string fontFamily: config.font || "DM Sans"
-    readonly property color accent: config.accent || "#2F7BF5"
+    readonly property color accent: config.accent || "#4781FF"
+    // 1 at 1080p
+    readonly property real unit: Math.max(0.6, Math.min(width / 1920, height / 1080))
     property string message: ""
     property bool waiting: false
     property int userIndex: userModel.lastIndex >= 0 ? userModel.lastIndex : 0
@@ -124,15 +128,16 @@ Rectangle {
     }
 
     Clock {
+        readonly property bool big: style === "bold"
         anchors.horizontalCenter: parent.horizontalCenter
-        y: Math.round(root.height * 0.08)
-        style: config.clockStyle || "classic"
+        y: big ? Math.round(root.height * 0.01) : Math.round(root.height * 0.08)
+        style: config.clockStyle || "bold"
         fontFamily: root.fontFamily
-        size: Math.round(Math.min(root.height * 0.14, 136) * 0.9)
+        size: big ? Math.round(118 * root.unit) : Math.round(Math.min(root.height * 0.14, 136) * 0.9)
         layer.enabled: true
         layer.effect: MultiEffect {
             shadowEnabled: true
-            shadowColor: Qt.rgba(0, 0, 0, 0.35)
+            shadowColor: Qt.rgba(0, 0, 0, 0.3)
             shadowBlur: 0.6
             shadowVerticalOffset: 2
         }
@@ -141,102 +146,139 @@ Rectangle {
     ColumnLayout {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: Math.round(root.height * 0.08)
-        spacing: 14
+        anchors.bottomMargin: Math.round(root.height * 0.05)
+        spacing: Math.round(22 * root.unit)
 
-        // avatar: the user picture or the first letter of the name
-        Rectangle {
+        // user: round picture (or initial) and name, side by side
+        Row {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 84
-            Layout.preferredHeight: 84
-            radius: width / 2
-            color: root.accent
-            border.width: 2
-            border.color: Qt.rgba(1, 1, 1, 0.6)
+            spacing: Math.round(16 * root.unit)
+
+            Rectangle {
+                id: avatar
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.round(64 * root.unit)
+                height: width
+                radius: width / 2
+                color: root.accent
+                border.width: Math.max(2, Math.round(3 * root.unit))
+                border.color: "#FFFFFF"
+                Text {
+                    anchors.centerIn: parent
+                    visible: face.status !== Image.Ready
+                    text: (root.realName || root.userName || "?").charAt(0).toUpperCase()
+                    color: "#FFFFFF"
+                    font.family: root.fontFamily
+                    font.pixelSize: Math.round(avatar.width * 0.45)
+                    font.weight: Font.DemiBold
+                }
+                Image {
+                    id: face
+                    anchors.fill: parent
+                    anchors.margins: avatar.border.width
+                    source: root.userIcon
+                    fillMode: Image.PreserveAspectCrop
+                    sourceSize: Qt.size(168, 168)
+                    visible: false
+                }
+                Rectangle {
+                    id: faceMask
+                    anchors.fill: face
+                    radius: width / 2
+                    visible: false
+                    layer.enabled: true
+                }
+                MultiEffect {
+                    anchors.fill: face
+                    source: face
+                    maskEnabled: true
+                    maskSource: faceMask
+                    visible: face.status === Image.Ready
+                }
+            }
+
             Text {
-                anchors.centerIn: parent
-                visible: face.status !== Image.Ready
-                text: (root.realName || root.userName || "?").charAt(0).toUpperCase()
+                anchors.verticalCenter: parent.verticalCenter
+                text: root.realName || root.userName
                 color: "#FFFFFF"
                 font.family: root.fontFamily
-                font.pixelSize: 36
-                font.weight: Font.DemiBold
+                font.pixelSize: Math.round(44 * root.unit)
+                font.weight: Font.Medium
             }
-            Image {
-                id: face
-                anchors.fill: parent
-                anchors.margins: 2
-                source: root.userIcon
-                fillMode: Image.PreserveAspectCrop
-                sourceSize: Qt.size(168, 168)
-                visible: false
-            }
-            Rectangle {
-                id: faceMask
-                anchors.fill: face
-                radius: width / 2
-                visible: false
-                layer.enabled: true
-            }
-            MultiEffect {
-                anchors.fill: face
-                source: face
-                maskEnabled: true
-                maskSource: faceMask
-                visible: face.status === Image.Ready
-            }
-        }
-
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            text: root.realName || root.userName
-            color: "#FFFFFF"
-            font.family: root.fontFamily
-            font.pixelSize: 22
-            font.weight: Font.DemiBold
         }
 
         Item {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 300
-            Layout.preferredHeight: 46
+            Layout.preferredWidth: Math.round(Math.min(root.width * 0.86, 720 * root.unit))
+            Layout.preferredHeight: Math.round(64 * root.unit)
 
             QQC2.TextField {
                 id: password
                 width: parent.width
                 height: parent.height
-                echoMode: TextInput.Password
+                echoMode: reveal.on ? TextInput.Normal : TextInput.Password
                 passwordCharacter: "●"
                 placeholderText: "Password"
-                placeholderTextColor: Qt.rgba(1, 1, 1, 0.7)
+                placeholderTextColor: Qt.rgba(1, 1, 1, 0.6)
                 color: "#FFFFFF"
                 selectionColor: root.accent
                 font.family: root.fontFamily
-                font.pixelSize: 16
-                leftPadding: 20
-                rightPadding: 48
+                font.pixelSize: Math.round(22 * root.unit)
+                leftPadding: Math.round(30 * root.unit)
+                rightPadding: Math.round(72 * root.unit)
                 verticalAlignment: TextInput.AlignVCenter
                 focus: true
                 enabled: !root.waiting
                 background: Rectangle {
                     radius: height / 2
-                    color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.24 : 0.18)
-                    border.width: 1
-                    border.color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.55 : 0.3)
+                    gradient: Gradient {
+                        orientation: Gradient.Horizontal
+                        GradientStop { position: 0; color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.20 : 0.16) }
+                        GradientStop { position: 1; color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.14 : 0.10) }
+                    }
+                    border.width: Math.max(1, Math.round(2 * root.unit))
+                    border.color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.45 : 0.28)
                 }
                 Keys.onReturnPressed: root.login()
                 Keys.onEnterPressed: root.login()
                 Component.onCompleted: forceActiveFocus()
             }
 
-            RoundButton {
+            // eye: show or hide the password
+            Item {
+                id: reveal
+                property bool on: false
                 anchors.right: parent.right
-                anchors.rightMargin: 6
+                anchors.rightMargin: Math.round(22 * root.unit)
                 anchors.verticalCenter: parent.verticalCenter
-                size: 34
-                filled: true
-                glyph: "M9 6 L15 12 L9 18"
-                onClicked: root.login()
+                width: Math.round(40 * root.unit)
+                height: width
+                opacity: eyeMouse.pressed ? 0.6 : 1
+                Shape {
+                    anchors.centerIn: parent
+                    width: 24; height: 24
+                    scale: reveal.width / 24
+                    preferredRendererType: Shape.CurveRenderer
+                    ShapePath {
+                        fillColor: "#FFFFFF"
+                        strokeColor: "transparent"
+                        fillRule: ShapePath.OddEvenFill
+                        PathSvg { path: "M12 5.5 C6.8 5.5 3.2 9.4 2 12 C3.2 14.6 6.8 18.5 12 18.5 C17.2 18.5 20.8 14.6 22 12 C20.8 9.4 17.2 5.5 12 5.5 Z M12 8.6 A3.4 3.4 0 1 1 11.99 8.6 Z" }
+                    }
+                    ShapePath {
+                        strokeColor: reveal.on ? "#FFFFFF" : "transparent"
+                        strokeWidth: 2.2
+                        fillColor: "transparent"
+                        capStyle: ShapePath.RoundCap
+                        PathSvg { path: "M4 20 L20 4" }
+                    }
+                }
+                MouseArea {
+                    id: eyeMouse
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: { reveal.on = !reveal.on; password.forceActiveFocus(); }
+                }
             }
 
             SequentialAnimation {

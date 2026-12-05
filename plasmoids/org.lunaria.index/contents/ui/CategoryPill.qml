@@ -16,17 +16,19 @@ Rectangle {
     height: Math.round(Kirigami.Units.gridUnit * 1.6)
     width: label.implicitWidth + Math.round(Kirigami.Units.gridUnit * 1.4)
     radius: height / 2
-    color: selected ? accent
-                    : Qt.rgba(1, 1, 1, mouse.containsMouse ? 0.16 : 0.08)
+    // LunariaOS: the selected pill is white with dark text, the others
+    // light grey glass with a thin rim
+    color: selected ? "#FFFFFF"
+                    : Qt.rgba(1, 1, 1, mouse.containsMouse ? 0.26 : 0.18)
     border.width: 1
-    border.color: Qt.rgba(1, 1, 1, selected ? 0.25 : 0.14)
+    border.color: Qt.rgba(1, 1, 1, selected ? 0.9 : 0.28)
     Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 
     PC3.Label {
         id: label
         anchors.centerIn: parent
         font: Kirigami.Theme.smallFont
-        color: pill.selected ? "#FFFFFF" : Kirigami.Theme.textColor
+        color: pill.selected ? "#15191F" : Kirigami.Theme.textColor
     }
 
     MouseArea {

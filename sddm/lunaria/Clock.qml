@@ -9,6 +9,7 @@
  *   stacked   date above the hours, the minutes under them
  *   text      the time in words ("twelve o'clock")
  *   one       a short date above a large time
+ *   bold      a huge, heavy time and nothing else (LunariaOS 2026 lock screen)
  */
 import QtQuick
 
@@ -83,6 +84,15 @@ Item {
             text: clock.time
             font.pixelSize: clock.size
             font.weight: Font.DemiBold
+        }
+        // huge heavy time, slightly see-through
+        Line {
+            visible: clock.style === "bold"
+            text: clock.hours + ":" + clock.minutes
+            font.pixelSize: Math.round(clock.size * 1.9)
+            font.weight: Font.Black
+            font.letterSpacing: -clock.size * 0.04
+            opacity: 0.86
         }
         // stacked hours and minutes, set tight
         Line {

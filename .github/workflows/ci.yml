@@ -46,7 +46,7 @@ jobs:
           for d in kwin-effects/*/; do test -f "$d/metadata.json" && test -f "$d/contents/code/main.js"; done
           for d in plasmoids/*/; do test -f "$d/metadata.json" && test -f "$d/contents/ui/main.qml"; done
           for d in kwin-effects/*/; do test -f "$d/contents/shaders/lunaria_glass.frag" && test -f "$d/contents/shaders/lunaria_glass_core.frag"; done
-          for n in orbit crescent halo classic; do test -f "icons/logos/$n.svg"; done
+          for n in sparkle orbit crescent halo classic; do test -f "icons/logos/$n.svg"; done
           for d in kvantum/*/; do n="$(basename "$d")"; test -f "$d/$n.kvconfig" && test -f "$d/$n.svg"; done
           test -f desktoptheme/lunaria/metadata.json
           for f in desktoptheme/lunaria/widgets/{panel-background,lineedit,viewitem}.svg; do test -f "$f"; done

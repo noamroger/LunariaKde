@@ -6,8 +6,8 @@
 #   ./install.sh --no-packages   do not use the package manager (no sudo)
 #   ./install.sh --no-download   download nothing (icons, cursor, font, widget)
 #   ./install.sh --keep-layout   keep your current panels
-#   ./install.sh --logo NAME     launcher logo: orbit (default), crescent, halo,
-#                                classic, or the path to your own .svg/.png
+#   ./install.sh --logo NAME     launcher logo: sparkle (default), orbit, crescent,
+#                                halo, classic, or the path to your own .svg/.png
 #   ./install.sh --no-sddm       keep your login screen (the Lunaria one needs sudo)
 #
 # Your current settings are backed up to ~/.config/lunaria-backup-<date>/
@@ -22,12 +22,12 @@ VARIANT=light
 PACKAGES=1
 DOWNLOAD=1
 RESET_LAYOUT=1
-LOGO=orbit
+LOGO=sparkle
 SDDM=1
 while [ $# -gt 0 ]; do
   arg="$1"; shift
   case "$arg" in
-    --logo) LOGO="${1:?--logo needs a name (orbit, crescent, halo, classic) or a file}"; shift ;;
+    --logo) LOGO="${1:?--logo needs a name (sparkle, orbit, crescent, halo, classic) or a file}"; shift ;;
     --logo=*) LOGO="${arg#--logo=}" ;;
     --dark) VARIANT=dark ;;
     --light) VARIANT=light ;;
@@ -123,8 +123,8 @@ if [ "$DOWNLOAD" = 1 ] && have curl; then
     UI_FONT="DM Sans"
   else
     say "DM Sans font…"
-    if curl -fsSL "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans.ttf" \
-       && curl -fsSL "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans-Italic%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans-Italic.ttf"; then
+    if curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DMSans%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans.ttf" \
+       && curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DMSans-Italic%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans-Italic.ttf"; then
       fc-cache -f "$DATA/fonts" >/dev/null 2>&1 || true
       UI_FONT="DM Sans"
     else
@@ -146,11 +146,13 @@ if [ "$DOWNLOAD" = 1 ] && have curl; then
   fi
 fi
 has_font "$UI_FONT" || UI_FONT="Noto Sans"
+# some WhiteSur installs only have the light variant
+[ "$ICONS_DARK" = WhiteSur-dark ] && [ ! -d "$DATA/icons/WhiteSur-dark" ] && ICONS_DARK=WhiteSur
 
 # ------------------------------------------------------------ backup
 BACKUP="$CONF/lunaria-backup-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BACKUP"
-for f in kdeglobals kwinrc plasmarc kscreenlockerrc kcminputrc ksplashrc krunnerrc kglobalshortcutsrc \
+for f in kdeglobals kwinrc plasmarc kscreenlockerrc kcminputrc ksplashrc krunnerrc kglobalshortcutsrc konsolerc \
          plasma-org.kde.plasma.desktop-appletsrc plasmashellrc; do
   [ -f "$CONF/$f" ] && cp -a "$CONF/$f" "$BACKUP/"
 done
@@ -197,6 +199,10 @@ for k in kwin kwin-wayland kwin-x11; do
   mkdir -p "$DATA/$k/effects"; copy_dirs "$HERE/kwin-effects" "$DATA/$k/effects"
 done
 
+# Terminal: Lunaria profile (dark see-through glass, as in LunariaOS)
+mkdir -p "$DATA/konsole"
+cp -f "$HERE"/konsole/Lunaria.profile "$HERE"/konsole/Lunaria.colorscheme "$DATA/konsole/"
+
 # Launcher logo: a built-in name or the user's own file
 "$HERE/set-logo.sh" "$LOGO" --no-reload || warn "Logo '$LOGO' not found: using the default one."
 [ -e "$DATA/icons/hicolor/scalable/apps/lunaria-start.svg" ] || [ -e "$DATA/icons/hicolor/256x256/apps/lunaria-start.png" ] \
@@ -214,10 +220,10 @@ fi
 # ------------------------------------------------------------ global theme
 if [ "$VARIANT" = dark ]; then
   LNF=org.lunaria.desktop.dark; SCHEME=LunariaDark; DECO=LunariaDark; ICONS=$ICONS_DARK
-  KVANTUM=KvLunariaDark; WALL=LunariaHaloNight; LOCK=LunariaCloudsNight
+  KVANTUM=KvLunariaDark; WALL=LunariaArcNight; LOCK=LunariaArcNight
 else
   LNF=org.lunaria.desktop; SCHEME=LunariaLight; DECO=Lunaria; ICONS=$ICONS_LIGHT
-  KVANTUM=KvLunaria; WALL=LunariaHalo; LOCK=LunariaClouds
+  KVANTUM=KvLunaria; WALL=LunariaArc; LOCK=LunariaArcNight
 fi
 
 # A running Plasma only knows the widgets it found at startup: restart it so the
@@ -298,6 +304,8 @@ k --file kwinrc --group Effect-slide --key HorizontalGap 48
 k --file kwinrc --group Effect-slide --key SlideBackground false
 k --file kdeglobals --group KDE --key AnimationDurationFactor 1
 
+k --file konsolerc --group "Desktop Entry" --key DefaultProfile Lunaria.profile
+
 # KRunner (Alt+Space): a floating search box in the middle of the screen
 k --file krunnerrc --group General --key FreeFloating true
 
@@ -366,8 +374,8 @@ fi
 mkdir -p "$DATA/lunaria-lockscreen" "$CONF/plasma-workspace/env"
 cp -f "$HERE"/lockscreen/*.qml "$DATA/lunaria-lockscreen/"
 # clock style chosen with set-clock-style.sh, kept across reinstalls
-CLOCK_STYLE="$(cat "$CONF/lunaria-clock-style" 2>/dev/null || echo classic)"
-case "$CLOCK_STYLE" in classic|inverted|stacked|text|one) ;; *) CLOCK_STYLE=classic ;; esac
+CLOCK_STYLE="$(cat "$CONF/lunaria-clock-style" 2>/dev/null || echo bold)"
+case "$CLOCK_STYLE" in bold|classic|inverted|stacked|text|one) ;; *) CLOCK_STYLE=bold ;; esac
 sed -i "s|^    property string clockStyle:.*|    property string clockStyle: \"$CLOCK_STYLE\"|" \
   "$DATA/lunaria-lockscreen/LockScreen.qml"
 cp -f "$HERE/lockscreen/lunaria-lockscreen.sh" "$CONF/plasma-workspace/env/"

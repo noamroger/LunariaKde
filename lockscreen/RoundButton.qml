@@ -15,7 +15,7 @@ Rectangle {
     width: size
     height: size
     radius: size / 2
-    color: filled ? "#2F7BF5" : Qt.rgba(1, 1, 1, mouse.containsMouse ? 0.3 : 0.18)
+    color: filled ? "#4781FF" : Qt.rgba(1, 1, 1, mouse.containsMouse ? 0.3 : 0.18)
     border.width: filled ? 0 : 1
     border.color: Qt.rgba(1, 1, 1, 0.3)
     scale: mouse.pressed ? 0.92 : 1

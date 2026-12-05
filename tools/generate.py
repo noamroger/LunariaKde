@@ -20,49 +20,62 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAD = int(os.environ.get("LUNARIA_PAD", "28"))
 
 PALETTES = {
+    # LunariaOS light mode (references of 2026-12-05): #F5F8FB windows,
+    # white cards, #4781FF accent
     "light": {
         "id": "LunariaLight", "name": "Lunaria",
-        "window": "#F4F7FB", "view": "#FFFFFF", "alt": "#EEF2F8",
-        "button": "#FFFFFF", "header": "#F4F7FB", "tooltip": "#FFFFFF",
-        "complementary": "#2F3749",
-        "fg": "#1B2430", "fg_inactive": "#6B7787",
-        "accent": "#2F7BF5", "hover": "#5B9BF7",
-        "link": "#2F7BF5", "visited": "#7B5CF5",
+        "window": "#F5F8FB", "view": "#FFFFFF", "alt": "#EEF2F7",
+        "button": "#FFFFFF", "header": "#F5F8FB", "tooltip": "#FFFFFF",
+        "complementary": "#0B1622",
+        "fg": "#15191F", "fg_inactive": "#6B7480",
+        "accent": "#4781FF", "hover": "#6C9BFF",
+        "link": "#3F78F2", "visited": "#7B5CF5",
         "negative": "#E5484D", "neutral": "#F5A524", "positive": "#30A46C",
-        "sel_bg": "#2F7BF5", "sel_fg": "#FFFFFF",
-        "title_bg": "#F4F7FB", "title_border": "#000000", "title_border_op": 0.06,
+        "sel_bg": "#4781FF", "sel_fg": "#FFFFFF",
+        "title_bg": "#F5F8FB", "title_border": "#FFFFFF", "title_border_op": 0.95,
+        "rim": 2, "outline": "#000000", "outline_op": 0.07,
         "shadow": 0.16, "shadow_inactive": 0.09,
-        "glyph": "#111827", "glyph_inactive": "#9AA3AF", "btn_hover": "#E3E8EF",
+        "glyph": "#111318", "glyph_inactive": "#9AA1AB",
+        "pill": "#FFFFFF", "pill_border": "#000000", "pill_border_op": 0.05,
+        "btn_hover": "#E8EDF4",
     },
+    # LunariaOS dark mode: near-black neutral windows, #17191D cards
     "dark": {
         "id": "LunariaDark", "name": "Lunaria Dark",
-        "window": "#1C222B", "view": "#161B22", "alt": "#20262F",
-        "button": "#262D37", "header": "#1C222B", "tooltip": "#262D37",
-        "complementary": "#2F3749",
-        "fg": "#E8EDF3", "fg_inactive": "#8B95A3",
-        "accent": "#4C8DF7", "hover": "#76A8FA",
-        "link": "#6FA3FA", "visited": "#A68CFA",
+        "window": "#0C0E11", "view": "#17191D", "alt": "#121418",
+        "button": "#1D2025", "header": "#0C0E11", "tooltip": "#1D2025",
+        "complementary": "#0B1622",
+        "fg": "#F2F4F7", "fg_inactive": "#8A9099",
+        "accent": "#2F8CFF", "hover": "#5AA3FF",
+        "link": "#5AA3FF", "visited": "#A68CFA",
         "negative": "#F2555A", "neutral": "#F5B340", "positive": "#3DD68C",
-        "sel_bg": "#2F7BF5", "sel_fg": "#FFFFFF",
-        "title_bg": "#1C222B", "title_border": "#FFFFFF", "title_border_op": 0.07,
+        "sel_bg": "#2F8CFF", "sel_fg": "#FFFFFF",
+        "title_bg": "#0C0E11", "title_border": "#C9D3E0", "title_border_op": 0.30,
+        "rim": 2, "outline": "#000000", "outline_op": 0.5,
         "shadow": 0.45, "shadow_inactive": 0.25,
-        "glyph": "#E8EDF3", "glyph_inactive": "#6B7480", "btn_hover": "#2E3642",
+        "glyph": "#F2F4F7", "glyph_inactive": "#6B7480",
+        "pill": "#1D2025", "pill_border": "#FFFFFF", "pill_border_op": 0.04,
+        "btn_hover": "#2C3037",
     },
 }
 
-# "Shell": taskbar, launcher, notifications (always dark)
+# "Shell": taskbar, launcher, notifications (always dark). Measured on the
+# references: the bar reads #2D3944 over a #CBE4FD wallpaper and #000F1B over
+# a dark one, i.e. an almost black navy glass at ~80 %.
 SHELL = {
     "id": "LunariaShell", "name": "Lunaria Shell",
-    "window": "#2F3749", "view": "#283042", "alt": "#363F52",
-    "button": "#404A5E", "header": "#2F3749", "tooltip": "#2F3749",
-    "complementary": "#2F3749",
+    "window": "#0E1923", "view": "#14202B", "alt": "#1A2733",
+    "button": "#26323E", "header": "#0E1923", "tooltip": "#0E1923",
+    "complementary": "#0E1923",
     "fg": "#F2F5F8", "fg_inactive": "#A7B0BC",
-    "accent": "#5B9BF7", "hover": "#76A8FA",
+    "accent": "#4781FF", "hover": "#6C9BFF",
     "link": "#6FA3FA", "visited": "#A68CFA",
     "negative": "#F2555A", "neutral": "#F5B340", "positive": "#3DD68C",
-    "sel_bg": "#2F7BF5", "sel_fg": "#FFFFFF",
-    "title_bg": "#2A323D",
+    "sel_bg": "#4781FF", "sel_fg": "#FFFFFF",
+    "title_bg": "#0E1923",
 }
+PANEL_OPACITY = 0.80     # taskbar glass
+DIALOG_OPACITY = 0.62    # popups, launcher, notifications: lighter glass
 
 
 def rgb(h):
@@ -135,6 +148,7 @@ def frame_svg(frames, center=40):
         r, pad = fr["r"], fr.get("pad", 0)
         shadow_op = fr.get("shadow", 0.0)
         border, border_op = fr.get("border", "#FFFFFF"), fr.get("border_op", 0)
+        bw = fr.get("border_w", 1)
         S = pad + r
         W = 2 * S + center
         maxw = max(maxw, W)
@@ -177,7 +191,7 @@ def frame_svg(frames, center=40):
                 g.append(f'<path d="{ring(m, sweep, S - d, S - d - 1)}" fill="#000000" fill-opacity="{a(d)}"/>')
             g.append(f'<path d="{ring(m, sweep, r, 0)}" {fill_attr} fill-opacity="{f_op}"/>')
             if border_op:
-                g.append(f'<path d="{ring(m, sweep, r, r - 1)}" fill="{border}" fill-opacity="{border_op}"/>')
+                g.append(f'<path d="{ring(m, sweep, r, r - bw)}" fill="{border}" fill-opacity="{border_op}"/>')
             if pad == 0:
                 ox, oy = m(0, 0); px, py = m(S, S)
                 g.append(f'<rect x="{min(ox,px)}" y="{min(oy,py)}" width="{S}" height="{S}" fill="#000000" fill-opacity="0.002"/>')
@@ -191,7 +205,7 @@ def frame_svg(frames, center=40):
                 g.append(f'<rect x="{tx}" y="{yy(d, 1)}" width="{center}" height="1" fill="#000000" fill-opacity="{a(d)}"/>')
             g.append(f'<rect x="{tx}" y="{yy(pad, r)}" width="{center}" height="{r}" {fill_attr} fill-opacity="{f_op}"/>')
             if border_op:
-                g.append(f'<rect x="{tx}" y="{yy(pad, 1)}" width="{center}" height="1" fill="{border}" fill-opacity="{border_op}"/>')
+                g.append(f'<rect x="{tx}" y="{yy(pad, bw)}" width="{center}" height="{bw}" fill="{border}" fill-opacity="{border_op}"/>')
             g.append('</g>')
             return "\n".join(g)
 
@@ -202,7 +216,7 @@ def frame_svg(frames, center=40):
                 g.append(f'<rect x="{xx(d, 1)}" y="{ty}" width="1" height="{center}" fill="#000000" fill-opacity="{a(d)}"/>')
             g.append(f'<rect x="{xx(pad, r)}" y="{ty}" width="{r}" height="{center}" {fill_attr} fill-opacity="{f_op}"/>')
             if border_op:
-                g.append(f'<rect x="{xx(pad, 1)}" y="{ty}" width="1" height="{center}" fill="{border}" fill-opacity="{border_op}"/>')
+                g.append(f'<rect x="{xx(pad, bw)}" y="{ty}" width="{bw}" height="{center}" fill="{border}" fill-opacity="{border_op}"/>')
             g.append('</g>')
             return "\n".join(g)
 
@@ -235,7 +249,7 @@ def frame_svg(frames, center=40):
 # org.lunaria.edgespacer widgets add those 8 px back while the bar floats and
 # drop them when it touches a window, so the logo keeps the same distance to
 # the bar's edge in both states.
-PANEL_SIDE_MARGINS = {"left": 8, "right": 8}
+PANEL_SIDE_MARGINS = {"left": 8, "right": 8, "top": 5, "bottom": 5}
 
 
 def plasma_theme():
@@ -297,15 +311,86 @@ def plasma_theme():
          "border": "#FFFFFF", "border_op": 0.22, "margins": vi},
     ]))
 
-    for sub, op in (("", 0.80), ("translucent/", 0.80), ("opaque/", 1.0)):
+    for sub, op in (("", PANEL_OPACITY), ("translucent/", PANEL_OPACITY), ("opaque/", 1.0)):
+        dop = DIALOG_OPACITY if op < 1 else 1.0
         write(f"{base}/{sub}widgets/panel-background.svg", glass(16, op, margins=PANEL_SIDE_MARGINS))
-        write(f"{base}/{sub}dialogs/background.svg", glass(22, min(op + 0.04, 1)))
-        write(f"{base}/{sub}widgets/tooltip.svg", glass(12, min(op + 0.1, 1), center=20))
+        write(f"{base}/{sub}dialogs/background.svg", glass(18, dop, border_op=0.10))
+        write(f"{base}/{sub}widgets/tooltip.svg", glass(14, min(dop + 0.12, 1), center=20))
     # Plasma draws popups and tooltips from "solid/" while a window touches
     # the bar (opaque panel). Same glass as in desktop mode, so the popups keep
     # their round corners and their look.
-    write(f"{base}/solid/dialogs/background.svg", glass(22, 0.84))
-    write(f"{base}/solid/widgets/tooltip.svg", glass(12, 0.90, center=20))
+    write(f"{base}/solid/dialogs/background.svg", glass(18, DIALOG_OPACITY, border_op=0.10))
+    write(f"{base}/solid/widgets/tooltip.svg", glass(14, DIALOG_OPACITY + 0.12, center=20))
+    tasks_svg(base)
+    tabbar_svg(base)
+
+
+def tabbar_svg(base):
+    """Highlight behind a panel widget whose popup is open (the launcher
+    logo, the pills): the same faint rounded tile as a hovered task, instead
+    of Breeze's line along the bar's edge."""
+    S, parts, y = 48, [], 0
+    for pre in ("active-tab", "south-active-tab", "north-active-tab", "west-active-tab", "east-active-tab"):
+        t = lambda name, x, yy, w, h, inner="": parts.append(
+            f'<g id="{pre}-{name}"><rect x="{x}" y="{y + yy}" width="{w}" height="{h}" '
+            f'fill="#000000" fill-opacity="0.002"/>{inner}</g>')
+        t("topleft", 0, 0, 1, 1); t("top", 1, 0, S, 1); t("topright", S + 1, 0, 1, 1)
+        t("left", 0, 1, 1, S); t("right", S + 1, 1, 1, S)
+        t("bottomleft", 0, S + 1, 1, 1); t("bottom", 1, S + 1, S, 1); t("bottomright", S + 1, S + 1, 1, 1)
+        t("center", 1, 1, S, S, f'<rect x="4" y="{y + 4}" width="{S - 6}" height="{S - 6}" rx="11" '
+                                f'fill="#FFFFFF" fill-opacity="0.12"/>')
+        y += S + 8
+    parts.append(f'<rect id="hint-stretch-borders" x="0" y="{y}" width="1" height="1" fill="#000000" fill-opacity="0.002"/>')
+    write(f"{base}/widgets/tabbar.svg",
+          f'<svg xmlns="http://www.w3.org/2000/svg" width="{S + 2}" height="{y + 2}">\n' + "\n".join(parts) + "\n</svg>\n")
+
+
+def tasks_svg(base):
+    """Task manager items as in LunariaOS: no tile behind the icons, a short
+    white bar under the focused app, a small dot under the other running apps,
+    a faint rounded tile on hover. Everything is drawn in the frame's centre,
+    which KSvg stretches to the task's size (the borders are 1 px and empty),
+    so the bar and the dot keep their place under the icon."""
+    S = 48                       # design size of one task
+    parts, y = [], 0
+
+    def frame(prefix, mark, tile_op):
+        nonlocal y
+        out = []
+        t = lambda name, x, yy, w, h, inner="": out.append(
+            f'<g id="{prefix}-{name}"><rect x="{x}" y="{y + yy}" width="{w}" height="{h}" '
+            f'fill="#000000" fill-opacity="0.002"/>{inner}</g>')
+        t("topleft", 0, 0, 1, 1); t("top", 1, 0, S, 1); t("topright", S + 1, 0, 1, 1)
+        t("left", 0, 1, 1, S); t("right", S + 1, 1, 1, S)
+        t("bottomleft", 0, S + 1, 1, 1); t("bottom", 1, S + 1, S, 1); t("bottomright", S + 1, S + 1, 1, 1)
+        inner = ""
+        if tile_op:
+            inner += (f'<rect x="2" y="{y + 2}" width="{S - 2}" height="{S - 2}" rx="11" '
+                      f'fill="#FFFFFF" fill-opacity="{tile_op}"/>')
+        if mark:
+            mw, mh, mop = mark
+            inner += (f'<rect x="{1 + (S - mw) / 2}" y="{y + S + 1 - mh - 1}" width="{mw}" height="{mh}" '
+                      f'rx="{mh / 2}" fill="#FFFFFF" fill-opacity="{mop}"/>')
+        t("center", 1, 1, S, S, inner)
+        # icon padding: room under the icon for the bar / dot
+        for side, m in (("left", 3), ("right", 3), ("top", 2), ("bottom", 6)):
+            w, h = (m, 1) if side in ("left", "right") else (1, m)
+            out.append(f'<rect id="{prefix}-hint-{side}-margin" x="{S + 6}" y="{y}" width="{w}" height="{h}" '
+                       f'fill="#000000" fill-opacity="0.002"/>')
+        parts.extend(out)
+        y += S + 8
+
+    marks = {"focus": (14, 3, 1.0), "normal": (4, 4, 0.7),
+             "minimized": (4, 4, 0.4), "attention": (4, 4, 1.0)}
+    frame("hover", None, 0.10)
+    for name, mark in marks.items():
+        for pre in (name, "south-" + name):
+            frame(pre, mark, 0.0)
+            frame(pre + "-hover", mark, 0.10)
+    frame("south-hover", None, 0.10)
+    parts.append(f'<rect id="hint-stretch-borders" x="0" y="{y}" width="1" height="1" fill="#000000" fill-opacity="0.002"/>')
+    write(f"{base}/widgets/tasks.svg",
+          f'<svg xmlns="http://www.w3.org/2000/svg" width="{S + 20}" height="{y + 2}">\n' + "\n".join(parts) + "\n</svg>\n")
 
 
 # ----------------------------------------------------------------- Aurorae
@@ -319,35 +404,71 @@ def aurorae(key):
     p = PALETTES[key]
     name = "Lunaria" if key == "light" else "LunariaDark"
     base = f"aurorae/{name}"
-    pad, r = PAD, 14
-    # slightly see-through, like the app body (Kvantum reduce_window_opacity)
+    pad, r = PAD, 18
+    # The title bar has the window's own colour, slightly see-through like
+    # the app body (Kvantum reduce_window_opacity), with a light rim around
+    # the whole window as in the LunariaOS screenshots.
     common = {"fill": p["title_bg"], "op": WINDOW_OPACITY, "border": p["title_border"],
-              "border_op": p["title_border_op"]}
+              "border_op": p["title_border_op"], "border_w": p["rim"]}
     frames = [
         dict(common, prefix="decoration", r=r, pad=pad, shadow=p["shadow"]),
-        dict(common, prefix="decoration-inactive", r=r, pad=pad, shadow=p["shadow_inactive"]),
+        dict(common, prefix="decoration-inactive", r=r, pad=pad, shadow=p["shadow_inactive"],
+             border_op=p["title_border_op"] * 0.7),
         dict(common, prefix="decoration-maximized", r=1, pad=0, border_op=0),
         dict(common, prefix="decoration-maximized-inactive", r=1, pad=0, border_op=0),
     ]
     write(f"{base}/decoration.svg", frame_svg(frames))
 
-    # Monochrome buttons as in the videos: dash, filled rounded square, cross.
-    # On hover: light grey pill (red for close). Aurorae reads buttons as
-    # frames, so each state is named "<state>-center".
-    BW, BH = 28, 24
+    # LunariaOS groups minimize, maximize and close in one pill. Aurorae
+    # draws each button on its own, so each one draws its part of the pill:
+    # the first button (minimize) the left cap, maximize the middle, close
+    # the right cap; ButtonSpacing=0 joins them. Other buttons are a full
+    # small pill of their own.
+    BW, BH = 34, 30
+    PH = 28                       # pill height
+    py = (BH - PH) / 2
+    pr = PH / 2
     glyphs = {
-        "minimize": '<path d="M9 12 H19" stroke="{c}" stroke-width="2.2" stroke-linecap="round"/>',
-        "maximize": '<rect x="9" y="7" width="10" height="10" rx="2.6" fill="{c}"/>',
-        "restore": ('<rect x="8" y="9" width="9" height="9" rx="2.4" fill="{c}" opacity="0.35"/>'
-                    '<rect x="11" y="6" width="9" height="9" rx="2.4" fill="{c}"/>'),
-        "close": '<path d="M9.5 7.5 L18.5 16.5 M18.5 7.5 L9.5 16.5" stroke="{c}" stroke-width="2.2" stroke-linecap="round"/>',
-        "alldesktops": '<circle cx="14" cy="12" r="3.2" fill="{c}"/>',
-        "keepabove": '<path d="M9.5 14 L14 9.5 L18.5 14" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-        "keepbelow": '<path d="M9.5 10 L14 14.5 L18.5 10" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-        "shade": '<path d="M9 9.5 H19 M9 14.5 H19" stroke="{c}" stroke-width="2" stroke-linecap="round"/>',
-        "help": '<path d="M11.5 9.5 A2.5 2.5 0 1 1 14 12 V13 M14 16 V16.2" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round"/>',
-        "menu": '<circle cx="9.5" cy="12" r="1.6" fill="{c}"/><circle cx="14" cy="12" r="1.6" fill="{c}"/><circle cx="18.5" cy="12" r="1.6" fill="{c}"/>',
+        "minimize": '<path d="M12 15 H22" stroke="{c}" stroke-width="2.4" stroke-linecap="round"/>',
+        "maximize": '<rect x="11.5" y="9.5" width="11" height="11" rx="2.6" fill="{c}"/>',
+        "restore": ('<path d="M14.2 9.2 H21.6 A2.2 2.2 0 0 1 23.8 11.4 V18.8" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round"/>'
+                    '<rect x="10.2" y="12.6" width="10" height="10" rx="2.4" fill="{c}"/>'),
+        "close": '<path d="M12.5 10.5 L21.5 19.5 M21.5 10.5 L12.5 19.5" stroke="{c}" stroke-width="2.4" stroke-linecap="round"/>',
+        "alldesktops": '<circle cx="17" cy="15" r="3.4" fill="{c}"/>',
+        "keepabove": '<path d="M12.5 17 L17 12.5 L21.5 17" fill="none" stroke="{c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+        "keepbelow": '<path d="M12.5 13 L17 17.5 L21.5 13" fill="none" stroke="{c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+        "shade": '<path d="M12 12.5 H22 M12 17.5 H22" stroke="{c}" stroke-width="2.2" stroke-linecap="round"/>',
+        "help": '<path d="M14.5 12.5 A2.5 2.5 0 1 1 17 15 V16 M17 19 V19.2" fill="none" stroke="{c}" stroke-width="2.2" stroke-linecap="round"/>',
+        "menu": '<circle cx="12.5" cy="15" r="1.7" fill="{c}"/><circle cx="17" cy="15" r="1.7" fill="{c}"/><circle cx="21.5" cy="15" r="1.7" fill="{c}"/>',
     }
+    part = {"minimize": "left", "maximize": "middle", "restore": "middle", "close": "right"}
+
+    def pill_shape(kind, fill, op, stroke_op):
+        side = part.get(kind, "full")
+        x0, x1 = 0, BW
+        y0, y1 = py, py + PH
+        if side == "left":
+            d = f"M{x1} {y0} H{pr} A{pr} {pr} 0 0 0 {pr} {y1} H{x1} Z"
+        elif side == "right":
+            d = f"M{x0} {y0} H{BW - pr} A{pr} {pr} 0 0 1 {BW - pr} {y1} H{x0} Z"
+        elif side == "middle":
+            d = f"M{x0} {y0} H{x1} V{y1} H{x0} Z"
+        else:
+            d = f"M{pr} {y0} H{BW - pr} A{pr} {pr} 0 0 1 {BW - pr} {y1} H{pr} A{pr} {pr} 0 0 1 {pr} {y0} Z"
+        out = f'<path d="{d}" fill="{fill}" fill-opacity="{op}"/>'
+        if stroke_op:
+            # hairline along the outside of the pill only (no seam between
+            # the buttons): drop the closing edge of the caps
+            line = d.replace(" Z", "") if side in ("left", "right", "full") else \
+                f"M{x0} {y0} H{x1} M{x0} {y1} H{x1}"
+            if side == "left":
+                line = f"M{x1} {y0} H{pr} A{pr} {pr} 0 0 0 {pr} {y1} H{x1}"
+            elif side == "right":
+                line = f"M{x0} {y0} H{BW - pr} A{pr} {pr} 0 0 1 {BW - pr} {y1} H{x0}"
+            out += (f'<path d="{line}" fill="none" stroke="{p["pill_border"]}" '
+                    f'stroke-opacity="{stroke_op}" stroke-width="1"/>')
+        return out
+
     for kind, g in glyphs.items():
         hov_bg = p["negative"] if kind == "close" else p["btn_hover"]
         hov_fg = "#FFFFFF" if kind == "close" else p["glyph"]
@@ -356,11 +477,12 @@ def aurorae(key):
                   ("deactivated", None, p["glyph_inactive"], 0.4)]
         els = []
         for i, (state, bg, fg, op) in enumerate(states):
-            els.append(f'<g id="{state}-center" transform="translate({i*(BW+4)},0)" opacity="{op}">'
-                       f'<rect width="{BW}" height="{BH}" fill="none" opacity="0"/>')
+            els.append(f'<g id="{state}-center" transform="translate({i*(BW+4)},0)">'
+                       f'<rect width="{BW}" height="{BH}" fill="#000000" fill-opacity="0.002"/>')
+            els.append(pill_shape(kind, p["pill"], 1, p["pill_border_op"]))
             if bg:
-                els.append(f'<rect x="1" y="0" width="{BW-2}" height="{BH}" rx="8" fill="{bg}"/>')
-            els.append(g.replace("{c}", fg))
+                els.append(f'<circle cx="{BW/2}" cy="{BH/2}" r="{PH/2 - 2}" fill="{bg}" opacity="{op}"/>')
+            els.append(f'<g opacity="{op}">' + g.replace("{c}", fg) + '</g>')
             els.append('</g>')
         W = 5 * (BW + 4)
         write(f"{base}/{kind}.svg",
@@ -379,13 +501,14 @@ def aurorae(key):
           "Shadow=true\nDecorationPosition=0\n\n"
           "[Layout]\n"
           f"PaddingTop={pad}\nPaddingBottom={pad}\nPaddingLeft={pad}\nPaddingRight={pad}\n"
-          "BorderLeft=0\nBorderRight=0\nBorderBottom=" + str(r) + "\n"
+          f"BorderLeft={p['rim']}\nBorderRight={p['rim']}\nBorderBottom=" + str(r) + "\n"
           "BorderBottomMaximized=0\n"
-          "TitleEdgeTop=10\nTitleEdgeBottom=8\nTitleEdgeLeft=14\nTitleEdgeRight=12\n"
-          "TitleEdgeTopMaximized=6\nTitleEdgeBottomMaximized=6\n"
-          "TitleEdgeLeftMaximized=10\nTitleEdgeRightMaximized=8\n"
-          "TitleBorderLeft=8\nTitleBorderRight=8\nTitleHeight=24\n"
-          f"ButtonWidth={BW}\nButtonHeight={BH}\nButtonSpacing=4\nButtonMarginTop=0\n"
+          "TitleEdgeTop=9\nTitleEdgeBottom=7\nTitleEdgeLeft=12\nTitleEdgeRight=10\n"
+          "TitleEdgeTopMaximized=5\nTitleEdgeBottomMaximized=5\n"
+          "TitleEdgeLeftMaximized=8\nTitleEdgeRightMaximized=6\n"
+          "TitleBorderLeft=8\nTitleBorderRight=8\n"
+          f"TitleHeight={BH}\n"
+          f"ButtonWidth={BW}\nButtonHeight={BH}\nButtonSpacing=0\nButtonMarginTop=0\n"
           "ExplicitButtonSpacer=10\n")
 
 
@@ -403,6 +526,15 @@ def logo_head(cx, cy, side=64):
 
 
 LOGOS = {
+    # Crescent moon with a four-point star in its opening (default since 1.7,
+    # matches the LunariaOS taskbar mark; original drawing)
+    "sparkle": logo_head(31.0, 32.0, 56) + '''<defs>
+<mask id="c"><rect width="64" height="64" fill="#fff"/><circle cx="44" cy="28" r="16" fill="#000"/></mask>
+</defs>
+<circle cx="30" cy="32" r="22" fill="#FFFFFF" mask="url(#c)"/>
+<path d="M44 21.5 C44.9 28.2 46.3 29.6 53 30.5 C46.3 31.4 44.9 32.8 44 39.5 C43.1 32.8 41.7 31.4 35 30.5 C41.7 29.6 43.1 28.2 44 21.5 Z" fill="#FFFFFF"/>
+</svg>
+''',
     # Crescent moon crossed by a tilted orbit with a small blue planet
     "orbit": logo_head(31.5, 34.6, 64) + '''<defs>
 <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DEFF"/></linearGradient>
@@ -438,7 +570,7 @@ LOGOS = {
 </svg>
 ''',
 }
-DEFAULT_LOGO = "orbit"
+DEFAULT_LOGO = "sparkle"
 
 
 def start_icon():
@@ -545,15 +677,62 @@ def wp_verre():
     return svg_wrap(defs, body)
 
 
+def wp_arc(dark):
+    """Arc: the edge of a huge glowing blue disc rising from the bottom of the
+    screen, crossed by diagonal beams of light, on a deep blue night sky
+    (dark) or a pale morning blue (light). Original drawing in the spirit of
+    the LunariaOS 2026 desktops."""
+    cx, cy, R = 2350, 3050, 2250          # disc: its top edge crosses the screen at ~800 px
+    if dark:
+        base = "#01030A"
+        blobs = [(250, -250, 1500, "#3340FF", 0.85, 140), (3650, 650, 1350, "#0C58E8", 0.9, 170),
+                 (1900, 2100, 900, "#0A2C9E", 0.5, 200)]
+        band_op, beam_op = 0.92, 0.55
+        disc = ("#0A3BD0", "#1E6BFF", "#3FA6FF", "#7DD8FF")
+        rim, glow = "#FFFFFF", "#2E7BFF"
+    else:
+        base = "#EEF5FE"
+        blobs = [(250, -250, 1500, "#FFFFFF", 0.9, 140), (3650, 650, 1350, "#CFE4FD", 0.9, 170),
+                 (1900, 2100, 900, "#BFDDFB", 0.5, 200)]
+        band_op, beam_op = 0.0, 0.55
+        disc = ("#D2E7FD", "#BFDDFB", "#A9D2FA", "#8EC5F8")
+        rim, glow = "#FFFFFF", "#FFFFFF"
+    defs = f'''<linearGradient id="disc" x1="{cx - R * 0.7}" y1="{cy - R}" x2="{cx + R * 0.5}" y2="{cy - R * 0.1}" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="{disc[0]}"/><stop offset="0.35" stop-color="{disc[1]}"/><stop offset="0.7" stop-color="{disc[2]}"/><stop offset="1" stop-color="{disc[3]}"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<clipPath id="inDisc"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>'''
+    body = [f'<rect width="{W}" height="{H}" fill="{base}"/>']
+    for x, y, r, c, op, b in blobs:
+        body.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{op}" filter="url(#b120)"/>')
+    if band_op:
+        # dark diagonal band from the top middle to the bottom left
+        body.append(f'<path d="M1350 -200 L2450 -200 L900 2400 L-300 2400 Z" fill="#000000" opacity="{band_op}" filter="url(#b120)"/>')
+    # diagonal beams in the sky (top right towards the middle)
+    for (x0, w, op) in ((2950, 70, 1.0), (3250, 26, 0.7), (2650, 14, 0.6)):
+        body.append(f'<path d="M{x0} -100 L{x0 + w} -100 L{x0 - 1500 + w} 1500 L{x0 - 1500} 1500 Z" fill="url(#beam)" opacity="{beam_op * op}" filter="url(#b8)"/>')
+    # the disc, its glow and a bright rim
+    body.append(f'<circle cx="{cx}" cy="{cy}" r="{R + 30}" fill="none" stroke="{glow}" stroke-width="90" opacity="0.35" filter="url(#b60)"/>')
+    body.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#disc)"/>')
+    body.append(f'<g clip-path="url(#inDisc)">'
+                f'<path d="M3300 600 L3650 600 L1900 2300 L1450 2300 Z" fill="url(#beam)" opacity="0.45" filter="url(#b60)"/>'
+                f'<path d="M2600 700 L2700 700 L1100 2300 L980 2300 Z" fill="#FFFFFF" opacity="0.18" filter="url(#b30)"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="{R - 26}" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.35" filter="url(#b8)"/></g>')
+    body.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{rim}" stroke-width="5" opacity="0.95" filter="url(#b2)"/>')
+    # a thin second arc on the left
+    body.append(f'<path d="M -100 1500 C 500 1350, 1100 1500, 1500 1900" fill="none" stroke="#FFFFFF" stroke-opacity="{0.35 if dark else 0.9}" stroke-width="3" filter="url(#b2)"/>')
+    return svg_wrap(defs, "\n".join(body))
+
+
 def wallpapers():
     # One package per image: Plasma picks a package's dark variant from the
     # Plasma style, which is always dark here, so day and night are separate.
     out = {
+        "Arc": wp_arc(False), "ArcNight": wp_arc(True),
         "Halo": wp_halo(False), "HaloNight": wp_halo(True),
         "Clouds": wp_nuages(False), "CloudsNight": wp_nuages(True),
         "Glass": wp_verre(),
     }
-    names = {"HaloNight": "Halo Night", "CloudsNight": "Clouds Night"}
+    names = {"HaloNight": "Halo Night", "CloudsNight": "Clouds Night", "ArcNight": "Arc Night"}
     for name, svg in out.items():
         write(f"tools/wallpaper-src/{name}.svg", svg)
         write(f"wallpapers/Lunaria{name}/metadata.json", json.dumps({

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Changes the clock of the Lunaria lock screen and login screen.
 #
-#   ./set-clock-style.sh classic    date above a large time (default)
+#   ./set-clock-style.sh bold       a huge, heavy time (default)
+#   ./set-clock-style.sh classic    date above a large time
 #   ./set-clock-style.sh inverted   large time above the date
 #   ./set-clock-style.sh stacked    hours above minutes
 #   ./set-clock-style.sh text       the time in words ("twelve o'clock")
@@ -13,13 +14,13 @@
 set -euo pipefail
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
-STYLES="classic inverted stacked text one"
+STYLES="bold classic inverted stacked text one"
 
 STYLE="${1:-}"
 SDDM=1
 [ "${2:-}" = --no-sddm ] && SDDM=0
 if [ -z "$STYLE" ] || [ "$STYLE" = -h ] || [ "$STYLE" = --help ]; then
-  sed -n '2,12p' "$0"
+  sed -n '2,13p' "$0"
   exit 0
 fi
 case " $STYLES " in

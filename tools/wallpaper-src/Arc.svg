@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<defs><filter id="b2"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="b8"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="b30"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="b60"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="b120"><feGaussianBlur stdDeviation="120"/></filter>
+<filter id="drop" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+<feOffset dx="0" dy="22"/><feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="disc" x1="775.0" y1="800" x2="3475.0" y2="2825.0" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#D2E7FD"/><stop offset="0.35" stop-color="#BFDDFB"/><stop offset="0.7" stop-color="#A9D2FA"/><stop offset="1" stop-color="#8EC5F8"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<clipPath id="inDisc"><circle cx="2350" cy="3050" r="2250"/></clipPath></defs>
+<rect width="3840" height="2160" fill="#EEF5FE"/>
+<circle cx="250" cy="-250" r="1500" fill="#FFFFFF" opacity="0.9" filter="url(#b120)"/>
+<circle cx="3650" cy="650" r="1350" fill="#CFE4FD" opacity="0.9" filter="url(#b120)"/>
+<circle cx="1900" cy="2100" r="900" fill="#BFDDFB" opacity="0.5" filter="url(#b120)"/>
+<path d="M2950 -100 L3020 -100 L1520 1500 L1450 1500 Z" fill="url(#beam)" opacity="0.55" filter="url(#b8)"/>
+<path d="M3250 -100 L3276 -100 L1776 1500 L1750 1500 Z" fill="url(#beam)" opacity="0.385" filter="url(#b8)"/>
+<path d="M2650 -100 L2664 -100 L1164 1500 L1150 1500 Z" fill="url(#beam)" opacity="0.33" filter="url(#b8)"/>
+<circle cx="2350" cy="3050" r="2280" fill="none" stroke="#FFFFFF" stroke-width="90" opacity="0.35" filter="url(#b60)"/>
+<circle cx="2350" cy="3050" r="2250" fill="url(#disc)"/>
+<g clip-path="url(#inDisc)"><path d="M3300 600 L3650 600 L1900 2300 L1450 2300 Z" fill="url(#beam)" opacity="0.45" filter="url(#b60)"/><path d="M2600 700 L2700 700 L1100 2300 L980 2300 Z" fill="#FFFFFF" opacity="0.18" filter="url(#b30)"/><circle cx="2350" cy="3050" r="2224" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.35" filter="url(#b8)"/></g>
+<circle cx="2350" cy="3050" r="2250" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.95" filter="url(#b2)"/>
+<path d="M -100 1500 C 500 1350, 1100 1500, 1500 1900" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="3" filter="url(#b2)"/>
+</svg>

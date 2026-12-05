@@ -54,7 +54,7 @@ curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | 
 | `--no-packages` | do not install any package (no `sudo`) |
 | `--no-download` | do not download icons, cursor, font or widget |
 | `--keep-layout` | keep your current panels |
-| `--logo NAME` | launcher logo: `orbit` (default), `crescent`, `halo`, `classic`, or a path to your own `.svg`/`.png` |
+| `--logo NAME` | launcher logo: `sparkle` (default), `orbit`, `crescent`, `halo`, `classic`, or a path to your own `.svg`/`.png` |
 | `--no-sddm` | keep your login screen (the Lunaria one is installed system-wide with `sudo`) |
 
 `--dev` and `--version` also work with the menu: `... | bash -s -- --dev` opens the menu with "Source: dev branch".
@@ -80,7 +80,7 @@ Plasma restarts on its own so the new logo shows right away. Running the script 
 ~/.local/share/lunaria-kde/set-clock-style.sh stacked
 ```
 
-Styles: `classic` (date above the time, default), `inverted` (time above the date), `stacked` (hours over minutes), `text` (the time in words, "three ten") and `one` (a short date above the time). `sudo` asks for your password to change the login screen too; add `--no-sddm` to change only the lock screen. Your choice is kept when you reinstall.
+Styles: `bold` (a huge, heavy time, default), `classic` (date above the time), `inverted` (time above the date), `stacked` (hours over minutes), `text` (the time in words, "three ten") and `one` (a short date above the time). `sudo` asks for your password to change the login screen too; add `--no-sddm` to change only the lock screen. Your choice is kept when you reinstall.
 
 ### Requirements
 
@@ -102,31 +102,34 @@ Styles: `classic` (date above the time, default), `inverted` (time above the dat
 
 | In the LunariaOS videos | In this theme |
 |---|---|
-| Bright, almost white apps, very rounded corners, large soft shadows | **Lunaria** color scheme (`#F4F7FB` / white), **KvLunaria** Kvantum app style (rounded flat controls) and **Lunaria** window decoration: 14 px radius, 28 px diffuse shadow, rounded bottom corners |
-| Vivid blue accent | `#2F7BF5` everywhere (selections, buttons, links, focus) |
-| Window buttons: dash, filled rounded square, cross, in black | Same glyphs, monochrome, grey pill on hover, red for close |
-| One floating bar at the bottom, dark slate glass | **lunaria** Plasma style (`#2F3749` at 80 %, strong blur, 16 px radius) |
-| Bar: logo, separator, apps on the left; music, tray, date and time on the right | Layout installed as is (launcher, separator, pinned apps, spacer, Activity Bar pills, system tray, "Thu 3 13:23" clock). The logo keeps its place whether the bar floats or touches a maximized window |
-| Activity Bar: a music pill (cover and title) and a wifi/battery pill; the music pill opens a glass player tinted with the cover's colors | **Lunaria Activity Bar** widget (included): same pills, a player card tinted with the album color (draggable seek bar, shuffle, previous/play/next, repeat all/one, volume; click the cover to open the player app), and a status card with shortcuts to the network, Bluetooth, sound and battery settings |
+| Bright, almost white apps, very rounded corners, large soft shadows | **Lunaria** color scheme (`#F5F8FB` windows, white cards), **KvLunaria** Kvantum app style (rounded flat controls, selected items filled with the accent) and **Lunaria** window decoration: 18 px radius, a white rim, 28 px diffuse shadow, rounded bottom corners |
+| Dark mode: near-black windows with a light rim | **Lunaria Dark**: `#0C0E11` windows, `#17191D` cards, a light 2 px rim around each window |
+| Vivid blue accent | `#4781FF` (`#2F8CFF` in dark mode) everywhere: selections, buttons, links, focus |
+| Window buttons grouped in one pill: dash, two overlapping squares, cross | Same: minimize, maximize and close share one white pill (dark grey in dark mode), a round highlight on hover, red for close |
+| One floating bar at the bottom, almost black navy glass | **lunaria** Plasma style (`#0E1923` at 80 %, strong blur, 16 px radius); popups in a lighter glass |
+| Bar: crescent logo, a short line, apps on the left (a short bar under the app in use, a dot under the other open apps, no tile); pills, date and time and a notification counter on the right | Layout installed as is: Lunaria Index (crescent and star logo), **Lunaria Separator**, task manager with the Lunaria indicators, system tray (app icons), Activity Bar pills, "Sat 21 22:57" clock, **Lunaria Notifications** ring. The logo keeps its place whether the bar floats or touches a maximized window |
+| Activity Bar: a music pill (cover and title), a "Do not disturb" pill and a status pill (wifi, Bluetooth, volume, battery); the music pill opens a glass player tinted with the cover's colors | **Lunaria Activity Bar** widget (included): same pills (the "Do not disturb" one shows while notifications are silenced; click it to turn it off), a player card tinted with the album color (draggable seek bar, shuffle, previous/play/next, repeat all/one, volume; click the cover to open the player app), and a status card with shortcuts to the network, Bluetooth, sound and battery settings |
 | Index launcher: "Search anything", category pills, app grid, user bar | **Lunaria Index** widget (included): search field, category pills, 5-column app grid (or a list), user with a power menu (Sleep, Log out, Shut down), files and view buttons. Search uses the KRunner plugins (apps, settings, files, calculator…) |
 | Shortcuts | `Super` (Windows key) alone opens the Index launcher, `Alt+Space` opens KRunner (centered, same style). Each key opens one thing only |
 | Weather app: city list with local times, live sky with the current conditions, daily and hourly forecast, sunrise and sunset | **Lunaria Weather** widget (included, add it from *Add Widgets*): the same layout on the desktop, or a temperature in the bar that opens it. Sky drawn live for the weather and time of day (clouds, sun rays, rain, snow, stars), colour weather icons, Standby clock, search to add cities. Data from [Open-Meteo](https://open-meteo.com) (free, no account or key). Follows the light or dark color scheme |
-| Login and lock screens: large clock, user picture, rounded password field, round corner buttons | **Lunaria** lock screen and **Lunaria** SDDM login screen, same design. On the lock screen the clock moves up when you touch the mouse or keyboard |
-| Clock styles (Customization app) | Classic, Inverted, Stacked, Text and One with `set-clock-style.sh` |
+| Lock screen: a huge bold clock, the music playing in a glass card tinted with the album colors and an album pill, the user picture and name side by side, a wide glass password field with an eye | **Lunaria** lock screen: the same (seek bar and previous/play/next work), the user and the field appear when you touch the mouse or keyboard. The **Lunaria** SDDM login screen has the same clock, user row and field, plus round corner buttons |
+| Notification counter and notification center | **Lunaria Notifications** widget: a ring with the number of unread notifications (hidden when there are none) that opens a glass list with "Do not disturb" and "Clear all" |
+| Terminal: dark see-through glass | **Lunaria** Konsole profile (dark navy, 82 % opaque, blurred) set as the default |
+| Clock styles (Customization app) | Bold, Classic, Inverted, Stacked, Text and One with `set-clock-style.sh` |
 | Launcher and notifications in dark glass | Same slate glass for every popup, with glass search fields and rounded highlights |
 | You can see what is behind windows | Apps and title bars are 80 % opaque with the desktop blurred behind them. Video players, image and document viewers, editors and creative apps stay opaque |
 | Bold animations with real frosted glass | **Lunaria Open** effect: the window rises from below as a blurred, milky, see-through glass pane and the glass clears with a bounce. **Lunaria Minimize** effect: the window frosts over and dives into its taskbar icon, then springs back. Popups of the Activity Bar fade in from blurred to sharp. Desktops slide, popups fade |
 | Colorful glossy icons | **WhiteSur** icon pack (the closest match), Papirus as fallback |
 | Rounded white cursor with a black outline | **Bibata Modern Ice** |
 | Rounded geometric font | **DM Sans** (Inter as fallback) |
-| Day and night wallpapers | Original **Halo**, **Halo Night**, **Clouds**, **Clouds Night** and **Glass** wallpapers (4K) |
+| Day and night wallpapers, a huge glowing blue disc | Original **Arc** and **Arc Night** (default, also on the lock and login screens), **Halo**, **Halo Night**, **Clouds**, **Clouds Night** and **Glass** wallpapers (4K) |
 | Index (file search) | Type in Index (`Super`) or in KRunner (`Alt+Space`) |
 | Multitasking | `Meta+W` opens the Overview |
 | Automatic light/dark | Lunaria during the day, Lunaria Dark at night (Plasma 6.5+) |
 
 ## Finishing touches (5 minutes, optional)
 
-1. **Wallpaper**: right-click the desktop › *Configure Desktop* › pick **Lunaria Halo**, **Lunaria Clouds**, **Lunaria Glass** or a Night version.
+1. **Wallpaper**: right-click the desktop › *Configure Desktop* › pick **Lunaria Arc**, **Lunaria Halo**, **Lunaria Clouds**, **Lunaria Glass** or a Night version.
 2. **Effect timings**: *System Settings › Window Management › Desktop Effects* lists **Lunaria window open/close** and **Lunaria minimize**.
 
 ## Known limits
@@ -162,13 +165,16 @@ plasmoids/org.lunaria.activitybar/  Activity Bar widget (music and status pills)
 plasmoids/org.lunaria.index/    Index launcher (Super key)
 plasmoids/org.lunaria.weather/  Weather widget (Open-Meteo)
 plasmoids/org.lunaria.edgespacer/   keeps the logo in place when the bar docks
+plasmoids/org.lunaria.separator/    short line after the logo
+plasmoids/org.lunaria.notifications/  notification ring and notification center
+konsole/                        Lunaria terminal profile and colors
 lockscreen/                     lock screen + the login script that installs it
 sddm/lunaria/                   SDDM login screen (Clock.qml, RoundButton.qml shared with lockscreen/)
 set-logo.sh                     change the launcher logo
 set-clock-style.sh              change the clock of the lock and login screens
 look-and-feel/org.lunaria.*     light and dark global themes + bar layout
 wallpapers/Lunaria*/            4K wallpapers
-icons/logos/                    built-in launcher logos (orbit, crescent, halo, classic)
+icons/logos/                    built-in launcher logos (sparkle, orbit, crescent, halo, classic)
 tools/generate.py               regenerates everything from the palette (colors at the top of the file)
 tools/render-wallpapers.sh      renders tools/wallpaper-src/*.svg to 4K PNG
 docs/                           screenshots, FEATURES.md (every LunariaOS feature and its status)

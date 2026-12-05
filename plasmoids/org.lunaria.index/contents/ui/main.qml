@@ -42,13 +42,14 @@ PlasmoidItem {
     compactRepresentation: MouseArea {
         id: compact
         hoverEnabled: true
-        Layout.minimumWidth: Kirigami.Units.iconSizes.small
+        Layout.minimumWidth: Math.max(Kirigami.Units.iconSizes.small, height)
         Layout.preferredWidth: height
         onClicked: root.expanded = !root.expanded
 
         Kirigami.Icon {
-            anchors.fill: parent
-            anchors.margins: Math.round(parent.height * 0.12)
+            anchors.centerIn: parent
+            width: Math.round(Math.min(parent.width, parent.height) * 0.72)
+            height: width
             source: Plasmoid.icon
             active: compact.containsMouse || root.expanded
             scale: compact.pressed ? 0.9 : 1

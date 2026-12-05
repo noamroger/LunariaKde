@@ -1,6 +1,7 @@
 // Lunaria Activity Bar: the pills on the right of the LunariaOS taskbar.
 //  - music pill (cover + title) when something is playing; click: glass player
-//  - status pill (network + battery); click: quick status card
+//  - "Do not disturb" pill while notifications are silenced; click: turn off
+//  - status pill (network, bluetooth, volume, battery); click: status card
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
@@ -38,7 +39,7 @@ PlasmoidItem {
     }
     // album colour, or the Lunaria blue without a cover
     readonly property color albumColor: artUrl !== "" && albumColors.dominant.a > 0
-        ? albumColors.dominant : "#2F7BF5"
+        ? albumColors.dominant : "#4781FF"
 
     // --------------------------------------------------------------- status
     P5Support.DataSource {
@@ -56,6 +57,11 @@ PlasmoidItem {
     }
     readonly property string networkIcon: network.item ? network.item.iconName : "network-wireless-symbolic"
     readonly property string networkLabel: network.item ? network.item.label : ""
+
+    Loader { id: volume; source: "VolumeSource.qml" }
+    Loader { id: bluetooth; source: "BluetoothSource.qml" }
+    Loader { id: dnd; source: "DndSource.qml" }
+    readonly property bool dndActive: !!dnd.item && dnd.item.active
 
     function batteryIcon() {
         if (!hasBattery) return "battery-missing-symbolic";
@@ -82,14 +88,31 @@ PlasmoidItem {
 
     compactRepresentation: Item {
         id: compact
-        readonly property real pillHeight: Math.round(Math.max(height * 0.92, Kirigami.Units.gridUnit * 1.75))
-        Layout.minimumWidth: pills.implicitWidth
-        Layout.preferredWidth: pills.implicitWidth
+        // LunariaOS pills are about half the bar's height
+        readonly property real pillHeight: Math.round(Math.max(Kirigami.Units.gridUnit * 1.3, Math.min(height * 0.64, Kirigami.Units.gridUnit * 1.7)))
+        readonly property real iconSize: Math.round(pillHeight * 0.58)
+        readonly property real fontSize: Math.max(Kirigami.Theme.smallFont.pointSize, Kirigami.Theme.defaultFont.pointSize * 0.95)
+        // a little air between the last pill and the clock
+        Layout.minimumWidth: pills.implicitWidth + Kirigami.Units.smallSpacing * 2
+        Layout.preferredWidth: Layout.minimumWidth
+
+        component BarIcon: Kirigami.Icon {
+            anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+            width: compact.iconSize; height: width
+            color: "white"
+            isMask: true
+        }
+        component BarLabel: PlasmaComponents.Label {
+            anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+            color: "white"
+            font.weight: Font.Medium
+            font.pointSize: compact.fontSize
+        }
 
         RowLayout {
             id: pills
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Kirigami.Units.smallSpacing * 3
+            spacing: Kirigami.Units.smallSpacing * 2
 
             Pill {
                 id: musicPill
@@ -101,8 +124,8 @@ PlasmoidItem {
                 onClicked: root.open("music")
 
                 Rectangle {
-                    width: compact.pillHeight * 0.62; height: width
-                    radius: width * 0.28
+                    width: compact.pillHeight * 0.7; height: width
+                    radius: width * 0.3
                     anchors.verticalCenter: parent.verticalCenter
                     color: Qt.rgba(1, 1, 1, 0.15)
                     clip: true
@@ -113,21 +136,38 @@ PlasmoidItem {
                         visible: root.artUrl !== ""
                     }
                     Kirigami.Icon {
-                        anchors.fill: parent; anchors.margins: 3
+                        anchors.fill: parent; anchors.margins: 2
                         visible: root.artUrl === ""
                         source: "media-playback-start-symbolic"
                         color: "white"
                     }
                 }
-                PlasmaComponents.Label {
-                    anchors.verticalCenter: parent.verticalCenter
+                BarLabel {
                     text: root.track
-                    color: "white"
-                    font.weight: Font.Medium
-                    font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.25
                     elide: Text.ElideRight
                     width: Math.min(implicitWidth, Kirigami.Units.gridUnit * 9)
                 }
+            }
+
+            Pill {
+                id: dndPill
+                visible: root.dndActive
+                Layout.preferredHeight: compact.pillHeight
+                Layout.preferredWidth: implicitWidth
+                onClicked: if (dnd.item) dnd.item.toggle()
+                // a white "no entry" disc, as in LunariaOS
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: compact.iconSize * 0.9; height: width; radius: width / 2
+                    color: "white"
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: parent.width * 0.55; height: Math.max(2, Math.round(parent.width * 0.16))
+                        radius: height / 2
+                        color: "#0E1923"
+                    }
+                }
+                BarLabel { text: i18n("Do not disturb") }
             }
 
             Pill {
@@ -137,28 +177,22 @@ PlasmoidItem {
                 active: root.expanded && root.page === "status"
                 onClicked: root.open("status")
 
-                Kirigami.Icon {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Kirigami.Units.iconSizes.smallMedium; height: width
-                    source: root.networkIcon
-                    color: "white"
-                    isMask: true
+                BarIcon { source: root.networkIcon }
+                BarIcon {
+                    visible: !!bluetooth.item && bluetooth.item.available
+                    source: bluetooth.item ? bluetooth.item.iconName : ""
                 }
-                Kirigami.Icon {
-                    anchors.verticalCenter: parent.verticalCenter
+                BarIcon {
+                    visible: !!volume.item && volume.item.available
+                    source: volume.item ? volume.item.iconName : ""
+                }
+                BarIcon {
                     visible: root.hasBattery
-                    width: Kirigami.Units.iconSizes.smallMedium; height: width
                     source: root.batteryIcon()
-                    color: "white"
-                    isMask: true
                 }
-                PlasmaComponents.Label {
-                    anchors.verticalCenter: parent.verticalCenter
+                BarLabel {
                     visible: root.hasBattery
                     text: root.batteryPercent + "%"
-                    color: "white"
-                    font.weight: Font.Medium
-                    font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.25
                 }
             }
         }

@@ -59,6 +59,11 @@ if [ -d /usr/share/sddm/themes/lunaria ] && command -v sudo >/dev/null; then
   rm -f "$CONF/lunaria-sddm-previous"
 fi
 
+# Terminal back to its default profile, unless the backup had its own
+if [ "$(kreadconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile 2>/dev/null)" = Lunaria.profile ]; then
+  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile --delete
+fi
+
 # Turn the Lunaria effects off and the default ones back on
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_openEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key lunaria_minimizeEnabled false
@@ -72,6 +77,8 @@ rm -rf "$DATA/plasma/desktoptheme/lunaria" \
        "$DATA"/kwin*/effects/lunaria_* \
        "$DATA/plasma/plasmoids/org.lunaria.activitybar" \
        "$DATA/plasma/plasmoids/org.lunaria.weather" \
+       "$DATA"/plasma/plasmoids/org.lunaria.* \
+       "$DATA/konsole/Lunaria.profile" "$DATA/konsole/Lunaria.colorscheme" \
        "$DATA/icons/hicolor/256x256/apps/lunaria-start.png" \
        "$CONF/Kvantum/KvLunaria" "$CONF/Kvantum/KvLunariaDark" \
        "$DATA/icons/hicolor/scalable/apps/lunaria-start.svg" \

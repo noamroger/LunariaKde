@@ -13,7 +13,7 @@ GlassCard {
     property string batteryIcon
     property int batteryPercent
     property bool charging
-    tint: "#2F3749"
+    tint: "#0E1923"
     tintStrength: 0.35
 
     component Row2: RowLayout {
@@ -26,7 +26,7 @@ GlassCard {
             Layout.preferredWidth: Kirigami.Units.gridUnit * 2.2
             Layout.preferredHeight: Layout.preferredWidth
             radius: width / 2
-            color: "#2F7BF5"
+            color: "#4781FF"
             Kirigami.Icon { id: ic; anchors.centerIn: parent; width: Kirigami.Units.iconSizes.smallMedium; height: width; color: "white"; isMask: true }
         }
         ColumnLayout {

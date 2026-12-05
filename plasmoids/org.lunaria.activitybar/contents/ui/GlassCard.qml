@@ -9,7 +9,7 @@ import org.kde.kirigami as Kirigami
 Item {
     id: card
     property bool shown: false
-    property color tint: "#2F3749"
+    property color tint: "#0E1923"
     property real tintStrength: 0.55
     default property alias content: body.data
 
@@ -20,7 +20,7 @@ Item {
     // panel or to a screen edge) the card goes to the edge and the corners
     // on that side are square, so nothing of the frame peeks out.
     readonly property real rim: 7
-    readonly property real frameRadius: 22   // dialogs/background radius in the Lunaria style
+    readonly property real frameRadius: 18   // dialogs/background radius in the Lunaria style
     readonly property real cardRadius: frameRadius - rim
     readonly property real marginLeft: origin.x
     readonly property real marginTop: origin.y

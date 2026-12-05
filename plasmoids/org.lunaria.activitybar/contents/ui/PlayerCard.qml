@@ -15,7 +15,7 @@ GlassCard {
     property string artist
     property string artUrl
     property bool playing
-    property color accent: "#2F7BF5"
+    property color accent: "#4781FF"
     tint: accent
     tintStrength: 0.62
 

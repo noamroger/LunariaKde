@@ -1,7 +1,8 @@
 // Lunaria layout (matched to the LunariaOS videos):
 // a single floating bottom taskbar in slate glass.
 //  left  : launcher (half moon) | pinned and running apps
-//  right : Activity Bar pills (music, network/battery) · system tray · date and time
+//  right : system tray (app icons) · Activity Bar pills (music, do not
+//          disturb, status) · date and time · notification ring
 
 // install.sh fills this in with your previous pinned apps (comma separated)
 var savedLaunchers = "";
@@ -15,7 +16,7 @@ for (var i = 0; i < allDesktops.length; i++) {
     var d = allDesktops[i];
     d.wallpaperPlugin = "org.kde.image";
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-    d.writeConfig("Image", "file://" + userDataPath() + "/wallpapers/LunariaHalo");
+    d.writeConfig("Image", "file://" + userDataPath() + "/wallpapers/LunariaArc");
 }
 
 // ---------- taskbar
@@ -49,7 +50,7 @@ if (has("org.lunaria.index")) {
     launcher.writeConfig("showActionButtonCaptions", "false");
 }
 
-bar.addWidget("org.kde.plasma.marginsseparator");
+bar.addWidget(has("org.lunaria.separator") ? "org.lunaria.separator" : "org.kde.plasma.marginsseparator");
 
 var tasks = bar.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
@@ -62,11 +63,27 @@ tasks.writeConfig("launchers", savedLaunchers !== "" ? savedLaunchers : [
     "applications:systemsettings.desktop",
     "preferred://browser"
 ].join(","));
-tasks.writeConfig("iconSpacing", "2");
+tasks.writeConfig("iconSpacing", "0");
 tasks.writeConfig("indicateAudioStreams", "true");
 tasks.writeConfig("fill", "false");
 
 bar.addWidget("org.kde.plasma.panelspacer");
+
+// System tray for app icons and notifications; network, battery and media
+// already live in the Activity Bar pills
+var tray = bar.addWidget("org.kde.plasma.systemtray");
+if (has("org.lunaria.activitybar")) {
+    tray.currentConfigGroup = ["General"];
+    // network, bluetooth, volume and battery live in the status pill, and
+    // the notification ring replaces the bell: the tray keeps app icons
+    tray.writeConfig("hiddenItems", ["org.kde.plasma.networkmanagement",
+        "org.kde.plasma.battery", "org.kde.plasma.mediacontroller",
+        "org.kde.plasma.bluetooth", "org.kde.plasma.volume",
+        "org.kde.plasma.notifications", "org.kde.plasma.clipboard",
+        "org.kde.plasma.devicenotifier", "org.kde.plasma.keyboardlayout",
+        "org.kde.plasma.cameraindicator", "org.kde.plasma.manage-inputmethod",
+        "org.kde.kscreen", "org.kde.plasma.brightness"]);
+}
 
 // "Activity Bar": music pill (cover + title) and network/battery pill
 if (has("org.lunaria.activitybar")) {
@@ -77,15 +94,6 @@ if (has("org.lunaria.activitybar")) {
     bar.addWidget("org.kde.plasma.mediacontroller");
 }
 
-// System tray for app icons and notifications; network, battery and media
-// already live in the Activity Bar pills
-var tray = bar.addWidget("org.kde.plasma.systemtray");
-if (has("org.lunaria.activitybar")) {
-    tray.currentConfigGroup = ["General"];
-    tray.writeConfig("hiddenItems", ["org.kde.plasma.networkmanagement",
-        "org.kde.plasma.battery", "org.kde.plasma.mediacontroller"]);
-}
-
 var clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("showDate", "true");
@@ -93,6 +101,15 @@ clock.writeConfig("dateDisplayFormat", "BesideTime");
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd d");
 clock.writeConfig("use24hFormat", "2");
+// a plain, medium-weight "Sat 21 22:57" like LunariaOS, not scaled to the bar
+clock.writeConfig("autoFontAndSize", "false");
+clock.writeConfig("fontSize", "11");
+clock.writeConfig("fontWeight", "500");
+
+// unread notification ring and notification center
+if (has("org.lunaria.notifications")) {
+    bar.addWidget("org.lunaria.notifications");
+}
 
 if (has("org.lunaria.edgespacer")) {
     bar.addWidget("org.lunaria.edgespacer");

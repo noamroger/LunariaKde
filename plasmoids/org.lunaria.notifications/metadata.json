@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "Tasks",
+        "Description": "Notification counter for the taskbar (a ring with the number of unread notifications) and a glass notification center, as in LunariaOS",
+        "Icon": "preferences-desktop-notification-bell",
+        "Id": "org.lunaria.notifications",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria Notifications",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
