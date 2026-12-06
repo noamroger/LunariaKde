@@ -707,7 +707,9 @@ def build():
         "preferences-desktop-display-nightcolor", "night-color")
     add("apps", "kdeconnect", app_phone(), "org.kde.kdeconnect.app", "org.kde.kdeconnect", "kdeconnect-app",
         "org.kde.kdeconnect.sms", "phone", "gsconnect", "org.gnome.Shell.Extensions.GSConnect", "smartphone")
-    add("apps", "lunaria", app_start(), "start-here", "start-here-kde", "distributor-logo", "lunaria-os")
+    # never name an icon "lunaria": KDE strips "lunaria-start" (the launcher logo,
+    # in hicolor) down to "lunaria" and would find it here first
+    add("apps", "start-here", app_start(), "start-here-kde", "distributor-logo")
     add("apps", "partitionmanager", drive(), "org.kde.partitionmanager", "gnome-disks", "org.gnome.DiskUtility",
         "gparted", "disk-utility", "drive-harddisk-app", "baobab", "org.gnome.baobab", "filelight", "org.kde.filelight")
 
