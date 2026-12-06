@@ -5,7 +5,7 @@ section of the version being published into the GitHub release notes, so
 each new version needs its own `## X.Y.Z` section before VERSION is bumped
 on `main` (CI checks it).
 
-## Unreleased
+## 1.8.0
 
 ### Added
 - **Lunaria loading screen**: the KDE splash shown while the desktop starts
@@ -34,6 +34,8 @@ on `main` (CI checks it).
 ### Changed
 - The global themes now set the Lunaria icons and loading screen;
   `uninstall.sh` puts Breeze back when they still point to Lunaria.
+- Already on Lunaria? Run the one-line install again to get the new icons
+  and loading screen, then log out and back in.
 
 ## 1.7.1
 
