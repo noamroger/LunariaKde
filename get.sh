@@ -85,6 +85,39 @@ fi
 
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
+# download <url> <file>: one clean progress line. curl's own progress bar
+# turns into a bouncing "#=O=-" animation when the server gives no size
+# (GitHub branch archives, used by --dev), so the size is shown instead.
+download() {
+  local url="$1" out="$2" total=0 pid rc=0 size
+  if [ ! -t 2 ]; then
+    curl -fsSL "$url" -o "$out"
+    return
+  fi
+  # the headers are saved as they arrive: the size comes from the last hop
+  # (release files redirect to a storage server that refuses HEAD requests)
+  curl -fsSL -D "$out.headers" "$url" -o "$out" &
+  pid=$!
+  while kill -0 "$pid" 2>/dev/null; do
+    total="$(tr -d '\r' 2>/dev/null < "$out.headers" \
+            | awk 'tolower($1) == "content-length:" { n = $2 } END { print n + 0 }')" || total=0
+    size=0
+    [ -f "$out" ] && size="$(wc -c < "$out")"
+    if [ "${total:-0}" -gt 0 ]; then
+      awk -v s="$size" -v t="$total" 'BEGIN { p = int(s * 100 / t); if (p > 100) p = 100
+        bar = ""; for (i = 0; i < 30; i++) bar = bar (i < p * 30 / 100 ? "━" : "─")
+        printf "\r  %s %3d %%  %.1f / %.1f MB ", bar, p, s / 1048576, t / 1048576 }' >&2
+    else
+      awk -v s="$size" 'BEGIN { printf "\r  %.1f MB downloaded ", s / 1048576 }' >&2
+    fi
+    sleep 0.2
+  done
+  wait "$pid" || rc=$?
+  rm -f "$out.headers"
+  printf '\r\033[K' >&2
+  return "$rc"
+}
+
 # Downloads the theme into $TMP/lunaria-kde
 fetch_theme() {
   local url
@@ -96,7 +129,7 @@ fetch_theme() {
     url="https://github.com/$REPO/releases/download/$VERSION/lunaria-kde.tar.gz"
   fi
   say "Downloading Lunaria ($SOURCE_LABEL)…"
-  curl -fL --progress-bar "$url" -o "$TMP/lunaria.tar.gz" || die "Download failed: $url"
+  download "$url" "$TMP/lunaria.tar.gz" || die "Download failed: $url"
   mkdir -p "$TMP/extract"
   tar -xzf "$TMP/lunaria.tar.gz" -C "$TMP/extract"
   local dir

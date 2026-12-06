@@ -24,6 +24,13 @@ on `main` (CI checks it).
   same drawings. Every other icon falls back to WhiteSur, Papirus or Breeze.
   `install.sh --no-icons` keeps the previous icon pack.
 
+### Fixed
+- **Garbled download progress** in the one-line install: with `--dev`,
+  GitHub sends the archive without its size and curl's progress bar turned
+  into a bouncing `#=O=-` animation. `get.sh` now draws one clean line: a bar
+  with the percentage when the size is known, the downloaded megabytes
+  otherwise.
+
 ### Changed
 - The global themes now set the Lunaria icons and loading screen;
   `uninstall.sh` puts Breeze back when they still point to Lunaria.
