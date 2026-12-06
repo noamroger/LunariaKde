@@ -4,7 +4,7 @@ Comment=Icons for Lunaria: glossy free-form app icons, blue folders, white pages
 Inherits=WhiteSur,Papirus-Light,breeze,hicolor
 Example=folder
 DisplayDepth=32
-FollowsColorScheme=false
+FollowsColorScheme=true
 DesktopDefault=48
 ToolbarDefault=22
 MainToolbarDefault=22
@@ -12,7 +12,7 @@ SmallDefault=16
 PanelDefault=48
 DialogDefault=32
 
-Directories=apps/scalable,places/scalable,mimetypes/scalable,devices/scalable
+Directories=apps/scalable,places/scalable,mimetypes/scalable,devices/scalable,status/scalable
 
 [apps/scalable]
 Size=64
@@ -40,4 +40,11 @@ Size=64
 MinSize=16
 MaxSize=512
 Context=Devices
+Type=Scalable
+
+[status/scalable]
+Size=64
+MinSize=16
+MaxSize=512
+Context=Status
 Type=Scalable

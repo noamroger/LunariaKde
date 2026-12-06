@@ -211,6 +211,13 @@ install_icons() { # install_icons <folder> <display name> <fallbacks>
   mkdir -p "$DATA/icons"
   cp -r "$HERE/icon-theme/Lunaria" "$dest"
   sed -i -e "s/^Name=.*/Name=$2/" -e "s/^Inherits=.*/Inherits=$3,hicolor/" "$dest/index.theme"
+  # light symbols on the dark variant (KDE recolours them anyway, GTK does not)
+  [ "$1" = Lunaria-Dark ] && find "$dest/status" -type f -name '*.svg' -exec sed -i 's/color:#232629/color:#F2F4F7/' {} +
+  # status, action and other icons the fallback themes draw keep their own
+  # look instead of a Lunaria drawing with a similar name (see the script)
+  local -a fb
+  IFS=, read -r -a fb <<< "$3,hicolor"
+  "$HERE/icon-theme/link-fallbacks.sh" "$dest" "${fb[@]}" >/dev/null || warn "Icon fallbacks not linked for $1."
 }
 if [ "$LUNARIA_ICONS" = 1 ] && [ -f "$HERE/icon-theme/Lunaria/index.theme" ]; then
   install_icons Lunaria "Lunaria" "$ICONS_LIGHT,breeze"

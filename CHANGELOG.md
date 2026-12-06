@@ -5,6 +5,32 @@ section of the version being published into the GitHub release notes, so
 each new version needs its own `## X.Y.Z` section before VERSION is bumped
 on `main` (CI checks it).
 
+## 1.8.1
+
+### Fixed
+- **Wrong icons outside of files** with the Lunaria icon theme. When KDE
+  does not find an icon, it tries shorter names inside the same theme first
+  (`audio-volume-high` → `audio` → `audio-x-generic`), so Lunaria drawings
+  showed up in the wrong places: the music file page on the volume popup and
+  on the "playing audio" badge of taskbar apps, the screen icon on the power
+  buttons (`system-shutdown`, `system-log-out`), the big folder on "New
+  folder" buttons, the gear on every System Settings page, the weather app
+  on weather states, the info disc on every dialog. The installer now links
+  the exact status, action and other icons of WhiteSur (or Papirus) and
+  Breeze into the Lunaria theme, so KDE finds them first, and the Lunaria
+  drawings only answer for the apps, folders, devices and file types they
+  were made for. Generic aliases such as `settings`, `system`, `help-about`
+  or `dialog-information` were removed.
+- **Monochrome icons follow the colours again**: the theme now tells KDE to
+  recolour symbolic icons, so bar, tray and menu symbols are light on the
+  dark bar and in dark mode.
+
+### Added
+- **Lunaria volume, microphone and brightness icons** for the bar, the
+  taskbar badges and the on-screen popups: a rounded speaker with one to
+  three waves or a cross (muted), a microphone with its level, a sun with
+  longer rays as the brightness grows. They follow the colour scheme.
+
 ## 1.8.0
 
 ### Added

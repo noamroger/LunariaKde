@@ -20,8 +20,8 @@ jobs:
 
       - name: Shell scripts
         run: |
-          bash -n install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh tools/render-splash.sh
-          shellcheck -S warning install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh tools/render-splash.sh
+          bash -n install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh tools/render-splash.sh icon-theme/link-fallbacks.sh
+          shellcheck -S warning install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh tools/render-splash.sh icon-theme/link-fallbacks.sh
           sh -n lockscreen/lunaria-lockscreen.sh
           shellcheck -S warning -s sh lockscreen/lunaria-lockscreen.sh
 

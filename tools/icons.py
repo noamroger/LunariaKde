@@ -25,6 +25,7 @@ CONTEXTS = {
     "places": "Places",
     "mimetypes": "MimeTypes",
     "devices": "Devices",
+    "status": "Status",
 }
 
 ICONS = {}   # (context, name) -> svg text
@@ -637,87 +638,151 @@ def computer():
     return svg(g, "\n".join(b))
 
 
+
+# ------------------------------------------------------------ status icons
+# Small monochrome icons (bar, volume / brightness popups). They follow the
+# color scheme like Breeze's: KDE recolours everything drawn with the
+# ColorScheme-Text class.
+def mono(body):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">\n'
+            '<style id="current-color-scheme" type="text/css">.ColorScheme-Text { color:#232629; }</style>\n'
+            f'<g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round">{body}</g>\n</svg>\n')
+
+
+SPEAKER = ('<path d="M3.8 9.3 H6.6 L10.6 5.6 Q11.4 5 11.4 6 V18 Q11.4 19 10.6 18.4 L6.6 14.7 H3.8 '
+           'Q3 14.7 3 13.9 V10.1 Q3 9.3 3.8 9.3 Z" fill="currentColor"/>')
+WAVES = ('<path d="M14.6 9.6 Q15.9 12 14.6 14.4"/>',
+         '<path d="M16.9 7.6 Q19.4 12 16.9 16.4"/>',
+         '<path d="M19.2 5.6 Q22.9 12 19.2 18.4"/>')
+
+
+def volume(level):
+    """level: 0 (zero), 1 low, 2 medium, 3 high, -1 muted."""
+    b = SPEAKER
+    if level < 0:
+        b += '<path d="M15.5 9.5 L20.5 14.5"/><path d="M20.5 9.5 L15.5 14.5"/>'
+    else:
+        for i, w in enumerate(WAVES):
+            if i < level:
+                b += w
+            else:
+                b += w.replace('/>', ' stroke-opacity="0.3"/>')
+    return mono(b)
+
+
+def microphone(level):
+    """level: 1 low, 2 medium, 3 high, -1 muted."""
+    b = '<rect x="8.6" y="2.8" width="6.8" height="11.4" rx="3.4"/>'
+    if level > 0:
+        h = {1: 3.2, 2: 5.6, 3: 8.4}[level]
+        b += f'<rect x="10.3" y="{12.5 - h:.1f}" width="3.4" height="{h:.1f}" rx="1.7" fill="currentColor" stroke="none"/>'
+    b += '<path d="M5.8 11 Q5.8 17.2 12 17.2 Q18.2 17.2 18.2 11"/><path d="M12 17.2 V20.8"/><path d="M9 20.8 H15"/>'
+    if level < 0:
+        b += '<path d="M4.5 3.5 L19.5 20.5"/>'
+    return mono(b)
+
+
+def brightness(level):
+    """level: 0 off, 1 low, 2 medium, 3 high."""
+    core = '<circle cx="12" cy="12" r="3.8"' + (' fill="currentColor"/>' if level >= 2 else '/>')
+    b = core
+    if level > 0:
+        r1, r2 = 6.6, {1: 7.4, 2: 8.6, 3: 9.9}[level]
+        for i in range(8):
+            a = i * math.pi / 4
+            x1, y1 = 12 + r1 * math.cos(a), 12 + r1 * math.sin(a)
+            x2, y2 = 12 + r2 * math.cos(a), 12 + r2 * math.sin(a)
+            b += f'<path d="M{x1:.2f} {y1:.2f} L{x2:.2f} {y2:.2f}"/>'
+    return mono(b)
+
+
+def add_status(name, text, *aliases):
+    names = [name + "-symbolic"]
+    for a in aliases:
+        names += [a, a + "-symbolic"]
+    add("status", name, text, *names)
+
 # ------------------------------------------------------------ catalogue
 def build():
     # applications
-    add("apps", "system-file-manager", folder(), "org.kde.dolphin", "dolphin", "file-manager",
-        "org.gnome.Nautilus", "nautilus", "thunar", "org.xfce.thunar", "nemo", "pcmanfm", "pcmanfm-qt", "caja",
-        "folder-manager", "files")
-    add("apps", "utilities-terminal", app_terminal(), "org.kde.konsole", "konsole", "terminal", "org.gnome.Terminal",
+    add("apps", "system-file-manager", folder(), "org.kde.dolphin", "dolphin",
+        "org.gnome.Nautilus", "nautilus", "thunar", "org.xfce.thunar", "nemo", "pcmanfm", "pcmanfm-qt", "caja")
+    add("apps", "utilities-terminal", app_terminal(), "org.kde.konsole", "konsole", "org.gnome.Terminal",
         "gnome-terminal", "org.gnome.Console", "kgx", "xterm", "org.xfce.terminal", "xfce4-terminal", "qterminal",
-        "org.kde.yakuake", "yakuake", "Terminal", "lxterminal", "terminator", "tilix", "com.gexperts.Tilix")
-    add("apps", "preferences-system", app_settings(), "systemsettings", "org.kde.systemsettings", "preferences-desktop",
-        "gnome-control-center", "org.gnome.Settings", "gnome-settings", "settings", "xfce4-settings-manager",
-        "org.xfce.settings.manager", "configurator", "applications-system", "system-settings")
+        "org.kde.yakuake", "yakuake", "lxterminal", "terminator", "tilix", "com.gexperts.Tilix")
+    add("apps", "preferences-system", app_settings(), "systemsettings", "org.kde.systemsettings",
+        "gnome-control-center", "org.gnome.Settings", "gnome-settings", "xfce4-settings-manager",
+        "org.xfce.settings.manager", "applications-system")
     add("apps", "accessories-calculator", app_calculator(), "org.kde.kcalc", "kcalc", "org.gnome.Calculator",
-        "gnome-calculator", "galculator", "calculator", "qalculate", "qalculate-qt", "io.github.Qalculate",
+        "gnome-calculator", "galculator", "qalculate", "qalculate-qt", "io.github.Qalculate",
         "org.kde.kalk", "kalk", "speedcrunch")
     add("apps", "preferences-system-time", app_clock(), "org.kde.kclock", "kclock", "org.gnome.clocks",
-        "gnome-clocks", "clock", "alarm-clock", "time-admin", "preferences-desktop-time")
-    add("apps", "multimedia-audio-player", app_music(), "org.kde.elisa", "elisa", "audio-player", "rhythmbox",
+        "gnome-clocks", "time-admin", "preferences-desktop-time")
+    add("apps", "multimedia-audio-player", app_music(), "org.kde.elisa", "elisa", "rhythmbox",
         "org.gnome.Rhythmbox3", "org.gnome.Music", "gnome-music", "juk", "org.kde.juk", "strawberry",
         "org.strawberrymusicplayer.strawberry", "amarok", "org.kde.amarok", "clementine", "lollypop",
-        "org.gnome.Lollypop", "audacious", "music", "applications-multimedia")
-    add("apps", "multimedia-photo-viewer", app_photos(), "org.kde.gwenview", "gwenview", "image-viewer", "eog",
+        "org.gnome.Lollypop", "audacious", "applications-multimedia")
+    add("apps", "multimedia-photo-viewer", app_photos(), "org.kde.gwenview", "gwenview", "eog",
         "org.gnome.eog", "org.gnome.Loupe", "shotwell", "org.gnome.Shotwell", "gthumb", "org.kde.koko", "koko",
-        "ristretto", "org.xfce.ristretto", "photos", "org.gnome.Photos", "gnome-photos", "applications-graphics")
-    add("apps", "accessories-notes", app_notes(), "org.kde.knotes", "knotes", "notes", "gnote", "org.gnome.Gnote",
-        "xpad", "org.kde.marknote", "marknote", "com.github.reds.notes", "postit")
+        "ristretto", "org.xfce.ristretto", "org.gnome.Photos", "gnome-photos", "applications-graphics")
+    add("apps", "accessories-notes", app_notes(), "org.kde.knotes", "knotes", "gnote", "org.gnome.Gnote",
+        "xpad", "org.kde.marknote", "marknote", "com.github.reds.notes")
     add("apps", "accessories-text-editor", app_texteditor(), "org.kde.kwrite", "kwrite", "gedit", "org.gnome.gedit",
-        "org.gnome.TextEditor", "gnome-text-editor", "mousepad", "org.xfce.mousepad", "text-editor", "pluma",
+        "org.gnome.TextEditor", "gnome-text-editor", "mousepad", "org.xfce.mousepad", "pluma",
         "featherpad", "leafpad", "xed")
-    add("apps", "accessories-code-editor", app_code(), "org.kde.kate", "kate", "code-editor",
-        "org.kde.kdevelop", "kdevelop", "applications-development", "org.gnome.Builder", "geany", "development")
+    add("apps", "accessories-code-editor", app_code(), "org.kde.kate", "kate",
+        "org.kde.kdevelop", "kdevelop", "applications-development", "org.gnome.Builder", "geany")
     add("apps", "weather-widget", app_weather(), "org.kde.kweather", "kweather", "org.gnome.Weather",
-        "gnome-weather", "weather", "weather-app")
-    add("apps", "internet-web-browser", app_browser(), "web-browser", "org.kde.falkon", "falkon",
-        "org.gnome.Epiphany", "epiphany", "browser", "org.kde.konqueror", "konqueror", "applications-internet")
-    add("apps", "internet-mail", app_mail(), "mail-client", "org.kde.kmail2", "kmail", "kmail2", "evolution",
-        "org.gnome.Evolution", "geary", "org.gnome.Geary", "mail", "applications-mail", "mailnag")
+        "gnome-weather")
+    add("apps", "internet-web-browser", app_browser(), "org.kde.falkon", "falkon",
+        "org.gnome.Epiphany", "epiphany", "org.kde.konqueror", "konqueror", "applications-internet")
+    add("apps", "internet-mail", app_mail(), "org.kde.kmail2", "kmail", "kmail2", "evolution",
+        "org.gnome.Evolution", "geary", "org.gnome.Geary", "applications-mail", "mailnag")
     add("apps", "office-calendar", app_calendar(), "org.kde.merkuro.calendar", "org.kde.kalendar", "kalendar",
-        "korganizer", "org.kde.korganizer", "org.gnome.Calendar", "gnome-calendar", "calendar", "x-office-calendar")
+        "korganizer", "org.kde.korganizer", "org.gnome.Calendar", "gnome-calendar", "x-office-calendar")
     add("apps", "system-software-install", app_store(), "plasmadiscover", "org.kde.discover", "org.gnome.Software",
-        "gnome-software", "software-store", "system-software-update", "software-center", "update-manager",
-        "softwarecenter", "applications-other", "package-install", "org.kde.discover.notifier",
+        "gnome-software", "system-software-update", "update-manager",
+        "softwarecenter", "applications-other", "org.kde.discover.notifier",
         "com.github.tchx84.Flatseal", "wine", "wine-installer", "lunaria-package-installer")
     add("apps", "utilities-archiver", app_archive(), "org.kde.ark", "ark", "file-roller", "org.gnome.FileRoller",
-        "engrampa", "xarchiver", "archive-manager", "org.gnome.ArchiveManager")
+        "engrampa", "xarchiver", "org.gnome.ArchiveManager")
     add("apps", "utilities-system-monitor", app_monitor(), "org.kde.plasma-systemmonitor", "plasma-systemmonitor",
-        "ksysguard", "gnome-system-monitor", "org.gnome.SystemMonitor", "system-monitor", "htop", "btop",
+        "ksysguard", "gnome-system-monitor", "org.gnome.SystemMonitor", "htop", "btop",
         "io.missioncenter.MissionCenter", "org.xfce.taskmanager", "xfce4-taskmanager")
     add("apps", "accessories-document-viewer", app_docviewer(), "org.kde.okular", "okular", "evince",
-        "org.gnome.Evince", "org.gnome.Papers", "atril", "document-viewer", "zathura", "org.pwmt.zathura",
+        "org.gnome.Evince", "org.gnome.Papers", "atril", "zathura", "org.pwmt.zathura",
         "accessories-dictionary")
     add("apps", "applets-screenshooter", app_screenshot(), "org.kde.spectacle", "spectacle", "gnome-screenshot",
-        "org.gnome.Screenshot", "accessories-screenshot", "screenshot", "flameshot", "org.flameshot.Flameshot",
+        "org.gnome.Screenshot", "accessories-screenshot", "flameshot", "org.flameshot.Flameshot",
         "screengrab", "ksnip", "xfce4-screenshooter", "org.xfce.screenshooter")
     add("apps", "multimedia-video-player", app_video(), "org.kde.haruna", "haruna", "org.kde.dragonplayer",
         "dragonplayer", "totem", "org.gnome.Totem", "mpv", "io.mpv.Mpv", "smplayer", "celluloid",
-        "io.github.celluloid_player.Celluloid", "video-player", "videos", "org.gnome.Showtime", "parole",
+        "io.github.celluloid_player.Celluloid", "org.gnome.Showtime", "parole",
         "org.xfce.Parole", "applications-video")
     add("apps", "accessories-camera", app_camera(), "org.kde.kamoso", "kamoso", "cheese", "org.gnome.Cheese",
-        "org.gnome.Snapshot", "camera-app", "camera", "webcamoid")
+        "org.gnome.Snapshot", "webcamoid")
     add("apps", "x-office-address-book", app_contacts(), "org.kde.kaddressbook", "kaddressbook", "org.gnome.Contacts",
-        "gnome-contacts", "contacts", "office-address-book")
+        "gnome-contacts", "office-address-book")
     add("apps", "help-browser", app_help(), "org.kde.khelpcenter", "khelpcenter", "help-contents", "yelp",
-        "org.gnome.Yelp", "help", "system-help", "help-about")
-    add("apps", "hwinfo", app_info(), "org.kde.kinfocenter", "kinfocenter", "dialog-information",
-        "preferences-system-details", "hardinfo", "about", "system-information")
-    add("apps", "night-light", app_nightlight(), "redshift", "redshift-gtk", "nightlight", "gammastep",
-        "preferences-desktop-display-nightcolor", "night-color")
+        "org.gnome.Yelp")
+    add("apps", "hwinfo", app_info(), "org.kde.kinfocenter", "kinfocenter",
+        "preferences-system-details", "hardinfo")
+    add("apps", "night-light", app_nightlight(), "redshift", "redshift-gtk", "gammastep",
+        "preferences-desktop-display-nightcolor")
     add("apps", "kdeconnect", app_phone(), "org.kde.kdeconnect.app", "org.kde.kdeconnect", "kdeconnect-app",
-        "org.kde.kdeconnect.sms", "phone", "gsconnect", "org.gnome.Shell.Extensions.GSConnect", "smartphone")
+        "org.kde.kdeconnect.sms", "gsconnect", "org.gnome.Shell.Extensions.GSConnect")
     # never name an icon "lunaria": KDE strips "lunaria-start" (the launcher logo,
     # in hicolor) down to "lunaria" and would find it here first
     add("apps", "start-here", app_start(), "start-here-kde", "distributor-logo")
     add("apps", "partitionmanager", drive(), "org.kde.partitionmanager", "gnome-disks", "org.gnome.DiskUtility",
-        "gparted", "disk-utility", "drive-harddisk-app", "baobab", "org.gnome.baobab", "filelight", "org.kde.filelight")
+        "gparted", "baobab", "org.gnome.baobab", "filelight", "org.kde.filelight")
 
     # places
     for name, gl, aliases in (
         ("folder", None, ("inode-directory", "folder-blue", "folder-default", "folder-closed")),
-        ("user-home", "home", ("folder-home", "folder-blue-home", "user-home-symbolic-color")),
-        ("user-desktop", "desktop", ("folder-desktop", "desktop")),
+        ("user-home", "home", ("folder-home", "folder-blue-home")),
+        ("user-desktop", "desktop", ("folder-desktop",)),
         ("folder-documents", "documents", ("folder-txt", "folder-text", "folder-blue-documents")),
         ("folder-download", "download", ("folder-downloads", "folder-blue-download")),
         ("folder-music", "music", ("folder-sound", "folder-audio", "folder-blue-music")),
@@ -726,7 +791,7 @@ def build():
         ("folder-templates", "templates", ("folder-blue-templates",)),
         ("folder-publicshare", "public", ("folder-public", "folder-blue-public")),
         ("folder-remote", "network", ("folder-network", "network-workgroup", "folder-html", "folder-www")),
-        ("folder-development", "code", ("folder-code", "folder-script", "folder-projects", "folder-development-symbolic-color")),
+        ("folder-development", "code", ("folder-code", "folder-script", "folder-projects")),
         ("folder-recent", "recent", ("document-open-recent-folder",)),
         ("folder-cloud", "cloud", ("folder-onedrive", "folder-dropbox", "folder-nextcloud", "folder-gdrive")),
         ("folder-games", "games", ("folder-steam",)),
@@ -742,15 +807,35 @@ def build():
     add("devices", "drive-harddisk", drive(), "drive-harddisk-solidstate", "drive-harddisk-system",
         "drive-harddisk-root", "drive-partition", "harddrive", "drive-multidisk", "drive-harddisk-usb")
     add("devices", "drive-removable-media", drive("usb"), "drive-removable-media-usb", "drive-removable-media-usb-pendrive",
-        "media-flash", "media-removable", "drive-removable-media-usb-symbolic-color")
-    add("devices", "computer", computer(), "computer-laptop", "computer-desktop", "system", "video-display",
-        "preferences-desktop-display", "monitor")
+        "media-flash", "media-removable")
+    add("devices", "computer", computer(), "computer-laptop", "computer-desktop", "video-display",
+        "preferences-desktop-display")
+
+    # status: volume, microphone and brightness (bar and on-screen popups)
+    add_status("audio-volume-high", volume(3), "audio-volume-high-danger", "player-volume", "audio-on",
+               "audio-ready", "audio-speakers", "audio-volume-overamplified")
+    add_status("audio-volume-medium", volume(2))
+    add_status("audio-volume-low", volume(1), "audio-volume-low-danger")
+    add_status("audio-volume-zero", volume(0), "audio-volume-off")
+    add_status("audio-volume-muted", volume(-1), "player-volume-muted", "audio-off",
+               "audio-volume-muted-blocking")
+    add_status("microphone-sensitivity-high", microphone(3), "audio-input-microphone-high",
+               "audio-input-microphone", "microphone")
+    add_status("microphone-sensitivity-medium", microphone(2), "audio-input-microphone-medium")
+    add_status("microphone-sensitivity-low", microphone(1), "audio-input-microphone-low")
+    add_status("microphone-sensitivity-muted", microphone(-1), "audio-input-microphone-muted",
+               "microphone-disabled", "mic-off")
+    add_status("display-brightness-high", brightness(3), "video-display-brightness", "brightness-high",
+               "high-brightness", "display-brightness")
+    add_status("display-brightness-medium", brightness(2), "brightness-medium")
+    add_status("display-brightness-low", brightness(1), "brightness-low", "low-brightness")
+    add_status("display-brightness-off", brightness(0), "brightness-off")
 
     # mimetypes
     add("mimetypes", "text-x-generic", page(lines=True), "text-plain", "text-x-readme", "text-markdown",
         "text-x-log", "text-x-changelog", "text-x-copying", "text-x-authors", "text-rtf", "application-rtf",
         "text-csv")
-    add("mimetypes", "unknown", page(), "application-octet-stream", "application-x-zerosize", "empty")
+    add("mimetypes", "unknown", page(), "application-octet-stream", "application-x-zerosize")
     add("mimetypes", "application-pdf", page("documents", "#FF5A5F", "#D92D35"), "application-x-pdf",
         "application-postscript", "image-x-eps", "application-epub+zip", "application-x-mobipocket-ebook")
     add("mimetypes", "image-x-generic", page(art=picture_art), "image-png", "image-jpeg", "image-gif", "image-webp",
@@ -808,7 +893,7 @@ Comment=Icons for Lunaria: glossy free-form app icons, blue folders, white pages
 Inherits=WhiteSur,Papirus-Light,breeze,hicolor
 Example=folder
 DisplayDepth=32
-FollowsColorScheme=false
+FollowsColorScheme=true
 DesktopDefault=48
 ToolbarDefault=22
 MainToolbarDefault=22
