@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C93FF"/><stop offset="1" stop-color="#1C63E0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#79C3FF"/><stop offset="0.55" stop-color="#4FA2FF"/><stop offset="1" stop-color="#2F86FF"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3ECF8"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/><stop offset="0.25" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient><radialGradient id="g5" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.3"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="64" cy="112" rx="50" ry="6" fill="url(#g5)"/>
+<path d="M12 30 Q12 21 21 21 H49 Q53 21 56 24 L61 29 H107 Q116 29 116 38 V98 Q116 106 108 106 H20 Q12 106 12 98 Z" fill="url(#g1)"/>
+<rect x="19" y="35" width="90" height="52" rx="5" fill="url(#g3)"/>
+<rect x="10" y="45" width="108" height="61" rx="9" fill="url(#g2)"/>
+<rect x="11" y="46" width="106" height="59" rx="8" fill="none" stroke="url(#g4)" stroke-width="2"/>
+<path d="M19 105 H109" stroke="#174FB8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(46.00 60.50) scale(1.5000)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"><path d="M12 4 V15"/><path d="M7.5 10.5 L12 15 L16.5 10.5"/><path d="M5 19.5 H19"/></g>
+<g transform="translate(46.00 59.00) scale(1.5000)" fill="none" stroke="#1D5FD1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"><path d="M12 4 V15"/><path d="M7.5 10.5 L12 15 L16.5 10.5"/><path d="M5 19.5 H19"/></g>
+</svg>

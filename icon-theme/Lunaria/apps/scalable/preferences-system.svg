@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F3F6"/><stop offset="0.5" stop-color="#B9C0C9"/><stop offset="1" stop-color="#7E8692"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C636E"/><stop offset="1" stop-color="#2F343C"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2228"/><stop offset="1" stop-color="#3A4049"/></linearGradient><radialGradient id="g4" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.28"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="64" cy="117" rx="42" ry="6" fill="url(#g4)"/>
+<path d="M57.43 20.52 L58.78 10.26 L69.22 10.26 L70.57 20.52 L83.07 24.58 L90.19 17.08 L98.63 23.21 L93.70 32.30 L101.42 42.93 L111.59 41.05 L114.82 50.98 L105.48 55.43 L105.48 68.57 L114.82 73.02 L111.59 82.95 L101.42 81.07 L93.70 91.70 L98.63 100.79 L90.19 106.92 L83.07 99.42 L70.57 103.48 L69.22 113.74 L58.78 113.74 L57.43 103.48 L44.93 99.42 L37.81 106.92 L29.37 100.79 L34.30 91.70 L26.58 81.07 L16.41 82.95 L13.18 73.02 L22.52 68.57 L22.52 55.43 L13.18 50.98 L16.41 41.05 L26.58 42.93 L34.30 32.30 L29.37 23.21 L37.81 17.08 L44.93 24.58 Z" fill="url(#g1)" stroke="#5E6672" stroke-opacity="0.5" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="64" cy="62" r="31" fill="url(#g2)"/>
+<circle cx="64" cy="62" r="25" fill="url(#g1)"/>
+<circle cx="64" cy="62" r="13" fill="url(#g3)"/>
+<path d="M45 47 A25 25 0 0 1 83 47" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+</svg>

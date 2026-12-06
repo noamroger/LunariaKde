@@ -5,7 +5,7 @@ ColorScheme=LunariaDark
 widgetStyle=Breeze
 
 [kdeglobals][Icons]
-Theme=WhiteSur-dark
+Theme=Lunaria-Dark
 
 [plasmarc][Theme]
 name=lunaria
@@ -24,7 +24,7 @@ LayoutName=org.kde.breeze.desktop
 LayoutName=org.kde.breeze.desktop
 
 [ksplashrc][KSplash]
-Theme=org.kde.breeze.desktop
+Theme=org.lunaria.desktop.dark
 
 [Wallpaper]
 Image=LunariaArcNight

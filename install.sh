@@ -9,6 +9,7 @@
 #   ./install.sh --logo NAME     launcher logo: sparkle (default), orbit, crescent,
 #                                halo, classic, or the path to your own .svg/.png
 #   ./install.sh --no-sddm       keep your login screen (the Lunaria one needs sudo)
+#   ./install.sh --no-icons      keep WhiteSur (or Papirus) icons, not the Lunaria icon set
 #
 # Your current settings are backed up to ~/.config/lunaria-backup-<date>/
 # and ./uninstall.sh restores them.
@@ -24,6 +25,7 @@ DOWNLOAD=1
 RESET_LAYOUT=1
 LOGO=sparkle
 SDDM=1
+LUNARIA_ICONS=1
 while [ $# -gt 0 ]; do
   arg="$1"; shift
   case "$arg" in
@@ -35,7 +37,8 @@ while [ $# -gt 0 ]; do
     --no-download) DOWNLOAD=0 ;;
     --keep-layout) RESET_LAYOUT=0 ;;
     --no-sddm) SDDM=0 ;;
-    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+    --no-icons) LUNARIA_ICONS=0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -199,6 +202,22 @@ for k in kwin kwin-wayland kwin-x11; do
   mkdir -p "$DATA/$k/effects"; copy_dirs "$HERE/kwin-effects" "$DATA/$k/effects"
 done
 
+# Lunaria icons: the same drawings for both variants. Each copy falls back to
+# the icon pack that suits its colours (WhiteSur or Papirus, then Breeze) for
+# the icons Lunaria does not draw (brand logos, toolbar and status icons).
+install_icons() { # install_icons <folder> <display name> <fallbacks>
+  local dest="$DATA/icons/$1"
+  rm -rf "$dest"
+  mkdir -p "$DATA/icons"
+  cp -r "$HERE/icon-theme/Lunaria" "$dest"
+  sed -i -e "s/^Name=.*/Name=$2/" -e "s/^Inherits=.*/Inherits=$3,hicolor/" "$dest/index.theme"
+}
+if [ "$LUNARIA_ICONS" = 1 ] && [ -f "$HERE/icon-theme/Lunaria/index.theme" ]; then
+  install_icons Lunaria "Lunaria" "$ICONS_LIGHT,breeze"
+  install_icons Lunaria-Dark "Lunaria Dark" "$ICONS_DARK,breeze-dark"
+  ICONS_LIGHT=Lunaria; ICONS_DARK=Lunaria-Dark
+fi
+
 # Terminal: Lunaria profile (dark see-through glass, as in LunariaOS)
 mkdir -p "$DATA/konsole"
 cp -f "$HERE"/konsole/Lunaria.profile "$HERE"/konsole/Lunaria.colorscheme "$DATA/konsole/"
@@ -253,6 +272,9 @@ have plasma-apply-cursortheme && plasma-apply-cursortheme "$CURSOR" >/dev/null 2
 have plasma-apply-wallpaperimage && plasma-apply-wallpaperimage "$DATA/wallpapers/$WALL" >/dev/null 2>&1 || true
 k() { kwriteconfig6 "$@"; }
 k --file kdeglobals --group Icons --key Theme "$ICONS"
+# Loading screen shown while the desktop starts (Lunaria orb, light or dark)
+k --file ksplashrc --group KSplash --key Engine KSplashQML
+k --file ksplashrc --group KSplash --key Theme "$LNF"
 
 # App style: Kvantum (rounded, flat, blue accent) when installed, Breeze otherwise
 if has_lib 'qt6/plugins/styles/*kvantum'; then
@@ -426,5 +448,5 @@ k --file kdeglobals --group KDE --key DefaultDarkLookAndFeel  org.lunaria.deskto
 have gtk-update-icon-cache && gtk-update-icon-cache -q "$DATA/icons/hicolor" 2>/dev/null || true
 
 say "Done! Log out and back in to apply everything."
-say "Icons: $ICONS · Cursor: $CURSOR · Font: $UI_FONT"
+say "Icons: $ICONS · Cursor: $CURSOR · Font: $UI_FONT · Loading screen: $LNF"
 say "To undo: $HERE/uninstall.sh"

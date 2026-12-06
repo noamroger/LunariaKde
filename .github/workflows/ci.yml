@@ -20,8 +20,8 @@ jobs:
 
       - name: Shell scripts
         run: |
-          bash -n install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh
-          shellcheck -S warning install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh
+          bash -n install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh tools/render-splash.sh
+          shellcheck -S warning install.sh uninstall.sh get.sh set-logo.sh set-clock-style.sh tools/render-wallpapers.sh tools/render-splash.sh
           sh -n lockscreen/lunaria-lockscreen.sh
           shellcheck -S warning -s sh lockscreen/lunaria-lockscreen.sh
 
@@ -59,6 +59,16 @@ jobs:
           for f in Main.qml metadata.desktop theme.conf; do test -f "sddm/lunaria/$f"; done
           grep -q '^    property string clockStyle:' lockscreen/LockScreen.qml
           grep -q '^clockStyle=' sddm/lunaria/theme.conf
+          for d in look-and-feel/*/; do
+            test -f "$d/contents/splash/Splash.qml"
+            for f in background.jpg orb.png crescent.png star.png; do test -f "$d/contents/splash/images/$f"; done
+          done
+          test -f icon-theme/Lunaria/index.theme
+          for f in apps/scalable/system-file-manager.svg places/scalable/folder.svg mimetypes/scalable/text-x-generic.svg; do
+            test -f "icon-theme/Lunaria/$f"
+          done
+          # every icon alias must point to an existing drawing
+          bad="$(find icon-theme -xtype l)"; [ -z "$bad" ] || { echo "::error::Broken icon links: $bad"; exit 1; }
 
       - name: Lock and login screens share their components
         run: |
@@ -72,6 +82,13 @@ jobs:
       - name: Generated files up to date
         run: |
           python3 tools/generate.py
+          python3 tools/icons.py
+          python3 tools/splash.py
+          git status --porcelain
+          test -z "$(git status --porcelain -- icon-theme look-and-feel tools)" || {
+            echo "::error::Generated files do not match tools/icons.py or tools/splash.py. Run them and commit the result."
+            exit 1
+          }
           git diff --exit-code -- . ':(exclude)wallpapers/**/*.png' || {
             echo "::error::Generated files do not match tools/generate.py. Run python3 tools/generate.py and commit the result."
             exit 1

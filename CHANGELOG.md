@@ -5,6 +5,29 @@ section of the version being published into the GitHub release notes, so
 each new version needs its own `## X.Y.Z` section before VERSION is bumped
 on `main` (CI checks it).
 
+## Unreleased
+
+### Added
+- **Lunaria loading screen**: the KDE splash shown while the desktop starts
+  is replaced by a Lunaria one, in light and dark. A glowing blue orb with
+  the crescent and star rises in on a pale sky (deep navy in dark mode), the
+  star twinkles, a thin blue pill shows the progress, and everything fades
+  into the desktop.
+- **Lunaria icon theme**: original glossy, free-form icons for the default
+  apps (Files, Terminal, Settings, Calculator, Clock, Music, Photos, Notes,
+  Text editor, Code editor, Weather, Browser, Mail, Calendar, Software store,
+  Archives, System monitor, Document viewer, Screenshot, Video, Camera,
+  Contacts, Help, Info center, Night light, KDE Connect, Disks), blue folders
+  with an engraved emblem (Home, Desktop, Documents, Downloads, Music,
+  Pictures, Videos…), trash, drives and white document pages with a coloured
+  badge for common file types. KDE, GNOME and Xfce app names all point to the
+  same drawings. Every other icon falls back to WhiteSur, Papirus or Breeze.
+  `install.sh --no-icons` keeps the previous icon pack.
+
+### Changed
+- The global themes now set the Lunaria icons and loading screen;
+  `uninstall.sh` puts Breeze back when they still point to Lunaria.
+
 ## 1.7.1
 
 ### Fixed

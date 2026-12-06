@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440"><defs><filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter><filter id="b140" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="140"/></filter><filter id="b180" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="180"/></filter><filter id="b200" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="200"/></filter></defs>
+<rect width="2560" height="1440" fill="#02050C"/>
+<circle cx="1280" cy="680" r="760" fill="#0B2C8F" opacity="0.75" filter="url(#b200)"/>
+<circle cx="1280" cy="1750" r="1000" fill="#0A3BD0" opacity="0.45" filter="url(#b200)"/>
+<circle cx="2600" cy="-100" r="700" fill="#0B2C7A" opacity="0.45" filter="url(#b180)"/>
+<circle cx="-50" cy="1500" r="700" fill="#0B2C7A" opacity="0.4" filter="url(#b180)"/>
+<circle cx="1280" cy="690" r="300" fill="#2F7BFF" opacity="0.25" filter="url(#b140)"/>
+<path d="M-100 1010 C 600 860, 1500 760, 2700 330" fill="none" stroke="#8EC5FF" stroke-opacity="0.28" stroke-width="3" filter="url(#b2)"/>
+<path d="M1650 1550 C 1800 1000, 2150 520, 2700 150" fill="none" stroke="#8EC5FF" stroke-opacity="0.18" stroke-width="2.5" filter="url(#b2)"/>
+<path d="M-100 380 C 500 300, 900 330, 1200 420" fill="none" stroke="#8EC5FF" stroke-opacity="0.12" stroke-width="2" filter="url(#b2)"/>
+</svg>

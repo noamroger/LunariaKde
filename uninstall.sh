@@ -27,6 +27,15 @@ else
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
 fi
 
+# Loading screen and icons: back to Breeze when they still point to Lunaria
+# (the backup may come from a previous Lunaria install)
+case "$(kreadconfig6 --file ksplashrc --group KSplash --key Theme 2>/dev/null)" in
+  org.lunaria.*) kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.kde.breeze.desktop ;;
+esac
+case "$(kreadconfig6 --file kdeglobals --group Icons --key Theme 2>/dev/null)" in
+  Lunaria|Lunaria-Dark) kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze ;;
+esac
+
 # KRunner back to its default place, unless the backup had its own setting
 if [ -z "$BACKUP" ] || [ ! -f "$BACKUP/krunnerrc" ]; then
   kwriteconfig6 --file krunnerrc --group General --key FreeFloating --delete
@@ -78,6 +87,7 @@ rm -rf "$DATA/plasma/desktoptheme/lunaria" \
        "$DATA/plasma/plasmoids/org.lunaria.activitybar" \
        "$DATA/plasma/plasmoids/org.lunaria.weather" \
        "$DATA"/plasma/plasmoids/org.lunaria.* \
+       "$DATA/icons/Lunaria" "$DATA/icons/Lunaria-Dark" \
        "$DATA/konsole/Lunaria.profile" "$DATA/konsole/Lunaria.colorscheme" \
        "$DATA/icons/hicolor/256x256/apps/lunaria-start.png" \
        "$CONF/Kvantum/KvLunaria" "$CONF/Kvantum/KvLunariaDark" \
