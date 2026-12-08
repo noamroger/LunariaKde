@@ -5,6 +5,26 @@ section of the version being published into the GitHub release notes, so
 each new version needs its own `## X.Y.Z` section before VERSION is bumped
 on `main` (CI checks it).
 
+## 1.8.2
+
+### Fixed
+- **The one-line install failed on most distributions** with
+  `curl: (3) URL rejected: Malformed input to a URL function` and
+  `Download failed: .../releases/download/13 (trixie)/lunaria-kde.tar.gz`.
+  `get.sh` loaded `/etc/os-release` to detect the distribution, and that file
+  sets its own `VERSION` variable (`13 (trixie)` on Debian 13, `24.04 LTS`
+  on Ubuntu, `43 (KDE Plasma Desktop Edition)` on Fedora…), which replaced
+  the release to download. `get.sh` now reads `/etc/os-release` in a
+  separate shell and only keeps the distribution name and family, and the
+  release tag lives in its own `RELEASE_TAG` variable. Every distribution
+  whose `os-release` has a `VERSION` line was affected (Arch was not).
+
+### Changed
+- `get.sh --version` now checks the tag before using it in the download
+  address: `1.8.2` is accepted and turned into `v1.8.2`, anything that is not
+  a release tag (spaces, slashes…) stops with a clear message instead of a
+  broken download.
+
 ## 1.8.1
 
 ### Fixed

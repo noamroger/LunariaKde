@@ -14,7 +14,7 @@
 set -euo pipefail
 
 REPO="noamroger/LunariaKde"
-VERSION="latest"
+RELEASE_TAG="latest"
 CHANNEL="release"
 ACTION=""
 ARGS=()
@@ -23,7 +23,7 @@ while [ $# -gt 0 ]; do
     --install) ACTION=install; shift ;;
     --uninstall) ACTION=uninstall; shift ;;
     --dev) CHANNEL="dev"; shift ;;
-    --version) VERSION="${2:?--version needs a release tag, e.g. v1.2.0}"; shift 2 ;;
+    --version) RELEASE_TAG="${2:?--version needs a release tag, e.g. v1.2.0}"; shift 2 ;;
     *) ARGS+=("$1"); [ -n "$ACTION" ] || ACTION=install; shift ;;
   esac
 done
@@ -36,7 +36,13 @@ have() { command -v "$1" >/dev/null 2>&1; }
 
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/lunaria-kde"
 SOURCE_LABEL="latest release"
-[ "$VERSION" != latest ] && SOURCE_LABEL="release $VERSION"
+case "$RELEASE_TAG" in
+  latest|v[0-9]*.[0-9]*.[0-9]*) ;;
+  [0-9]*.[0-9]*.[0-9]*) RELEASE_TAG="v$RELEASE_TAG" ;;
+  *) die "Invalid --version \"$RELEASE_TAG\": expected a release tag such as v1.8.1." ;;
+esac
+case "$RELEASE_TAG" in *[!A-Za-z0-9._-]*) die "Invalid --version \"$RELEASE_TAG\"." ;; esac
+[ "$RELEASE_TAG" != latest ] && SOURCE_LABEL="release $RELEASE_TAG"
 [ "$CHANNEL" = dev ] && SOURCE_LABEL="dev branch"
 
 # ------------------------------------------------------------ menu
@@ -72,10 +78,14 @@ fi
 
 # ------------------------------------------------------------ distribution
 DISTRO=unknown
+DISTRO_NAME=unknown
+# /etc/os-release is read in a subshell: sourcing it here would overwrite
+# this script's variables with the distribution's own (NAME, VERSION, ID…).
 if [ -r /etc/os-release ]; then
   # shellcheck disable=SC1091
-  . /etc/os-release
-  case " ${ID:-} ${ID_LIKE:-} " in
+  DISTRO_INFO="$(. /etc/os-release; printf '%s\n%s\n' "${PRETTY_NAME:-${NAME:-unknown}}" " ${ID:-} ${ID_LIKE:-} ")"
+  DISTRO_NAME="${DISTRO_INFO%%$'\n'*}"
+  case "${DISTRO_INFO#*$'\n'}" in
     *" debian "*|*" ubuntu "*) DISTRO=debian ;;
     *" fedora "*|*" rhel "*)   DISTRO=fedora ;;
     *" arch "*)                DISTRO=arch ;;
@@ -123,10 +133,10 @@ fetch_theme() {
   local url
   if [ "$CHANNEL" = dev ]; then
     url="https://github.com/$REPO/archive/refs/heads/dev.tar.gz"
-  elif [ "$VERSION" = latest ]; then
+  elif [ "$RELEASE_TAG" = latest ]; then
     url="https://github.com/$REPO/releases/latest/download/lunaria-kde.tar.gz"
   else
-    url="https://github.com/$REPO/releases/download/$VERSION/lunaria-kde.tar.gz"
+    url="https://github.com/$REPO/releases/download/$RELEASE_TAG/lunaria-kde.tar.gz"
   fi
   say "Downloading Lunaria ($SOURCE_LABEL)…"
   download "$url" "$TMP/lunaria.tar.gz" || die "Download failed: $url"
@@ -157,7 +167,7 @@ if [ "$ACTION" = uninstall ]; then
 fi
 
 # ------------------------------------------------------------ install
-say "Detected distribution: ${PRETTY_NAME:-unknown} ($DISTRO)"
+say "Detected distribution: $DISTRO_NAME ($DISTRO)"
 
 need=()
 for c in curl tar git fc-list; do have "$c" || need+=("$c"); done
