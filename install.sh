@@ -361,6 +361,32 @@ if [ -n "$QDBUS" ]; then
     >/dev/null 2>&1 || true
 fi
 
+# System tray: hide the system icons the Lunaria pills replace, also in kept
+# layouts and in bars set up by Lunaria 1.8.2 and older (on Plasma 6.0 to 6.4
+# the tray keeps its settings in a containment of its own, which they missed)
+if [ -n "$QDBUS" ]; then
+  say "System tray: hiding the icons the Lunaria pills replace…"
+  "$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+var hidden = ["org.kde.plasma.networkmanagement", "org.kde.plasma.battery",
+  "org.kde.plasma.mediacontroller", "org.kde.plasma.bluetooth", "org.kde.plasma.volume",
+  "org.kde.plasma.notifications", "org.kde.plasma.clipboard", "org.kde.plasma.devicenotifier",
+  "org.kde.plasma.keyboardlayout", "org.kde.plasma.keyboardindicator",
+  "org.kde.plasma.cameraindicator", "org.kde.plasma.manage-inputmethod", "org.kde.kscreen",
+  "org.kde.plasma.brightness", "org.kde.plasma.printmanager"];
+panels().forEach(function (p) {
+  if (p.widgets("org.lunaria.activitybar").length === 0) return;
+  p.widgets("org.kde.plasma.systemtray").forEach(function (tray) {
+    var conf = tray;
+    tray.currentConfigGroup = [];
+    var id = tray.readConfig("SystrayContainmentId", 0);
+    if (id) { var inner = desktopById(id); if (inner) conf = inner; }
+    conf.currentConfigGroup = ["General"];
+    conf.writeConfig("hiddenItems", hidden);
+    conf.writeConfig("shownItems", []);
+  });
+});' >/dev/null 2>&1 || warn "Could not hide the system tray icons: they stay in the bar."
+fi
+
 KEY_META=16777250        # Qt key codes: Meta
 KEY_ALT_SPACE=134217760  # Alt+Space
 KEY_ALT_F1=150994992     # Alt+F1

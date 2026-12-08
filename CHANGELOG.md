@@ -5,6 +5,28 @@ section of the version being published into the GitHub release notes, so
 each new version needs its own `## X.Y.Z` section before VERSION is bumped
 on `main` (CI checks it).
 
+## 1.8.3
+
+### Fixed
+- **The bar kept Plasma's own system tray icons** (clipboard, Bluetooth,
+  battery, brightness, network, volume…) next to the Lunaria status pill on
+  Plasma 6.0 to 6.4, which Debian 13 ships (Plasma 6.3). On those versions
+  the system tray keeps its settings in a containment of its own, named by
+  the widget's `SystrayContainmentId`, and the layout wrote the list of hidden
+  icons to the widget itself, where Plasma never reads it. The layout now
+  finds the tray's own containment when there is one (Plasma 6.5 and later
+  keep the settings in the widget, which still works).
+- Reinstalling now also fixes bars set up by Lunaria 1.8.2 and older, and
+  bars kept with `--keep-layout`: `install.sh` hides the same icons live in
+  every Lunaria bar's system tray.
+
+### Changed
+- The tray also hides the Caps Lock indicator (`keyboardindicator`) and the
+  printer queue (`printmanager`). The system widgets stay loaded, hidden, so
+  volume keys and notification popups keep working, and app icons (Discord,
+  Steam…) still show in the tray. Hidden widgets stay one click away under
+  the small arrow.
+
 ## 1.8.2
 
 ### Fixed
