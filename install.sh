@@ -448,6 +448,8 @@ SDDM_THEMES=/usr/share/sddm/themes
 if [ "$SDDM" = 1 ] && [ "$PACKAGES" = 1 ] && { have sddm || [ -d /usr/share/sddm ]; } && have sudo; then
   say "Login screen (SDDM): sudo may ask for your password…"
   SDDM_CONF=/etc/sddm.conf.d/kde_settings.conf
+  # read after kde_settings.conf (alphabetical order), so its value wins
+  SDDM_NO_OSK=/etc/sddm.conf.d/lunaria.conf
   tmp="$(mktemp -d)"
   cp -r "$HERE/sddm/lunaria" "$tmp/lunaria"
   cp "$DATA/wallpapers/$LOCK/contents/images/3840x2160.png" "$tmp/lunaria/background.png" 2>/dev/null \
@@ -464,7 +466,12 @@ if [ "$SDDM" = 1 ] && [ "$PACKAGES" = 1 ] && { have sddm || [ -d /usr/share/sddm
   if sudo sh -c "mkdir -p '$SDDM_THEMES' && rm -rf '$SDDM_THEMES/lunaria' && cp -r '$tmp/lunaria' '$SDDM_THEMES/lunaria' \
        && chmod -R a+rX '$SDDM_THEMES/lunaria' && mkdir -p /etc/sddm.conf.d" \
      && sudo kwriteconfig6 --file "$SDDM_CONF" --group Theme --key Current lunaria \
-     && sudo chmod 644 "$SDDM_CONF"; then
+     && sudo chmod 644 "$SDDM_CONF" \
+     && printf '%s\n' "# Written by Lunaria: no on-screen keyboard on the login screen" \
+          "# (SDDM shows Qt's virtual keyboard by default as soon as the" \
+          "# password field gets focus). Removed by uninstall.sh." \
+          "[General]" "InputMethod=" | sudo tee "$SDDM_NO_OSK" >/dev/null \
+     && sudo chmod 644 "$SDDM_NO_OSK"; then
     [ "$prev" = lunaria ] || [ -f "$CONF/lunaria-sddm-previous" ] || printf '%s\n' "$prev" > "$CONF/lunaria-sddm-previous"
   else
     warn "The login screen was not changed (sudo refused or failed)."

@@ -64,7 +64,7 @@ if [ -d /usr/share/sddm/themes/lunaria ] && command -v sudo >/dev/null; then
   else
     sudo kwriteconfig6 --file /etc/sddm.conf.d/kde_settings.conf --group Theme --key Current --delete || true
   fi
-  sudo rm -rf /usr/share/sddm/themes/lunaria || true
+  sudo rm -rf /usr/share/sddm/themes/lunaria /etc/sddm.conf.d/lunaria.conf || true
   rm -f "$CONF/lunaria-sddm-previous"
 fi
 

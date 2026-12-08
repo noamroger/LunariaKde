@@ -5,6 +5,28 @@ section of the version being published into the GitHub release notes, so
 each new version needs its own `## X.Y.Z` section before VERSION is bumped
 on `main` (CI checks it).
 
+## 1.8.4
+
+### Fixed
+- **A huge virtual keyboard covered the login screen** as soon as you clicked
+  the password field (seen on Debian 13). SDDM loads Qt's on-screen keyboard
+  by default (`InputMethod=qtvirtualkeyboard`) whenever the
+  `qml6-module-qtquick-virtualkeyboard` package is installed, and it opens
+  each time a text field gets focus, hiding the clock, the user row and the
+  field itself. `install.sh` now writes `/etc/sddm.conf.d/lunaria.conf` with
+  an empty `InputMethod=`, so the login screen never shows it. The file is
+  read after KDE's `kde_settings.conf`, so it wins over the SDDM default, and
+  it is only written when the Lunaria login screen is installed (not with
+  `--no-sddm`).
+- `uninstall.sh` removes `/etc/sddm.conf.d/lunaria.conf` along with the
+  Lunaria login screen, which brings back SDDM's default behaviour.
+
+### How to get it
+- Run the one-line installer again (or `./install.sh` from the archive);
+  `sudo` asks for your password to update the login screen. SDDM reads its
+  settings when it starts, so the keyboard is gone after the next reboot
+  (or after `sudo systemctl restart sddm`, which closes your session).
+
 ## 1.8.3
 
 ### Fixed

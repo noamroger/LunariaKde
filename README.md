@@ -94,7 +94,7 @@ Styles: `bold` (a huge, heavy time, default), `classic` (date above the time), `
   - Fedora: `sudo dnf install @kde-desktop-environment`
   - Arch: `sudo pacman -S plasma-meta`
 - A running Plasma session, preferably **Wayland** (smoother blur and animations).
-- The Lunaria login screen needs **SDDM** (the usual KDE login manager), version 0.21 or later with Qt 6.
+- The Lunaria login screen needs **SDDM** (the usual KDE login manager), version 0.21 or later with Qt 6. The installer also turns off SDDM's on-screen keyboard (`InputMethod=` in `/etc/sddm.conf.d/lunaria.conf`), which otherwise pops up over the login screen as soon as you click the password field.
 - The installer adds these packages: the **Aurorae** decoration engine (`kwin-style-aurorae` on Debian/Ubuntu, `aurorae` elsewhere, a separate package since Plasma 6.3), **Kvantum**, the Inter and JetBrains Mono fonts, and `git`/`curl`.
 
 ### Manual install
