@@ -28,5 +28,12 @@ global_theme_apply() {
 }
 
 global_theme_remove() {
+  local key
+  # the automatic day/night mode must not look for a theme that is gone
+  for key in DefaultLightLookAndFeel DefaultDarkLookAndFeel; do
+    case "$(kread --file kdeglobals --group KDE --key "$key")" in
+      org.lunaria.desktop*) k --file kdeglobals --group KDE --key "$key" --delete ;;
+    esac
+  done
   rm -rf "$DATA"/plasma/look-and-feel/org.lunaria.desktop*
 }

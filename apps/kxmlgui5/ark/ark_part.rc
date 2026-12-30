@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<gui name="ark_part" version="1">
+  <ToolBar name="mainToolBar" noMerge="1" iconText="icononly">
+    <text>Main Toolbar</text>
+    <Action name="extract"/>
+    <Action name="add"/>
+    <Spacer/>
+    <Action name="preview"/>
+    <Action name="openfile"/>
+    <Action name="deletefile"/>
+    <Separator/>
+    <Action name="edit_find"/>
+    <Action name="hamburger_menu"/>
+  </ToolBar>
+</gui>

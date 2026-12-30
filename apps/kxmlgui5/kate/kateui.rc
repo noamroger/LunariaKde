@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<gui name="kate" version="1">
+  <ToolBar name="mainToolBar" noMerge="1" iconText="icononly">
+    <text>Main Toolbar</text>
+    <Action name="file_new"/>
+    <Action name="file_open"/>
+    <Separator/>
+    <DefineGroup name="file_operations"/>
+    <Separator/>
+    <DefineGroup name="print_merge"/>
+    <Separator/>
+    <DefineGroup name="edit_operations"/>
+    <Separator/>
+    <DefineGroup name="find_operations"/>
+    <Separator/>
+    <DefineGroup name="zoom_operations"/>
+  </ToolBar>
+  <ToolBar name="hamburgerBar" noMerge="1" iconText="icononly">
+    <text>Hamburger Menu Toolbar</text>
+    <Spacer/>
+    <Action name="hamburger_menu"/>
+  </ToolBar>
+</gui>

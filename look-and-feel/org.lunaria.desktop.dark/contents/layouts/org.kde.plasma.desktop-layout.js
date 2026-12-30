@@ -11,15 +11,11 @@ var known = (typeof knownWidgetTypes !== "undefined") ? knownWidgetTypes : [];
 function has(id) { return known.indexOf(id) !== -1; }
 
 // ---------- wallpaper
-// "data" matters: without it userDataPath() is the home folder. A wallpaper
-// that does not exist can leave Plasma waiting for it forever, with a black
-// desktop and no bar.
+// The dynamic one. install.d/25-wallpapers.sh then puts back your own choice
+// when Lunaria was already installed.
 var allDesktops = desktops();
 for (var i = 0; i < allDesktops.length; i++) {
-    var d = allDesktops[i];
-    d.wallpaperPlugin = "org.kde.image";
-    d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-    d.writeConfig("Image", "file://" + userDataPath("data") + "/wallpapers/LunariaArcNight");
+    allDesktops[i].wallpaperPlugin = "org.lunaria.dynamic";
 }
 
 // ---------- taskbar
@@ -123,6 +119,19 @@ clock.writeConfig("fontWeight", "500");
 // unread notification ring and notification center
 if (has("org.lunaria.notifications")) {
     bar.addWidget("org.lunaria.notifications");
+}
+// The ring also shows the popups: turn off Plasma's applet in the system tray.
+// A new tray turns on every applet it does not know yet, hence knownItems.
+if (has("org.lunaria.notifications") && has("org.lunaria.activitybar")) {
+    var stock = "org.kde.plasma.notifications";
+    var items = function (key) {
+        var value = trayConfig.readConfig(key, "");
+        return (Array.isArray(value) ? value : String(value || "").split(","))
+            .filter(function (x) { return x !== "" && x !== stock; });
+    };
+    trayConfig.currentConfigGroup = ["General"];
+    trayConfig.writeConfig("knownItems", items("knownItems").concat([stock]));
+    trayConfig.writeConfig("extraItems", items("extraItems"));
 }
 
 if (has("org.lunaria.edgespacer")) {
