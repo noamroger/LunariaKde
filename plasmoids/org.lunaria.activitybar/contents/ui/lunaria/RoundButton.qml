@@ -20,7 +20,7 @@ Rectangle {
     border.width: filled ? 0 : 1
     border.color: Qt.rgba(1, 1, 1, 0.3)
     scale: mouse.pressed ? 0.92 : 1
-    Behavior on scale { NumberAnimation { duration: 100 } }
+    Behavior on scale { NumberAnimation { duration: Theme.durationPress; easing.type: Easing.OutCubic } }
     Behavior on color { ColorAnimation { duration: Theme.durationHover } }
 
     Shape {

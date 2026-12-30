@@ -149,9 +149,19 @@ WINDOW_SHADOW = {
 }
 
 # ---------------------------------------------------------------- motion (ms)
+# One curve for everything, Easing.OutCubic: fast at once, soft at the end, and no
+# bounce (LunariaOS has none). These are the times at KDE's normal animation
+# speed: Theme (qml.py) and KWin (motion.py) multiply them by the speed chosen in
+# System Settings, so never multiply them yourself.
 DURATION = {
-    "press": 120,        # a control answers the pointer
-    "hover": 150,        # colour changes on hover
+    "press": 120,        # a control answers the pointer; a menu goes away
+    "hover": 150,        # colour changes on hover; a menu appears
     "resize": 260,       # an element grows, shrinks or moves
-    "reveal": 360,       # a popup or card appears
+    "reveal": 360,       # a window, popup or card appears
+    "leave": 200,        # a window, popup or card goes away
+    "scene": 900,        # a whole picture changes: sky, wallpaper, chart
+    "loop": 1600,        # one way of a movement that repeats
 }
+# What "reduced motion" (set-motion.sh) turns off: things that travel or grow.
+# The others are colour changes and fades, which stay.
+MOVES = ("resize", "reveal", "loop")
