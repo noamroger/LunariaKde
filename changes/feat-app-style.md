@@ -6,7 +6,7 @@
   cards. The lines between the toolbar, the sidebar and the content are gone.
 - **Keyboard focus is easy to see:** a blue ring around the button or field. The
   button that Enter presses has a blue outline.
-- Dolphin shows the files on a card beside its sidebar.
+- Dolphin shows the files on a rounded card beside its sidebar.
 
 ### Fixed
 - **Readable text everywhere:** text has a contrast of at least 4.5:1 on its

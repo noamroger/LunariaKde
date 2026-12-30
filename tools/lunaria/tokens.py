@@ -23,10 +23,6 @@ PALETTES = {
         "glyph": "#111318",
         "pill": "#FFFFFF",
         "btn_hover": "#E8EDF4",
-        # window frame: rim, title, pill of buttons
-        "frame_rim": "#FFFFFF", "frame_rim_op": 0.80, "shadow_set": "light",
-        "title_fg": "#1C1C1C", "title_fg_inactive": "#5C626B",
-        "glyph_unfocused": "#5C626B", "pill_shadow": 0.075,
         # text and fills that must reach 4.5:1 (the plain accent and status
         # colours are too light under or as text)
         "accent_fill": "#2F6BEE",      # behind white text
@@ -39,6 +35,10 @@ PALETTES = {
         "tint_op": 0.20,               # accent behind a selected or checked item
         "hover_op": 0.05,              # "outline" colour behind a hovered item
         "groove": "#D9E0EA",           # empty part of sliders and progress bars
+        # window frame: rim, title, pill of buttons
+        "frame_rim": "#FFFFFF", "frame_rim_op": 0.80, "shadow_set": "light",
+        "title_fg": "#1C1C1C", "title_fg_inactive": "#5C626B",
+        "glyph_unfocused": "#5C626B", "pill_shadow": 0.075,
     },
     # LunariaOS dark mode: near-black neutral windows, #17191D cards
     "dark": {
@@ -55,9 +55,6 @@ PALETTES = {
         "glyph": "#F2F4F7",
         "pill": "#1D2025",
         "btn_hover": "#2C3037",
-        "frame_rim": "#1C1E22", "frame_rim_op": 0.87, "shadow_set": "dark",
-        "title_fg": "#FFFFFF", "title_fg_inactive": "#A3A9B2",
-        "glyph_unfocused": "#A3A9B2", "pill_shadow": 0,
         "accent_fill": "#1A68D6",
         "accent_text": "#5AA3FF", "fg_muted": "#969CA5",
         "negative_text": "#F7777B", "neutral_text": "#F5B340",
@@ -68,6 +65,9 @@ PALETTES = {
         "tint_op": 0.30,
         "hover_op": 0.07,
         "groove": "#33383F",
+        "frame_rim": "#1C1E22", "frame_rim_op": 0.87, "shadow_set": "dark",
+        "title_fg": "#FFFFFF", "title_fg_inactive": "#A3A9B2",
+        "glyph_unfocused": "#A3A9B2", "pill_shadow": 0,
     },
 }
 

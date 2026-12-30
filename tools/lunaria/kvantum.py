@@ -147,7 +147,7 @@ STATES = {"normal": 0.72, "focused": 1.0, "pressed": 1.0, "toggled": 1.0, "disab
 
 
 # ------------------------------------------------------------------ drawings
-def drawings(p):
+def drawings(p, view):
     s = Svg()
     fg, edge = p["fg"], p["ink"]
     accent, fill, tint = p["accent"], p["accent_fill"], p["tint_op"]
@@ -217,8 +217,8 @@ def drawings(p):
     for name in ("card", "tabframe"):
         s.frame(f"{name}-normal", c, [paint(edge, line_op), paint(p["card"], 1, 1)])
         s.icon(f"expand-{name}-normal", 8, box(0, 0, 8, 8, 0, "#000000"))
-    # 4 px at most: small frames, such as the swatches of the color dialog, lose that much
-    s.frame("common-normal", 4, [paint(edge, line_op), paint(p["view"], 1, 1)], interior=False)
+    gap, r = view
+    s.frame("common-normal", gap + r, [paint(edge, line_op, gap), paint(p["view"], 1, gap + 1)], interior=False)
 
     # ---- tabs: pills, the current one raised
     s.frame("tab-normal", R, [])
@@ -327,7 +327,7 @@ OPAQUE = ("kaffeine,kmplayer,subtitlecomposer,kdenlive,vlc,smplayer,smplayer2,av
           "obs,krita,gimp,blender,showfoto,gwenview,okular,kwrite,kate,kdevelop,libreoffice,soffice,steam")
 
 
-def settings(p):
+def settings(p, view):
     light = p["id"] == "LunariaLight"
     fg = p["fg"]
     faded = fg + ("99" if light else "8C")   # disabled text
@@ -421,7 +421,7 @@ def settings(p):
         "CheckBox": {**button, "frame": "false", "interior.element": "checkbox", "focusFrame": "false", "min_height": "+0.3font"},
         "Focus": {**button, "frame": "true", "frame.element": "focus", "frame.top": 2, "frame.bottom": 2,
                   "frame.left": 2, "frame.right": 2, **rounded(6)},
-        "GenericFrame": {**button, **frame("common", 4, 4), "interior": "false", **plain},
+        "GenericFrame": {**button, **frame("common", sum(view), sum(view)), "interior": "false", **plain},
         "LineEdit": {**button, **frame("lineedit", 5, 6), **margins(2, 4), **rounded(RADIUS["field"])},
         "ToolbarLineEdit": {"frame.element": "lineedit", "interior.element": "lineedit"},
         "DropDownButton": {**button, "indicator.element": "arrow-down"},
@@ -468,7 +468,16 @@ def settings(p):
     return "\n".join(f"[{name}]\n" + "".join(f"{k}={v}\n" for k, v in keys.items()) for name, keys in groups.items())
 
 
+# Border of the lists and other views: (margin around it, corner radius). The
+# content starts after both, and every small frame of an app loses that much:
+# above 4 px the swatches of the color dialog shrink to dashes. Dolphin has its
+# own variant (install.d/30-app-style.sh), where the files get a real card.
+VIEWS = {"KvLunaria": (0, 4), "KvLunariaFiles": (5, 12)}
+
+
 def generate():
-    for p, name in ((PALETTES["light"], "KvLunaria"), (PALETTES["dark"], "KvLunariaDark")):
-        write(f"kvantum/{name}/{name}.svg", drawings(p))
-        write(f"kvantum/{name}/{name}.kvconfig", settings(p))
+    for base, view in VIEWS.items():
+        for p, suffix in ((PALETTES["light"], ""), (PALETTES["dark"], "Dark")):
+            name = base + suffix
+            write(f"kvantum/{name}/{name}.svg", drawings(p, view))
+            write(f"kvantum/{name}/{name}.kvconfig", settings(p, view))
