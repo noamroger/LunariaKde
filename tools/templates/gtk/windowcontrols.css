@@ -1,0 +1,11 @@
+/* window buttons (GTK 4): one pill for the three. GTK draws its
+   own icons there: hide them and draw ours as the background. */
+windowcontrols { border-spacing: 0; }
+windowcontrols:not(.empty) {
+  background-color: @l_card; border-radius: 999px; margin-top: @@pill_margin@@px; margin-bottom: @@pill_margin@@px;
+  box-shadow: 0 1px 3px alpha(#000000, 0.06); }
+windowcontrols > button.minimize, windowcontrols > button.maximize, windowcontrols > button.close {
+  background-color: transparent; background-repeat: no-repeat; background-position: center;
+  border: none; box-shadow: none; margin: 0; padding: 0; min-width: 36px; min-height: 32px; color: @l_fg; }
+windowcontrols > button.minimize > image, windowcontrols > button.maximize > image, windowcontrols > button.close > image { opacity: 0; }
+@@buttons4@@

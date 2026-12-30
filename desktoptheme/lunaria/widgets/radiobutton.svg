@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="138" viewBox="0 0 24 138">
+<style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#F2F5F8;}.ColorScheme-Background{color:#0E1923;}.ColorScheme-Highlight{color:#4781FF;}.ColorScheme-HighlightedText{color:#FFFFFF;}.ColorScheme-NegativeText{color:#F2555A;}</style>
+<rect id="hint-size" x="0" y="2" width="16" height="16" fill="#000000" fill-opacity="0.002"/>
+<g id="normal"><rect x="0" y="22" width="16" height="16" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 22)"><circle cx="8" cy="8" r="8" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/><circle cx="8" cy="8" r="7.4" class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="checked"><rect x="0" y="42" width="16" height="16" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 42)"><circle cx="8" cy="8" r="8" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1.0"/></g></g>
+<g id="symbol"><rect x="0" y="62" width="6" height="6" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 62)"><circle cx="3" cy="3" r="3" class="ColorScheme-HighlightedText" fill="currentColor" fill-opacity="1.0"/></g></g>
+<g id="hover"><rect x="0" y="72" width="16" height="16" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 72)"><circle cx="8" cy="8" r="8" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.12"/></g></g>
+<g id="focus"><rect x="0" y="92" width="22" height="22" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 92)"><circle cx="11" cy="11" r="10" class="ColorScheme-Highlight" fill="none" stroke="currentColor" stroke-opacity="1.0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="shadow"><rect x="0" y="118" width="16" height="16" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 118)"></g></g>
+</svg>
