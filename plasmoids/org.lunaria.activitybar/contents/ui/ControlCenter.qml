@@ -129,7 +129,8 @@ GlassCard {
 
         Rectangle {
             Layout.fillWidth: true
-            visible: volumeRow.visible || brightnessRow.visible
+            // from the data: "visible" of a child is false while a page covers the card
+            visible: (!!card.volume && card.volume.available) || (!!card.brightness && card.brightness.available)
             implicitHeight: sliders.implicitHeight + Kirigami.Units.smallSpacing * 3
             radius: Theme.radiusCard
             color: Qt.rgba(1, 1, 1, 0.06)

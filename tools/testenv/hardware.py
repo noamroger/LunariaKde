@@ -57,7 +57,7 @@ def wifi():
             name + ".AccessPoint", {"RsnFlags": dbus.UInt32(0x188), "Flags": dbus.UInt32(1)})
     active = nm.AddActiveConnection([dev], known, paths["home"], "home", 2)
     nm.SetDeviceActive(dev, active)
-    dbus.Interface(dbus.SystemBus().get_object(name, dev), MOCK).UpdateProperties(
+    dbus.Interface(dbus.SystemBus().get_object(name, dev), MOCK).AddProperties(
         name + ".Device.Wireless", {"ActiveAccessPoint": dbus.ObjectPath(paths["home"], variant_level=1)})
     nm.AddProperties(name, {"PrimaryConnection": dbus.ObjectPath(active, variant_level=1),
                             "PrimaryConnectionType": "802-11-wireless"})
@@ -281,9 +281,9 @@ def sound():
         time.sleep(0.7)
     for name, label in (("speakers", "Built-in Speakers"), ("headset", "WH-1000XM5"), ("hdmi", "DELL U2723QE")):
         subprocess.run(["pactl", "load-module", "module-null-sink", f"sink_name={name}",
-                        f"sink_properties=device.description='{label}'"], stdout=subprocess.DEVNULL)
+                        f"sink_properties='device.description=\"{label}\"'"], stdout=subprocess.DEVNULL)
     subprocess.run(["pactl", "load-module", "module-null-sink", "media.class=Audio/Source/Virtual",
-                    "sink_name=mic", "sink_properties=device.description='Built-in Microphone'"],
+                    "sink_name=mic", "sink_properties='device.description=\"Built-in Microphone\"'"],
                    stdout=subprocess.DEVNULL)
     subprocess.run(["pactl", "set-default-sink", "speakers"])
     subprocess.run(["pactl", "set-sink-volume", "speakers", "62%"])

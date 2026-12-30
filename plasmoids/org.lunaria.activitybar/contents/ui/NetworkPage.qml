@@ -53,7 +53,7 @@ Page {
                                       || model.ConnectionState === PlasmaNM.Enums.Deactivating
             readonly property bool known: !!model.Uuid
             readonly property bool wireless: model.Type === PlasmaNM.Enums.Wireless
-            readonly property bool open: model.SecurityType === PlasmaNM.Enums.NoneSecurity
+            readonly property bool open: model.SecurityType <= PlasmaNM.Enums.NoneSecurity
                                       || model.SecurityType === PlasmaNM.Enums.OWE
             readonly property bool needsPassword: !known && wireless
                 && [PlasmaNM.Enums.StaticWep, PlasmaNM.Enums.WpaPsk, PlasmaNM.Enums.Wpa2Psk, PlasmaNM.Enums.SAE].indexOf(model.SecurityType) >= 0
