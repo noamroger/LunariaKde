@@ -39,7 +39,7 @@ PlasmaCore.Dialog {
         count = desktops.length;
         columns = Math.max(1, Workspace.desktopGridWidth);
         if (!visible) {
-            to = Math.max(0, desktops.indexOf(previous));
+            to = Math.max(0, previous ? desktops.indexOf(previous) : 0);
         }
         name = current.name;
         area = Workspace.clientArea(KWin.MaximizeArea, screen, current);
