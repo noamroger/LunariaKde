@@ -13,15 +13,18 @@ QtObject {
     readonly property color neutral: "#F5B340"   // warnings
     readonly property color positive: "#3DD68C"   // success
 
-    readonly property int radiusWindow: 18
+    readonly property int radiusWindow: 24
     readonly property int radiusPopup: 18
     readonly property int radiusPanel: 16
     readonly property int radiusTooltip: 14
     readonly property int radiusCard: 12
     readonly property int radiusField: 12
     readonly property int radiusItem: 10
-    readonly property int radiusControl: 9
-    readonly property int radiusButton: 7
+    readonly property int radiusButton: 18
+    readonly property int radiusBox: 14
+    readonly property int radiusMenu: 10
+    readonly property int radiusPlasma_control: 9
+    readonly property int radiusPlasma_button: 7
     readonly property int popupRim: 7   // glass visible around a popup's card
 
     readonly property int durationPress: 120

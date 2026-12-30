@@ -73,5 +73,5 @@ s/rightMargin: Kirigami\\.Units\\.smallSpacing \\* 2 /rightMargin: Kirigami.Unit
     write("shell/contents/configuration/panelconfiguration/PanelRepresentation.qml.sed", HEAD + f"""\
 s/color: Qt\\.tint(Kirigami\\.Theme\\.backgroundColor, Qt\\.rgba(1, 1, 1, 0\\.3))/color: Qt.tint(Kirigami.Theme.backgroundColor, Qt.rgba(1, 1, 1, 0.14))/
 s/border\\.color: Kirigami\\.Theme\\.highlightColor/border.color: Qt.alpha(Kirigami.Theme.textColor, 0.22)/
-s/radius: Kirigami\\.Units\\.cornerRadius/radius: {RADIUS["button"]}/
+s/radius: Kirigami\\.Units\\.cornerRadius/radius: {RADIUS["plasma_button"]}/
 """)

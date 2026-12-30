@@ -1,6 +1,5 @@
 ### Added
-- **Plasma's own widgets are drawn for Lunaria.** Buttons, text field frames,
-  check boxes, radio buttons, switches, sliders, scroll bars, progress bars,
+- **Plasma's own widgets are drawn for Lunaria.** Buttons, check boxes, radio buttons, switches, sliders, scroll bars, progress bars,
   tabs, lists, headers and the calendar no longer use the Breeze drawings: thin
   glass surfaces, round corners, one accent.
 - **Desktop widgets on rounded glass.** The calculator, calendar, clipboard and

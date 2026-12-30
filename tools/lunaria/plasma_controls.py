@@ -171,7 +171,7 @@ RAISED_RIM = (TEXT, BUTTON_RIM, 1)
 
 
 def buttons():
-    r, m, flat = RADIUS["button"], (10, 6), (6, 6)
+    r, m, flat = RADIUS["plasma_button"], (10, 6), (6, 6)
     s = Sheet()
     s.frame("shadow", r, margins=0)
     s.frame("normal", r, RAISED, RAISED_RIM, margins=m)
@@ -179,9 +179,9 @@ def buttons():
     s.frame("hover", r, (TEXT, 0.09), (TEXT, 0.16, 1), margins=0)
     s.frame("pressed", r, CHECKED, (TEXT, 0.16, 1), margins=m)
     # flat buttons: nothing until the pointer is on them
-    s.frame("toolbutton-hover", RADIUS["control"], (TEXT, 0.13), margins=flat)
-    s.frame("toolbutton-pressed", RADIUS["control"], CHECKED, margins=flat)
-    for prefix, r in (("focus", r), ("toolbutton-focus", RADIUS["control"])):
+    s.frame("toolbutton-hover", RADIUS["plasma_control"], (TEXT, 0.13), margins=flat)
+    s.frame("toolbutton-pressed", RADIUS["plasma_control"], CHECKED, margins=flat)
+    for prefix, r in (("focus", r), ("toolbutton-focus", RADIUS["plasma_control"])):
         s.frame(prefix, r + FOCUS_GAP, rim=(ACCENT, 1, 2), margins=FOCUS_GAP)
     s.save("widgets/button")
 
@@ -300,7 +300,7 @@ def lists():
 
     s = Sheet()
     for prefix in ("normal", "hover", "pressed"):
-        s.frame(prefix, RADIUS["control"], {"hover": (TEXT, 0.13), "pressed": CHECKED}.get(prefix), margins=8)
+        s.frame(prefix, RADIUS["plasma_control"], {"hover": (TEXT, 0.13), "pressed": CHECKED}.get(prefix), margins=8)
     s.save("widgets/menubaritem")
 
 
@@ -363,7 +363,7 @@ def tabs():
     s = Sheet()
     for prefix, pad in (("north-active-tab", 0), ("active-tab", 3), ("south-active-tab", 3),
                         ("west-active-tab", 3), ("east-active-tab", 3)):
-        s.frame(prefix, RADIUS["control"], (TEXT, 0.14), pad=pad, margins=(8, 5))
+        s.frame(prefix, RADIUS["plasma_control"], (TEXT, 0.14), pad=pad, margins=(8, 5))
     s.save("widgets/tabbar")
 
 
