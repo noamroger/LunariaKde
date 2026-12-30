@@ -5,8 +5,13 @@ its own files.
 
 ## Branches
 
-- Start from an up-to-date `dev`, in a branch `feat/...`, `fix/...` or
-  `refactor/...`. Merge `dev` into it before you push to `dev`.
+- Start from an up-to-date `main`, in a branch `feat/...`, `fix/...` or
+  `refactor/...`. It holds its own commits and `main`, nothing else: never merge
+  `dev` into it, or it would carry the unfinished work of others to `main`.
+- To try it with the rest, merge the branch into `dev` and resolve the conflicts
+  in that merge commit. Do not merge generated files by hand: merge their
+  sources, run `python3 tools/generate.py`, and commit the result there.
+- Branches reach `main` one at a time, once reviewed.
 - One subject per commit, in English.
 - Leave `VERSION`, `CHANGELOG.md` and `README.md` to the release branch. Describe
   your change in `changes/<type>-<name>.md` ([how](../changes/README.md)).
@@ -38,7 +43,7 @@ tools/check-modules.sh
 tools/changelog.py --check
 ```
 
-Compare with `dev` in the test session ([how](../tools/testenv/README.md)), light
+Compare with `main` in the test session ([how](../tools/testenv/README.md)), light
 and dark: pictures (`shot`, `compare.py`) and installed files (`snapshot`). Only
 what your branch is about may differ. If you touched the installer, also test an
 upgrade from the last release, `cycle`, and `uninstall.sh`.
