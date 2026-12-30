@@ -26,6 +26,11 @@ app_style_apply() {
 
 app_style_remove() {
   if [ -z "$BACKUP" ]; then k --file kdeglobals --group KDE --key widgetStyle Breeze; fi
+  # the choice of a style that is about to go, unless the backup had its own
+  if grep -qs '^theme=KvLunaria' "$CONF/Kvantum/kvantum.kvconfig"; then
+    rm -f "$CONF/Kvantum/kvantum.kvconfig"
+  fi
   rm -rf "$CONF/Kvantum/KvLunaria" "$CONF/Kvantum/KvLunariaDark" \
          "$DATA/color-schemes/LunariaDark.colors" "$DATA/color-schemes/LunariaLight.colors"
+  if [ -d "$CONF/Kvantum" ]; then rmdir --ignore-fail-on-non-empty "$CONF/Kvantum"; fi
 }
