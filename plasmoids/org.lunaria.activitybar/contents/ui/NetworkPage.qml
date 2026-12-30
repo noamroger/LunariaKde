@@ -72,7 +72,11 @@ Page {
                 if (busy) page.network.handler.deactivateConnection(model.ConnectionPath, model.DevicePath);
                 else if (known) page.network.handler.activateConnection(model.ConnectionPath, model.DevicePath, model.SpecificPath);
                 else if (needsPassword) ask(true);
-                else page.network.handler.addAndActivateConnection(model.DevicePath, model.SpecificPath);
+                else {
+                    // for a company network, KDE opens its own window to fill in
+                    page.network.handler.addAndActivateConnection(model.DevicePath, model.SpecificPath);
+                    if (wireless && !open) page.closeRequested();
+                }
             }
             // the list must not move while a password is typed
             function ask(on) {

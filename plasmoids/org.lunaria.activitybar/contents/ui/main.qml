@@ -74,21 +74,23 @@ PlasmoidItem {
     Loader { id: bluetoothLoader; source: "BluetoothSource.qml" }
     Loader { id: dndLoader; source: "DndSource.qml" }
     Loader { id: phoneLoader; source: "PhoneSource.qml" }
+    Loader { id: brightnessLoader; source: "BrightnessSource.qml" }
+    Loader { id: powerLoader; source: "PowerSource.qml" }
+    Loader { id: clipboardLoader; source: "ClipboardSource.qml" }
+    Loader { id: trayLoader }        // last: it asks which parts loaded
     readonly property var network: networkLoader.item
     readonly property var volume: volumeLoader.item
     readonly property var bluetooth: bluetoothLoader.item
     readonly property var dnd: dndLoader.item
     readonly property var phones: phoneLoader.item
-    readonly property alias tray: tray
+    readonly property var brightness: brightnessLoader.item
+    readonly property var power: powerLoader.item
+    readonly property var clipboard: clipboardLoader.item
+    // without it, Plasma's own tray simply stays in the bar
+    readonly property var tray: trayLoader.item
     readonly property string networkIcon: network ? network.iconName : "network-wireless-symbolic"
     readonly property string networkLabel: network ? network.label : ""
     readonly property bool dndActive: !!dnd && dnd.active
-
-    TraySource {
-        id: tray
-        containment: Plasmoid.containment
-        enabled: Plasmoid.configuration.appIcons
-    }
 
     // ------------------------------------------------------ dark mode, commands
     P5Support.DataSource {
@@ -114,7 +116,27 @@ PlasmoidItem {
         darkMode = on;
         run("plasma-apply-lookandfeel -a org.lunaria.desktop" + (on ? ".dark" : ""), readAppearance);
     }
-    Component.onCompleted: readAppearance()
+    Component.onCompleted: {
+        readAppearance();
+        trayLoader.setSource("TraySource.qml", {
+            containment: Qt.binding(() => Plasmoid.containment),
+            enabled: Qt.binding(() => Plasmoid.configuration.appIcons),
+            replaced: replacedWidgets()
+        });
+    }
+    // Plasma's own tray widgets that this one does the job of. When a library
+    // is missing or too old, Plasma's icon stays reachable instead.
+    function replacedWidgets() {
+        const ids = ["org.kde.plasma.mediacontroller", "org.kde.plasma.notifications"];
+        if (network) ids.push("org.kde.plasma.networkmanagement");
+        if (bluetooth) ids.push("org.kde.plasma.bluetooth");
+        if (volume) ids.push("org.kde.plasma.volume");
+        if (phones) ids.push("org.kde.kdeconnect");
+        if (clipboard) ids.push("org.kde.plasma.clipboard");
+        if (brightness) ids.push("org.kde.plasma.brightness");
+        if (brightness && power) ids.push("org.kde.plasma.battery");   // one widget before Plasma 6.2
+        return ids;
+    }
 
     function batteryIcon() {
         if (!hasBattery) return "battery-missing-symbolic";
@@ -266,7 +288,7 @@ PlasmoidItem {
                 onScrolled: direction => { if (root.volume) root.volume.step(direction); }
 
                 Repeater {
-                    model: tray.visibleApps
+                    model: root.tray ? root.tray.visibleApps : null
                     delegate: TrayIcon {
                         tray: root.tray.tray
                         apps: root.tray.visibleApps
@@ -275,7 +297,11 @@ PlasmoidItem {
                         iconSize: Math.round(compact.iconSize * 1.15)
                     }
                 }
-                BarIcon { source: root.networkIcon }
+                BarIcon {
+                    // unknown network: only there so that the pill is never empty
+                    visible: !!root.network || !(root.hasBattery || (root.volume && root.volume.available))
+                    source: root.networkIcon
+                }
                 BarIcon {
                     visible: !!root.bluetooth && root.bluetooth.available
                     source: root.bluetooth ? root.bluetooth.iconName : ""

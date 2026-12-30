@@ -4,7 +4,8 @@
   and the power mode, sliders for the volume and the brightness, the battery
   and the clipboard. What your computer does not have is not shown.
 - **Change things without opening the settings.** The arrow of a tile opens its
-  page: join a Wi-Fi network and type its password, connect a Bluetooth device,
+  page: join a Wi-Fi network and type its password (KDE's own window opens for
+  company networks), connect a Bluetooth device,
   choose the sound output and the microphone, set the volume of each app and
   the brightness of each screen, pick a power mode or keep the computer awake.
 - **Your phone in the bar.** With KDE Connect, a pill announces the phone when it

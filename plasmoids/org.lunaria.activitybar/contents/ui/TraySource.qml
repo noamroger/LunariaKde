@@ -18,11 +18,7 @@ Item {
     readonly property alias visibleApps: visibleApps    // shown in the bar
     readonly property alias allApps: allApps            // shown in the card
 
-    // Plasma's own widgets that the bar already replaces
-    readonly property var replaced: ["org.kde.plasma.networkmanagement", "org.kde.plasma.battery",
-        "org.kde.plasma.bluetooth", "org.kde.plasma.volume", "org.kde.plasma.brightness",
-        "org.kde.plasma.mediacontroller", "org.kde.plasma.notifications", "org.kde.plasma.clipboard",
-        "org.kde.kdeconnect"]
+    property var replaced: []       // Plasma's own widgets that the bar already replaces
 
     function find() {
         const applets = containment ? containment.applets : [];

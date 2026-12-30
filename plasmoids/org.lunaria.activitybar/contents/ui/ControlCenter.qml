@@ -17,13 +17,10 @@ GlassCard {
     readonly property var network: bar.network
     readonly property var bluetooth: bar.bluetooth
     readonly property var volume: bar.volume
-    property bool noClipboard: false
-    readonly property var brightness: brightnessLoader.item
-    readonly property var power: powerLoader.item
+    readonly property var brightness: bar.brightness
+    readonly property var power: bar.power
     readonly property var night: nightLoader.item
     readonly property var phones: bar.phones
-    Loader { id: brightnessLoader; source: "BrightnessSource.qml" }
-    Loader { id: powerLoader; source: "PowerSource.qml" }
     Loader { id: nightLoader; source: "NightLightSource.qml" }
 
     readonly property real margin: Kirigami.Units.smallSpacing
@@ -189,12 +186,12 @@ GlassCard {
             id: appsRow
             Layout.fillWidth: true
             readonly property var tray: card.bar.tray
-            visible: tray.available && appIcons.count > 0
+            visible: !!tray && tray.available && appIcons.count > 0
             clickable: false
             title: i18n("Background apps")
             Repeater {
                 id: appIcons
-                model: appsRow.tray.allApps
+                model: appsRow.tray ? appsRow.tray.allApps : null
                 delegate: TrayIcon {
                     tray: appsRow.tray.tray
                     apps: appsRow.tray.allApps
@@ -225,7 +222,7 @@ GlassCard {
             IconButton {
                 icon: "edit-paste-symbolic"
                 label: i18n("Clipboard")
-                visible: !card.noClipboard
+                visible: !!card.bar.clipboard
                 onClicked: card.go("clipboard")
             }
             IconButton {
@@ -255,17 +252,12 @@ GlassCard {
                 sound: ["SoundPage.qml", { volume: card.volume }],
                 displays: ["DisplaysPage.qml", { brightness: card.brightness }],
                 power: ["PowerPage.qml", { power: card.power, battery: card.bar }],
-                clipboard: ["ClipboardPage.qml", {}]
+                clipboard: ["ClipboardPage.qml", { history: card.bar.clipboard }]
             };
             if (files[card.page]) setSource(files[card.page][0], files[card.page][1]);
             else source = "";
         }
-        // a library is missing (Plasma 6.0 has no clipboard module)
-        onStatusChanged: {
-            if (status !== Loader.Error) return;
-            if (card.page === "clipboard") card.noClipboard = true;
-            card.page = "";
-        }
+        onStatusChanged: if (status === Loader.Error) card.page = ""   // never an empty card
         focus: true
     }
     onPageChanged: pages.load()

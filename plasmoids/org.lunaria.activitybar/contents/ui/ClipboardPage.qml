@@ -2,24 +2,23 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.clipboard as Clipboard
 import "lunaria"
 
 Page {
     id: page
     title: i18n("Clipboard")
 
-    Clipboard.HistoryModel { id: history }
+    required property var history
 
     actions: TextButton {
-        visible: history.count > 0
+        visible: page.history.count > 0
         icon: "edit-delete-symbolic"
         text: i18n("Clear all")
-        onClicked: history.clearHistory()
+        onClicked: page.history.clearHistory()
     }
     CardList {
         visible: count > 0
-        model: history
+        model: page.history
         delegate: ListRow {
             id: row
             required property var model
@@ -32,7 +31,7 @@ Page {
             selected: index === 0
             onClicked: {
                 const owner = page;   // moving the entry destroys this row
-                history.moveToTop(model.uuid);
+                page.history.moveToTop(model.uuid);
                 owner.closeRequested();
             }
             IconButton {
@@ -40,12 +39,12 @@ Page {
                 label: i18n("Remove")
                 flat: true
                 implicitWidth: Math.round(Kirigami.Units.gridUnit * 1.6)
-                onClicked: history.remove(row.model.uuid)
+                onClicked: page.history.remove(row.model.uuid)
             }
         }
     }
     EmptyNote {
-        visible: history.count === 0
+        visible: page.history.count === 0
         icon: "edit-paste-symbolic"
         text: i18n("What you copy appears here")
     }
