@@ -78,7 +78,7 @@ Item {
 
                 PC3.Label {
                     Layout.fillWidth: texts.columns === 1 || row.subtitle.length === 0
-                    Layout.maximumWidth: texts.columns === 1 ? -1 : Math.ceil(implicitWidth)
+                    Layout.maximumWidth: Layout.fillWidth ? -1 : Math.ceil(implicitWidth)
                     text: row.title
                     textFormat: row.multiLine ? Text.StyledText : Text.PlainText
                     wrapMode: row.multiLine ? Text.WordWrap : Text.NoWrap

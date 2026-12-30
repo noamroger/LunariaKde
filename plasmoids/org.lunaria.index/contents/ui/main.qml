@@ -22,6 +22,10 @@ PlasmoidItem {
     preferredRepresentation: compactRepresentation
 
     readonly property alias library: library
+    // Plasma's app models look here for "hiddenApplications", and offer "Hide
+    // Application" when they find it
+    readonly property QtObject configuration: Plasmoid.configuration
+
     // Apps, categories, favorites: kept ready between two openings
     Library {
         id: library

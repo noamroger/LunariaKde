@@ -106,7 +106,7 @@ PlasmaComponents3.ItemDelegate {
         id: row
         title: resultDelegate.displayText
         subtitle: String(model.subtext || "")
-        icon: model.decoration
+        icon: model.decoration || "view-history"
         multiLine: model.multiLine === true
         header: resultDelegate.best ? "" : resultDelegate.typeText
         best: resultDelegate.best
