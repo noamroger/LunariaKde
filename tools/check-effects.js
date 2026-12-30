@@ -98,7 +98,8 @@ class Session {
             const one = { window: settings.window, duration: settings.duration, curve: settings.curve, ...a };
             expect(Number.isInteger(one.type), "animation without a type");
             expect(one.curve === 6, "a curve other than OutCubic");
-            expect(Object.values(this.tokens).some(t => Math.max(1, Math.trunc(t * this.speed)) === one.duration),
+            const still = one.duration === 1 && one.from === one.to;     // waits for one frame
+            expect(still || Object.values(this.tokens).some(t => Math.max(1, Math.trunc(t * this.speed)) === one.duration),
                    `${one.duration} ms is not a token at speed ${this.speed}`);
             for (const end of [one.from, one.to]) {
                 expect(Number.isFinite(end) || (Number.isFinite(end?.value1) && Number.isFinite(end?.value2)),

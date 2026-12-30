@@ -73,7 +73,7 @@ class LunariaResizeEffect {
     }
 
     stop(window) {
-        for (const name of ["lunariaMove", "lunariaFade"]) {
+        for (const name of ["lunariaMove", "lunariaFade", "lunariaHold"]) {
             if (window[name]) {
                 cancel(window[name]);
                 delete window[name];
@@ -82,6 +82,11 @@ class LunariaResizeEffect {
     }
 
     onEnded(window) {
+        if (window.lunariaHold) {       // the first frame is drawn, see glide
+            delete window.lunariaHold;
+            window.setData(Effect.WindowForceBlurRole, true);
+            return;
+        }
         window.setData(Effect.WindowForceBlurRole, null);
         delete window.lunariaFrom;
         delete window.lunariaTarget;
@@ -96,7 +101,11 @@ class LunariaResizeEffect {
     glide(window, from) {
         const to = window.geometry;
         window.lunariaTarget = copy(to);
-        window.setData(Effect.WindowForceBlurRole, true);
+        // On the first frame KWin does not draw the new window yet, only its
+        // blur: a frame around the old picture, dark where it leaves the screen.
+        // So the blur waits for the end of an animation that changes nothing.
+        window.lunariaHold = animate({ window: window, duration: 1, curve: CURVE,
+                                       animations: [{ type: Effect.Opacity, from: 1, to: 1 }] });
         if (!this.reduced) {
             window.lunariaMove = animate({ window: window, duration: this.duration, curve: CURVE, animations: [
                 { type: Effect.Size, from: { value1: from.width, value2: from.height },
