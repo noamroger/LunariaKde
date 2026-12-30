@@ -101,6 +101,10 @@ DIALOG_OPACITY = 0.62    # popups, launcher, notifications: lighter glass
 # shows through (the title bar gets no blur from KWin, so it is a bit more
 # opaque than the app body to keep text behind it unreadable)
 WINDOW_OPACITY = 0.93
+WIDGET_OPACITY = 0.70    # widgets on the desktop: more than popups, for small text
+# A button on glass: a light veil with a thin rim
+BUTTON_FILL = 0.12
+BUTTON_RIM = 0.18
 
 # ---------------------------------------------------------------- radii (px)
 RADIUS = {
@@ -114,11 +118,14 @@ RADIUS = {
     "button": 18,        # push and tool buttons: a pill up to 36 px high
     "box": 14,           # group boxes and tab pages in the Qt apps
     "menu": 10,          # menus and tooltips of the apps (KWin blurs 10 at most)
+    "plasma_control": 9,  # flat Plasma buttons and tabs
+    "plasma_button": 7,  # filled Plasma buttons; more breaks their 16 px check boxes
 }
 
 # ---------------------------------------------------------------- spacing (px)
 SPACING = {
     "popup_rim": 7,      # glass visible around the card of a popup
+    "float_gap": 8,      # between the screen's edges and a floating surface
     "window_shadow": 40,  # room for the shadow around a window
 }
 

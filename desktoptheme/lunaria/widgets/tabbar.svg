@@ -1,48 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="50" height="282">
-<g id="active-tab-topleft"><rect x="0" y="0" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-top"><rect x="1" y="0" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-topright"><rect x="49" y="0" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-left"><rect x="0" y="1" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-right"><rect x="49" y="1" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-bottomleft"><rect x="0" y="49" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-bottom"><rect x="1" y="49" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-bottomright"><rect x="49" y="49" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="active-tab-center"><rect x="1" y="1" width="48" height="48" fill="#000000" fill-opacity="0.002"/><rect x="4" y="4" width="42" height="42" rx="11" fill="#FFFFFF" fill-opacity="0.12"/></g>
-<g id="south-active-tab-topleft"><rect x="0" y="56" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-top"><rect x="1" y="56" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-topright"><rect x="49" y="56" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-left"><rect x="0" y="57" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-right"><rect x="49" y="57" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-bottomleft"><rect x="0" y="105" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-bottom"><rect x="1" y="105" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-bottomright"><rect x="49" y="105" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="south-active-tab-center"><rect x="1" y="57" width="48" height="48" fill="#000000" fill-opacity="0.002"/><rect x="4" y="60" width="42" height="42" rx="11" fill="#FFFFFF" fill-opacity="0.12"/></g>
-<g id="north-active-tab-topleft"><rect x="0" y="112" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-top"><rect x="1" y="112" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-topright"><rect x="49" y="112" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-left"><rect x="0" y="113" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-right"><rect x="49" y="113" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-bottomleft"><rect x="0" y="161" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-bottom"><rect x="1" y="161" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-bottomright"><rect x="49" y="161" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="north-active-tab-center"><rect x="1" y="113" width="48" height="48" fill="#000000" fill-opacity="0.002"/><rect x="4" y="116" width="42" height="42" rx="11" fill="#FFFFFF" fill-opacity="0.12"/></g>
-<g id="west-active-tab-topleft"><rect x="0" y="168" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-top"><rect x="1" y="168" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-topright"><rect x="49" y="168" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-left"><rect x="0" y="169" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-right"><rect x="49" y="169" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-bottomleft"><rect x="0" y="217" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-bottom"><rect x="1" y="217" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-bottomright"><rect x="49" y="217" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="west-active-tab-center"><rect x="1" y="169" width="48" height="48" fill="#000000" fill-opacity="0.002"/><rect x="4" y="172" width="42" height="42" rx="11" fill="#FFFFFF" fill-opacity="0.12"/></g>
-<g id="east-active-tab-topleft"><rect x="0" y="224" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-top"><rect x="1" y="224" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-topright"><rect x="49" y="224" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-left"><rect x="0" y="225" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-right"><rect x="49" y="225" width="1" height="48" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-bottomleft"><rect x="0" y="273" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-bottom"><rect x="1" y="273" width="48" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-bottomright"><rect x="49" y="273" width="1" height="1" fill="#000000" fill-opacity="0.002"/></g>
-<g id="east-active-tab-center"><rect x="1" y="225" width="48" height="48" fill="#000000" fill-opacity="0.002"/><rect x="4" y="228" width="42" height="42" rx="11" fill="#FFFFFF" fill-opacity="0.12"/></g>
-<rect id="hint-stretch-borders" x="0" y="280" width="1" height="1" fill="#000000" fill-opacity="0.002"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="406" viewBox="0 0 50 406">
+<style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#F2F5F8;}.ColorScheme-Background{color:#0E1923;}.ColorScheme-Highlight{color:#4781FF;}.ColorScheme-HighlightedText{color:#FFFFFF;}.ColorScheme-NegativeText{color:#F2555A;}</style>
+<g id="north-active-tab-topleft"><rect x="0" y="2" width="9" height="9" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 2)"><path d="M0 9A9 9 0 0 1 9 0L9 9Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-topright"><rect x="33" y="2" width="9" height="9" fill="#000000" fill-opacity="0.002"/><g transform="translate(33 2)"><path d="M9 9A9 9 0 0 0 0 0L0 9Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-bottomleft"><rect x="0" y="35" width="9" height="9" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 35)"><path d="M0 0A9 9 0 0 0 9 9L9 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-bottomright"><rect x="33" y="35" width="9" height="9" fill="#000000" fill-opacity="0.002"/><g transform="translate(33 35)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-top"><rect x="9" y="2" width="24" height="9" fill="#000000" fill-opacity="0.002"/><g transform="translate(9 2)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-bottom"><rect x="9" y="35" width="24" height="9" fill="#000000" fill-opacity="0.002"/><g transform="translate(9 35)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-left"><rect x="0" y="11" width="9" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 11)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-right"><rect x="33" y="11" width="9" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(33 11)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="north-active-tab-center"><rect x="9" y="11" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(9 11)"><rect width="24" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<rect id="north-active-tab-hint-left-margin" x="0" y="48" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="north-active-tab-hint-top-margin" x="0" y="54" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<rect id="north-active-tab-hint-right-margin" x="0" y="63" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="north-active-tab-hint-bottom-margin" x="0" y="69" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<g id="active-tab-topleft"><rect x="0" y="78" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 78)"><path d="M3 12A9 9 0 0 1 12 3L12 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-topright"><rect x="36" y="78" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 78)"><path d="M9 12A9 9 0 0 0 0 3L0 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-bottomleft"><rect x="0" y="114" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 114)"><path d="M3 0A9 9 0 0 0 12 9L12 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-bottomright"><rect x="36" y="114" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 114)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-top"><rect x="12" y="78" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 78)"><rect x="0" y="3" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-bottom"><rect x="12" y="114" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 114)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-left"><rect x="0" y="90" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 90)"><rect x="3" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-right"><rect x="36" y="90" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 90)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="active-tab-center"><rect x="12" y="90" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 90)"><rect width="24" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<rect id="active-tab-hint-left-margin" x="0" y="130" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="active-tab-hint-top-margin" x="0" y="136" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<rect id="active-tab-hint-right-margin" x="0" y="145" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="active-tab-hint-bottom-margin" x="0" y="151" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<g id="south-active-tab-topleft"><rect x="0" y="160" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 160)"><path d="M3 12A9 9 0 0 1 12 3L12 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-topright"><rect x="36" y="160" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 160)"><path d="M9 12A9 9 0 0 0 0 3L0 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-bottomleft"><rect x="0" y="196" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 196)"><path d="M3 0A9 9 0 0 0 12 9L12 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-bottomright"><rect x="36" y="196" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 196)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-top"><rect x="12" y="160" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 160)"><rect x="0" y="3" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-bottom"><rect x="12" y="196" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 196)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-left"><rect x="0" y="172" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 172)"><rect x="3" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-right"><rect x="36" y="172" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 172)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="south-active-tab-center"><rect x="12" y="172" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 172)"><rect width="24" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<rect id="south-active-tab-hint-left-margin" x="0" y="212" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="south-active-tab-hint-top-margin" x="0" y="218" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<rect id="south-active-tab-hint-right-margin" x="0" y="227" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="south-active-tab-hint-bottom-margin" x="0" y="233" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<g id="west-active-tab-topleft"><rect x="0" y="242" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 242)"><path d="M3 12A9 9 0 0 1 12 3L12 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-topright"><rect x="36" y="242" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 242)"><path d="M9 12A9 9 0 0 0 0 3L0 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-bottomleft"><rect x="0" y="278" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 278)"><path d="M3 0A9 9 0 0 0 12 9L12 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-bottomright"><rect x="36" y="278" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 278)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-top"><rect x="12" y="242" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 242)"><rect x="0" y="3" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-bottom"><rect x="12" y="278" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 278)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-left"><rect x="0" y="254" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 254)"><rect x="3" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-right"><rect x="36" y="254" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 254)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="west-active-tab-center"><rect x="12" y="254" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 254)"><rect width="24" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<rect id="west-active-tab-hint-left-margin" x="0" y="294" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="west-active-tab-hint-top-margin" x="0" y="300" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<rect id="west-active-tab-hint-right-margin" x="0" y="309" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="west-active-tab-hint-bottom-margin" x="0" y="315" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<g id="east-active-tab-topleft"><rect x="0" y="324" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 324)"><path d="M3 12A9 9 0 0 1 12 3L12 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-topright"><rect x="36" y="324" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 324)"><path d="M9 12A9 9 0 0 0 0 3L0 12Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-bottomleft"><rect x="0" y="360" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 360)"><path d="M3 0A9 9 0 0 0 12 9L12 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-bottomright"><rect x="36" y="360" width="12" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 360)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-top"><rect x="12" y="324" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 324)"><rect x="0" y="3" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-bottom"><rect x="12" y="360" width="24" height="12" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 360)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-left"><rect x="0" y="336" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 336)"><rect x="3" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-right"><rect x="36" y="336" width="12" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(36 336)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<g id="east-active-tab-center"><rect x="12" y="336" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(12 336)"><rect width="24" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.14"/></g></g>
+<rect id="east-active-tab-hint-left-margin" x="0" y="376" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="east-active-tab-hint-top-margin" x="0" y="382" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
+<rect id="east-active-tab-hint-right-margin" x="0" y="391" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="east-active-tab-hint-bottom-margin" x="0" y="397" width="2" height="5" fill="#000000" fill-opacity="0.002"/>
 </svg>

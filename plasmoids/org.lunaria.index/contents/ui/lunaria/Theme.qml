@@ -23,6 +23,8 @@ QtObject {
     readonly property int radiusButton: 18
     readonly property int radiusBox: 14
     readonly property int radiusMenu: 10
+    readonly property int radiusPlasma_control: 9
+    readonly property int radiusPlasma_button: 7
     readonly property int popupRim: 7   // glass visible around a popup's card
 
     readonly property int durationPress: 120
