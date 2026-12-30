@@ -14,7 +14,7 @@ PANEL_SIDE_MARGINS = {"left": 8, "right": 8, "top": 5, "bottom": 5}
 
 def generate():
     """Plasma style "lunaria": dark slate glass for the taskbar, launcher,
-    notifications and tooltips, as in the videos. The "colors" file forces
+    notifications and tooltips, as in the videos (controls: plasma_controls.py). The "colors" file forces
     these dark colors whatever the app color scheme. Missing elements fall
     back to Breeze."""
     base = "desktoptheme/lunaria"
@@ -28,7 +28,8 @@ def generate():
         "X-Plasma-API-Minimum-Version": "6.0",
     }
     write(f"{base}/metadata.json", json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
-    write(f"{base}/colors", scheme_text(SHELL))
+    # disabled text blends into navy, not into the lighter glass: keep more of it
+    write(f"{base}/colors", scheme_text(SHELL).replace("ContrastAmount=0.65", "ContrastAmount=0.4"))
     write(f"{base}/plasmarc",
           "[ContrastEffect]\nenabled=true\ncontrast=0.8\nintensity=0.9\nsaturation=1.7\n\n"
           "[BlurBehindEffect]\nenabled=true\n\n[AdaptiveTransparency]\nenabled=true\n")
@@ -82,27 +83,6 @@ def generate():
     write(f"{base}/solid/dialogs/background.svg", glass(RADIUS["popup"], DIALOG_OPACITY, border_op=0.10))
     write(f"{base}/solid/widgets/tooltip.svg", glass(RADIUS["tooltip"], DIALOG_OPACITY + 0.12, center=20))
     tasks_svg(base)
-    tabbar_svg(base)
-
-
-def tabbar_svg(base):
-    """Highlight behind a panel widget whose popup is open (the launcher
-    logo, the pills): the same faint rounded tile as a hovered task, instead
-    of Breeze's line along the bar's edge."""
-    S, parts, y = 48, [], 0
-    for pre in ("active-tab", "south-active-tab", "north-active-tab", "west-active-tab", "east-active-tab"):
-        t = lambda name, x, yy, w, h, inner="": parts.append(
-            f'<g id="{pre}-{name}"><rect x="{x}" y="{y + yy}" width="{w}" height="{h}" '
-            f'fill="#000000" fill-opacity="0.002"/>{inner}</g>')
-        t("topleft", 0, 0, 1, 1); t("top", 1, 0, S, 1); t("topright", S + 1, 0, 1, 1)
-        t("left", 0, 1, 1, S); t("right", S + 1, 1, 1, S)
-        t("bottomleft", 0, S + 1, 1, 1); t("bottom", 1, S + 1, S, 1); t("bottomright", S + 1, S + 1, 1, 1)
-        t("center", 1, 1, S, S, f'<rect x="4" y="{y + 4}" width="{S - 6}" height="{S - 6}" rx="11" '
-                                f'fill="#FFFFFF" fill-opacity="0.12"/>')
-        y += S + 8
-    parts.append(f'<rect id="hint-stretch-borders" x="0" y="{y}" width="1" height="1" fill="#000000" fill-opacity="0.002"/>')
-    write(f"{base}/widgets/tabbar.svg",
-          f'<svg xmlns="http://www.w3.org/2000/svg" width="{S + 2}" height="{y + 2}">\n' + "\n".join(parts) + "\n</svg>\n")
 
 
 def tasks_svg(base):

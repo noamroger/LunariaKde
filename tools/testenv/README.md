@@ -32,8 +32,8 @@ Containers have no network, so several can run side by side, but captures are
 only reliable with two or three at a time on four cores.
 
 Limits: under Wayland, KWin has no graphics card and draws without effects
-(no blur, no window animation): check those under X11. No NetworkManager, sound card, battery or desktop portal, so the
-matching cards and the dark mode of libadwaita need a real PC.
+(no blur, no window animation): check those under X11. No NetworkManager, sound card, or battery, so the
+matching cards need a real PC.
 The clock, the blinking cursor and the blur make small differences.
 KWin leaves its scripted effects off without a graphics card; start it with
 `KWIN_EFFECTS_FORCE_ANIMATIONS=1` to see them.
