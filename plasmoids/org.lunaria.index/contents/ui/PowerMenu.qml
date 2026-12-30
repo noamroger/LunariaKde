@@ -13,8 +13,6 @@ T.Popup {
     // Sessions.SessionManagement from IndexView
     property var sessions
 
-    property var tr: text => text
-
     // Emitted after an action ran, so the launcher can close
     signal actionTriggered()
 
@@ -70,11 +68,11 @@ T.Popup {
         keyNavigationEnabled: true
         currentIndex: -1
         model: [
-            { action: "suspend", text: menu.tr("Sleep"), icon: "system-suspend-symbolic",
+            { action: "suspend", text: i18n("Sleep"), icon: "system-suspend-symbolic",
               fallback: "system-suspend", available: !menu.sessions || menu.sessions.canSuspend },
-            { action: "logout", text: menu.tr("Log out"), icon: "system-log-out-symbolic",
+            { action: "logout", text: i18n("Log out"), icon: "system-log-out-symbolic",
               fallback: "system-log-out", available: !menu.sessions || menu.sessions.canLogout },
-            { action: "shutdown", text: menu.tr("Shut down"), icon: "system-shutdown-symbolic",
+            { action: "shutdown", text: i18n("Shut down"), icon: "system-shutdown-symbolic",
               fallback: "system-shutdown", available: !menu.sessions || menu.sessions.canShutdown }
         ].filter(entry => entry.available)
         delegate: ResultRow {

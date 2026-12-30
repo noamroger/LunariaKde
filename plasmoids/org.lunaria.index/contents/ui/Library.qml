@@ -30,12 +30,12 @@ Item {
         const recent = Plasmoid.configuration.showRecent
             ? recentApps.entries.filter(app => app.id && !known.includes(app.id)).slice(0, maxRecent) : [];
         if (favorites.length > 0) {
-            sections.push({ title: "Favorites", entries: favorites });
+            sections.push({ title: QT_TR_NOOP("Favorites"), entries: favorites });
         }
         if (recent.length > 0) {
-            sections.push({ title: "Recent", entries: recent });
+            sections.push({ title: QT_TR_NOOP("Recent"), entries: recent });
         }
-        sections.push({ title: sections.length > 0 ? "All apps" : "", entries: all });
+        sections.push({ title: sections.length > 0 ? QT_TR_NOOP("All apps") : "", entries: all });
         return sections;
     }
 

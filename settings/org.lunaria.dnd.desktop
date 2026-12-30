@@ -1,10 +1,16 @@
 [Desktop Entry]
 Type=Application
 Name=Do Not Disturb (Lunaria)
+Name[fr]=Ne pas déranger (Lunaria)
 Comment=Turns the notifications off, or on again
+Comment[fr]=Désactive les notifications, ou les réactive
 Exec=sh "@DATA@/lunaria/toggle-dnd.sh"
 Icon=notifications-disabled
 NoDisplay=true
 StartupNotify=false
 X-KDE-StartupNotify=false
+X-Lunaria-On=Do not disturb
+X-Lunaria-On[fr]=Ne pas déranger
+X-Lunaria-Off=Notifications are back
+X-Lunaria-Off[fr]=Les notifications sont de retour
 X-KDE-Shortcuts=Meta+N

@@ -129,7 +129,7 @@ PlasmoidItem {
     switchWidth: Kirigami.Units.gridUnit * 16
     switchHeight: Kirigami.Units.gridUnit * 12
     toolTipMainText: city ? city.name : i18n("Weather")
-    toolTipSubText: now_ ? W.deg(now_.temp) + " · " + W.label(now_.code, now_.isDay) : ""
+    toolTipSubText: now_ ? W.deg(now_.temp) + " · " + i18n(W.label(now_.code, now_.isDay)) : ""
     Plasmoid.icon: now_ ? W.icon(now_.code, now_.isDay) : "weather-none-available"
 
     Plasmoid.contextualActions: [

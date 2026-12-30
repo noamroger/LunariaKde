@@ -264,7 +264,7 @@ PlasmoidItem {
                 BarLabel {
                     visible: text !== ""
                     text: !phonePill.phone ? "" : phonePill.news ? i18n("Connected to %1", phonePill.phone.name)
-                        : phonePill.phone.charge >= 0 ? phonePill.phone.charge + "%" : ""
+                        : phonePill.phone.charge >= 0 ? i18n("%1%", phonePill.phone.charge) : ""
                     elide: Text.ElideRight
                     width: Math.min(implicitWidth, Kirigami.Units.gridUnit * 13)
                 }
@@ -316,7 +316,7 @@ PlasmoidItem {
                 }
                 BarLabel {
                     visible: root.hasBattery
-                    text: root.batteryPercent + "%"
+                    text: i18n("%1%", root.batteryPercent)
                 }
             }
         }

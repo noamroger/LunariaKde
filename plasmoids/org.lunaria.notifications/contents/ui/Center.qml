@@ -119,7 +119,7 @@ GlassCard {
                                         return Service.dndForever ? i18n("Until you turn it off")
                                             : i18n("Until %1", Service.dndUntil.toDateString() === Service.now.toDateString()
                                                 ? Qt.formatTime(Service.dndUntil, Service.timeFormat)
-                                                : Qt.formatDateTime(Service.dndUntil, "ddd ") + Qt.formatTime(Service.dndUntil, Service.timeFormat));
+                                                : Qt.locale().toString(Service.dndUntil, "ddd ") + Qt.formatTime(Service.dndUntil, Service.timeFormat));
                                     }
                                     const apps = NotificationManager.Server.inhibitionApplications;
                                     return apps && apps.length > 0 ? i18n("Turned on by %1", apps.join(", "))

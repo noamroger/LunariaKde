@@ -72,7 +72,7 @@ Item {
         }
         QQC2.Label {
             Layout.alignment: Qt.AlignHCenter
-            text: Qt.formatDate(new Date(standby.w.now + (standby.d ? standby.d.offset * 1000 + new Date().getTimezoneOffset() * 60000 : 0)), "dddd d MMMM")
+            text: Qt.locale().toString(new Date(standby.w.now + (standby.d ? standby.d.offset * 1000 + new Date().getTimezoneOffset() * 60000 : 0)), "dddd d MMMM")
             color: Qt.rgba(1, 1, 1, 0.8)
             font.pixelSize: standby.gu * 1.3
         }
@@ -94,7 +94,7 @@ Item {
                 font.weight: Font.DemiBold
             }
             QQC2.Label {
-                text: standby.w.city && standby.d ? standby.w.city.name + " · " + W.label(standby.d.code, standby.d.isDay) : ""
+                text: standby.w.city && standby.d ? standby.w.city.name + " · " + i18n(W.label(standby.d.code, standby.d.isDay)) : ""
                 color: Qt.rgba(1, 1, 1, 0.8)
                 font.pixelSize: standby.gu * 1.3
             }

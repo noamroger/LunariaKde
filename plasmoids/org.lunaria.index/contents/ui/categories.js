@@ -2,8 +2,10 @@
 // A menu is known by its icon: its name is translated, its icon is not.
 .pragma library
 
-const order = ["Productivity", "Developing", "Multimedia", "Games", "Social",
-               "Internet", "Education", "System", "Other"];
+// IndexView.qml translates these names when it shows them
+const order = [QT_TR_NOOP("Productivity"), QT_TR_NOOP("Developing"), QT_TR_NOOP("Multimedia"),
+               QT_TR_NOOP("Games"), QT_TR_NOOP("Social"), QT_TR_NOOP("Internet"),
+               QT_TR_NOOP("Education"), QT_TR_NOOP("System"), QT_TR_NOOP("Other")];
 
 const menus = [
     [/development/, "Developing"],

@@ -1,0 +1,1990 @@
+# Lunaria. Written by tools/translations.py: only change the msgstr lines.
+msgid ""
+msgstr ""
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: plasmoids/org.lunaria.activitybar/contents/config/config.qml
+#: plasmoids/org.lunaria.clock/contents/config/config.qml
+#: plasmoids/org.lunaria.index/contents/config/config.qml
+#: plasmoids/org.lunaria.weather/contents/config/config.qml
+msgid "General"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+msgid "Bluetooth"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+msgid "Please wait…"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Could not connect"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/PhoneCard.qml
+msgid "Connected · %1%"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/PhoneCard.qml
+msgid "Connected"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+msgid "Not connected"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Disconnect"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+msgid "No paired device yet"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+msgid "Bluetooth is off"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/BluetoothPage.qml
+msgid "Pair a device"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ClipboardPage.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+msgid "Clipboard"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ClipboardPage.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Clear all"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ClipboardPage.qml
+msgid "Image"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ClipboardPage.qml
+msgid "%1 × %2"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ClipboardPage.qml
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+msgid "Remove"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ClipboardPage.qml
+msgid "What you copy appears here"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ConfigGeneral.qml
+msgid "Status pill:"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ConfigGeneral.qml
+msgid "Show the background apps"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ConfigGeneral.qml
+msgid "Plasma's system tray is hidden while this is on. It comes back when you edit the panel."
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ConfigGeneral.qml
+msgid "Phone:"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ConfigGeneral.qml
+msgid "Show a pill when a phone is connected (KDE Connect)"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Wi-Fi"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Network"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/NightLightSource.qml
+msgid "Off"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/NightLightSource.qml
+msgid "On"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+#: settings/org.lunaria.dnd.desktop
+msgid "Do not disturb"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+msgid "Dark mode"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+msgid "Night light"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+msgid "Power mode"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
+msgid "Keep awake"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Unmute"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Mute"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Volume"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/DisplaysPage.qml
+msgid "Brightness"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Background apps"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/SliderRow.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+#: lockscreen/lunaria/StatusRow.qml
+#: sddm/lunaria/lunaria/StatusRow.qml
+#: shell/contents/osd/Osd.qml
+#: look-and-feel/org.lunaria.desktop/contents/logout/lunaria/StatusRow.qml
+#: look-and-feel/org.lunaria.desktop.dark/contents/logout/lunaria/StatusRow.qml
+msgid "%1%"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+msgid "System settings"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/DisplaysPage.qml
+msgid "Brightness of %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Connecting…"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Saved"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Open network"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Secured"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Airplane mode is on"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Wi-Fi is off"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Looking for networks…"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "No network found"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NetworkPage.qml
+msgid "Airplane mode"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NightLightSource.qml
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Until %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/NightLightSource.qml
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+msgid "From %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/Page.qml
+msgid "Back"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/Page.qml
+msgid "Open the settings"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PasswordRow.qml
+msgid "Password"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PasswordRow.qml
+msgid "Hide the password"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PasswordRow.qml
+msgid "Show the password"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PasswordRow.qml
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+#: plasmoids/org.lunaria.clock/contents/ui/ZonePicker.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+msgid "Cancel"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PasswordRow.qml
+msgid "Connect"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PhoneCard.qml
+msgid "Connected · %1%, charging"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PhoneCard.qml
+msgid "Send the clipboard"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PhoneCard.qml
+msgid "Browse the files"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PhoneCard.qml
+msgid "Ring"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
+msgid "Power"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
+msgid "Battery · %1%"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
+msgid "Quieter, and the battery lasts longer"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
+msgid "Faster, and uses more power"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
+msgid "For everyday use"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
+msgid "No sleep and no screen lock"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerSource.qml
+msgid "Kept awake from the control center"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerSource.qml
+msgid "Power saver"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerSource.qml
+msgid "Performance"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/PowerSource.qml
+msgid "Balanced"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SliderRow.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/ToggleTile.qml
+msgid "%1: more"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Sound"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Output"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Apps"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Volume of %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Microphone"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Unmute the microphone"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/SoundPage.qml
+msgid "Mute the microphone"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "Fully charged"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "%1 min"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "%1 h %2"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "Full in %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "Charging"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "Plugged in, not charging"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "%1 left"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "On battery"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "Status"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+msgid "Connected to %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/config/config.qml
+msgid "Calendar"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/AddEvent.qml
+msgid "Add an event"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+#: plasmoids/org.lunaria.weather/contents/ui/DailyCard.qml
+msgid "Today"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+msgid "Previous month"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+msgid "Next month"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+msgid "Calendars and clock settings"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+msgid "All day"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/CalendarCard.qml
+msgid "Nothing planned"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigCalendar.qml
+msgid "First day of the week:"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigCalendar.qml
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "As in the system's region"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigCalendar.qml
+msgid "Show the week numbers"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigCalendar.qml
+msgid "Show events from:"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigCalendar.qml
+msgid "Install the kdepim-addons package to see the events of Merkuro and Kontact. Choose the region of the holidays on their own page, on the left."
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Time:"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "As in the system's region (%1)"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "12 hours"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "24 hours"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Show the seconds in the bar"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Date:"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Show the date in the bar"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Date format:"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Result: %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Weather:"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Show it in the panel"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "Temperature:"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "Celsius (°C)"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "Fahrenheit (°F)"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ConfigGeneral.qml
+msgid "Weather data by Open-Meteo.com (CC BY 4.0). The city and the world clocks are chosen in the panel itself."
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "Shorter"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "Longer"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "Start the timer"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "1 h"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "Paused"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+#: plasmoids/org.lunaria.clock/contents/ui/timer/TimerWords.qml
+msgid "Time's up"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgid "Pause"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgid "Resume"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "+1 min"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/TimerCard.qml
+msgid "Stop the timer"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+#: plasmoids/org.lunaria.weather/contents/ui/WeatherView.qml
+msgid "Can't reach Open-Meteo"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+msgid "No city found"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+#: plasmoids/org.lunaria.weather/contents/ui/main.qml
+msgid "Weather"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+msgid "Loading the weather…"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+msgid "Another city"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+msgid "Choose a city"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+#: plasmoids/org.lunaria.weather/contents/ui/WeatherView.qml
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Try again"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+msgid "City"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WeatherCard.qml
+msgid "Choose another city"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+msgid "World clocks"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+msgid "Add a city"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+msgid "Same time"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+msgid "Tomorrow"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+msgid "Yesterday"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/WorldClocks.qml
+msgid "Add a city to see its time here"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/ZonePicker.qml
+msgid "City or country"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/timer/BarTimer.qml
+msgid "Timer: %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/timer/TimerWords.qml
+msgid "Your %1 timer has ended."
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/ui/timer/TimerWords.qml
+msgid "Your %1 timer ended at %2."
+msgstr ""
+
+#: plasmoids/org.lunaria.index/contents/ui/AppMenu.qml
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
+#: plasmoids/org.lunaria.index/contents/ui/AppMenu.qml
+msgid "Add to favorites"
+msgstr "Añadir a favoritos"
+
+#: plasmoids/org.lunaria.index/contents/ui/ConfigGeneral.qml
+msgid "All apps:"
+msgstr "Todas:"
+
+#: plasmoids/org.lunaria.index/contents/ui/ConfigGeneral.qml
+msgid "Show favorites"
+msgstr "Mostrar favoritos"
+
+#: plasmoids/org.lunaria.index/contents/ui/ConfigGeneral.qml
+msgid "Show recently used apps"
+msgstr "Mostrar apps recientes"
+
+#: plasmoids/org.lunaria.index/contents/ui/ConfigGeneral.qml
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+msgid "Show as list"
+msgstr "Ver como lista"
+
+#: plasmoids/org.lunaria.index/contents/ui/ConfigGeneral.qml
+msgid "Hidden apps:"
+msgstr "Apps ocultas:"
+
+#: plasmoids/org.lunaria.index/contents/ui/ConfigGeneral.qml
+msgid "Show them again"
+msgstr "Volver a mostrarlas"
+
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+#: plasmoids/org.lunaria.index/contents/ui/Library.qml
+msgid "All apps"
+msgstr "Todas"
+
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+msgid "Search anything"
+msgstr "Buscar"
+
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+msgctxt "@action:button"
+msgid "Clear"
+msgstr "Borrar"
+
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+msgid "No results"
+msgstr "Sin resultados"
+
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+msgctxt "sleep, log out, shut down"
+msgid "Power"
+msgstr "Energía"
+
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+msgid "Files"
+msgstr "Archivos"
+
+#: plasmoids/org.lunaria.index/contents/ui/IndexView.qml
+msgid "Show as grid"
+msgstr "Ver como cuadrícula"
+
+#: plasmoids/org.lunaria.index/contents/ui/Library.qml
+msgid "Favorites"
+msgstr "Favoritos"
+
+#: plasmoids/org.lunaria.index/contents/ui/Library.qml
+msgid "Recent"
+msgstr "Recientes"
+
+#: plasmoids/org.lunaria.index/contents/ui/PowerMenu.qml
+msgid "Sleep"
+msgstr "Suspender"
+
+#: plasmoids/org.lunaria.index/contents/ui/PowerMenu.qml
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+#: plasmoids/org.lunaria.index/contents/ui/PowerMenu.qml
+msgid "Shut down"
+msgstr "Apagar"
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Productivity"
+msgstr "Productividad"
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Developing"
+msgstr "Desarrollo"
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Multimedia"
+msgstr ""
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Games"
+msgstr "Juegos"
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Social"
+msgstr ""
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Internet"
+msgstr ""
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Education"
+msgstr "Educación"
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "System"
+msgstr "Sistema"
+
+#: plasmoids/org.lunaria.index/contents/ui/categories.js
+msgid "Other"
+msgstr "Otras"
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/main.qml
+msgid "Notifications"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Notification settings"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Until you turn it off"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Turned on by %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Turned on automatically"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "1 hour"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Until this evening"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Until tomorrow"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Always"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+#: plasmoids/org.lunaria.weather/contents/ui/ShowMore.qml
+msgid "Show less"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "%1 more"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Close all from %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "No notifications"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/Center.qml
+msgid "Another program shows the notifications"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgctxt "app name, device or account"
+msgid "%1 · %2"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgctxt "answer a message"
+msgid "Reply"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgid "Hide"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Close"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Open"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgid "Open folder"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgid "Type a reply…"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+msgid "Send"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/main.qml
+msgid "Do Not Disturb"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/main.qml
+msgid "Notification Settings…"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/main.qml
+msgid "%1 task in progress"
+msgid_plural "%1 tasks in progress"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/main.qml
+msgid "%1 unread notification"
+msgid_plural "%1 unread notifications"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/main.qml
+msgid "No unread notifications"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/main.qml
+msgid "Do not disturb is on"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/contents/ui/service/MorePill.qml
+msgid "%1 more notification"
+msgid_plural "%1 more notifications"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "Update every:"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "Layout:"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "Show the city list"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/ConfigGeneral.qml
+msgid "Weather data by Open-Meteo.com (CC BY 4.0). Add and remove cities from the widget itself."
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/HourlyCard.qml
+msgid "Hourly"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/HourlyCard.qml
+msgid "Now"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/ShowMore.qml
+msgid "Show more"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+msgid "Remove %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+msgid "Add"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+msgid "Search a city"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+msgid "Standby"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/Sidebar.qml
+msgid "Settings"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/SunCard.qml
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Sunrise"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/SunCard.qml
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Sunset"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/SunCard.qml
+msgid "In %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/WeatherView.qml
+msgid "Feels like %1"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/WeatherView.qml
+msgid "Add a city to see its weather"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/main.qml
+msgid "Refresh"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Sunny"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Clear"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Mostly Sunny"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Mostly Clear"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Partly Sunny"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Partly Cloudy"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Cloudy"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Fog"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Icy Fog"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Light Drizzle"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Drizzle"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Heavy Drizzle"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Freezing Drizzle"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Light Rain"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Rain"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Heavy Rain"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Freezing Rain"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Light Snow"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Snow"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Heavy Snow"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Snow Grains"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Showers"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Heavy Showers"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Snow Showers"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/contents/ui/weather.js
+msgid "Thunderstorm"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Blue"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Violet"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Pink"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Red"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Orange"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Green"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Teal"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Graphite"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Colours"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Mode"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Light"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Dark"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Automatic"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Accent"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Buttons, selections and sliders, in the bar, the KDE and GTK apps and the lock screen. Open apps may need to be started again."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Your colour is made a little darker or lighter where needed, so that words and symbols stay easy to read."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Accent colour"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Other…"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Surfaces"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Transparency"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Of the bar, its popups and the windows"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "More"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Standard"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "None"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Density"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Height of the bar, and of the buttons and lists in the KDE apps"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Height of the bar"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Compact"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Roomy"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Wallpaper"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Dynamic wallpaper"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "You use a picture of your own. Choose one of these to replace it."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Changes with the sun, and with the light or dark mode"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Rounded screen corners"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/AppearancePage.qml
+msgid "Drawn by the dynamic wallpaper"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/Backend.qml
+msgid "The automatic mode needs Plasma 6.5 or newer."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/Backend.qml
+msgid "Plasma did not answer. Try again in a moment."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/Backend.qml
+msgid "The window that asks for your password (pkexec) is not installed."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/Backend.qml
+msgid "No terminal was found. Install Konsole, then try again."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/Backend.qml
+msgid "System Settings is not installed."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/Backend.qml
+msgid "The login screen was not changed."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/Backend.qml
+msgid "This could not be changed."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "The Lunaria bar is not on this desktop, so some of these settings have no effect."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Launcher"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Logo"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Sparkle"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Orbit"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Crescent"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/sets.js
+msgid "Halo"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Classic"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Your own"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Launcher logo"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Behaviour"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Floating bar"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Leaves a gap with the edges of the screen when no window touches it"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Make room for windows"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "The bar hides when a window covers it, and comes back when you touch the edge"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Status pill"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Their icons join the pill, and Plasma's own tray is hidden"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "Phone"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/BarPage.qml
+msgid "A pill with its battery when it connects through KDE Connect"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Lock screen"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Clock"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Plasma 6.0 keeps its own lock screen: this clock is only for the login screen of Lunaria. Plasma 6.1 and newer show it on both."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Bold"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Inverted"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Stacked"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Text"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "One"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Login screen"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Same clock and accent as here"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "The login screen still has the previous look"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "It belongs to the whole computer: changing it asks for your password."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SessionPage.qml
+msgid "Use the same look"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Appearance"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Bar"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Windows and motion"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Lock and login"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Updates"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "The Lunaria folder was not found. Install Lunaria again to repair this window: your choices are kept."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Restart the bar to see this change everywhere. Your windows stay open."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Restarting…"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/SettingsWindow.qml
+msgid "Restart the bar"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Update"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Installation"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "In progress…"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Lunaria %1 is installed"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "The update did not finish"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "The installation did not finish"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Follow it in the terminal window, which may ask for your password. You can go on using your computer."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Your choices were kept. Log out and back in to see everything."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Lunaria %1 is still installed, with your settings. The terminal says what went wrong: often, the Internet connection."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "The terminal says what went wrong. Try again to finish it: your settings are kept."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Version"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Lunaria, development version"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Lunaria %1"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Asking GitHub…"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "GitHub did not answer. Try again later."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Version %1 is available. Your choices are kept."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "This is the last version."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "An update opens a terminal, asks for your password, and keeps all your choices."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Check"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgctxt "@action:button"
+msgid "Update"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Parts of the theme"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "GTK apps"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "The look of the GNOME and GTK apps"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Flatpak apps"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "They may read the GTK theme"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Firefox"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "An update of Firefox can break part of it"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Lunaria icons"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Off: WhiteSur or Papirus"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Notifications and volume pill"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Off: Plasma's own"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Simpler toolbars"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "In Dolphin, Kate, Konsole and other KDE apps"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Update the login screen"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Off: it is left as it is"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Set the bar up again"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Off: an update never touches your panels, and does not add what is new in them"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Union app style"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Experimental. Off: Kvantum"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Apply these choices now"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Install again"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Runs the installation in a terminal. The next update keeps these choices too."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "Apply"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Animations"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Movement"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Reduced: windows, menus and widgets fade, nothing slides or grows"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Full"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Reduced"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Speed"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Set for the whole desktop in System Settings"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Windows"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Lunaria Alt+Tab"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Off: KDE's own window switcher. Another one can be chosen in System Settings."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Desktop name"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "A pill names the virtual desktop when you change to another one"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Keyboard"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Meta+N turns it on and off. To change the keys, look for “Do Not Disturb (Lunaria)”."
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/WindowsPage.qml
+msgid "Shortcuts"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/main.qml
+#: settings/org.lunaria.settings/metadata.json
+#: settings/org.lunaria.settings.desktop
+msgid "Lunaria Settings"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Picture:"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Follows the sun"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Always day"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Always evening"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Always night"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "The sun does not set today"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "The sun does not rise today"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "%1: sunrise at %2, sunset at %3"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Choose the hours"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Version:"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Same as the color scheme"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgctxt "version of the wallpaper"
+msgid "Light"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgctxt "version of the wallpaper"
+msgid "Dark"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Screen:"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/config.qml
+msgid "Rounded corners"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/sets.js
+msgid "Arc"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/sets.js
+msgid "Dunes"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/sets.js
+msgid "Silk"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/contents/ui/sets.js
+msgid "Clouds"
+msgstr ""
+
+#: desktoptheme/lunaria/metadata.json
+#: kwin-tabbox/lunaria_switcher/metadata.json
+#: look-and-feel/org.lunaria.desktop/metadata.json
+#: aurorae/Lunaria/metadata.desktop
+#: color-schemes/LunariaLight.colors
+msgid "Lunaria"
+msgstr ""
+
+#: desktoptheme/lunaria/metadata.json
+msgid "Floating taskbar and popups in slate glass, inspired by LunariaOS"
+msgstr ""
+
+#: kwin-effects/lunaria_minimize/metadata.json
+msgid "Lunaria minimize"
+msgstr ""
+
+#: kwin-effects/lunaria_minimize/metadata.json
+msgid "Lunaria-style minimize: the window dives into its taskbar icon as frosted glass, and comes back out of it"
+msgstr ""
+
+#: kwin-effects/lunaria_open/metadata.json
+msgid "Lunaria window open/close"
+msgstr ""
+
+#: kwin-effects/lunaria_open/metadata.json
+msgid "Lunaria-style window open and close: zoom through frosted glass, slide and fade"
+msgstr ""
+
+#: kwin-effects/lunaria_popups/metadata.json
+msgid "Lunaria menus and popups"
+msgstr ""
+
+#: kwin-effects/lunaria_popups/metadata.json
+msgid "Menus grow out of the pointer, tooltips fade"
+msgstr ""
+
+#: kwin-effects/lunaria_resize/metadata.json
+msgid "Lunaria maximize, full screen and tiling"
+msgstr ""
+
+#: kwin-effects/lunaria_resize/metadata.json
+msgid "Windows glide to their new size: maximized, full screen, half or quarter of the screen"
+msgstr ""
+
+#: kwin-scripts/lunaria_desktop_osd/metadata.json
+msgid "Lunaria Desktop Indicator"
+msgstr ""
+
+#: kwin-scripts/lunaria_desktop_osd/metadata.json
+msgid "A small pill above the bar that names the virtual desktop you switch to"
+msgstr ""
+
+#: kwin-tabbox/lunaria_switcher/metadata.json
+msgid "Large thumbnails on glass, sized to the shape of each window"
+msgstr ""
+
+#: look-and-feel/org.lunaria.desktop.dark/metadata.json
+#: aurorae/LunariaDark/metadata.desktop
+#: color-schemes/LunariaDark.colors
+msgid "Lunaria Dark"
+msgstr ""
+
+#: look-and-feel/org.lunaria.desktop.dark/metadata.json
+msgid "Dark variant of Lunaria"
+msgstr ""
+
+#: look-and-feel/org.lunaria.desktop/metadata.json
+msgid "LunariaOS-inspired desktop: light apps, floating slate glass taskbar, blue accent"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/metadata.json
+msgid "Lunaria Activity Bar"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/metadata.json
+msgid "Lunaria Activity Bar: music and status pills for the taskbar, with a glass player tinted by the album cover"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/metadata.json
+#: plasmoids/org.lunaria.clock/contents/notify/lunaria_clock.notifyrc
+msgid "Lunaria Clock"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/metadata.json
+msgid "Lunaria Clock: date and time in the bar, and a glass panel with the calendar and its events, the weather, a timer and world clocks"
+msgstr ""
+
+#: plasmoids/org.lunaria.edgespacer/metadata.json
+msgid "Lunaria Edge Spacer"
+msgstr ""
+
+#: plasmoids/org.lunaria.edgespacer/metadata.json
+msgid "Invisible spacer that keeps the first and last taskbar items at the same distance from the bar's edge, whether the bar floats or touches the screen edges"
+msgstr ""
+
+#: plasmoids/org.lunaria.index/metadata.json
+msgid "Lunaria Index"
+msgstr ""
+
+#: plasmoids/org.lunaria.index/metadata.json
+msgid "Lunaria Index: app launcher with search, category pills and an app grid (opens with the Meta key)"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/metadata.json
+msgid "Lunaria Notifications"
+msgstr ""
+
+#: plasmoids/org.lunaria.notifications/metadata.json
+msgid "Notification counter for the taskbar (a ring with the number of unread notifications) and a glass notification center, as in LunariaOS"
+msgstr ""
+
+#: plasmoids/org.lunaria.separator/metadata.json
+msgid "Lunaria Separator"
+msgstr ""
+
+#: plasmoids/org.lunaria.separator/metadata.json
+msgid "Short thin line between the Lunaria logo and the apps, as in the LunariaOS taskbar"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/metadata.json
+msgid "Lunaria Weather"
+msgstr ""
+
+#: plasmoids/org.lunaria.weather/metadata.json
+msgid "Lunaria Weather: cities with their local time, current conditions on a live sky, daily and hourly forecast, sunrise and sunset. Data from Open-Meteo (free, no key)"
+msgstr ""
+
+#: settings/org.lunaria.settings/metadata.json
+#: settings/org.lunaria.settings.desktop
+msgid "Accent colour, dark mode, bar, animations, lock screen and updates of Lunaria"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/metadata.json
+msgid "Lunaria Dynamic"
+msgstr ""
+
+#: wallpaper-plugin/org.lunaria.dynamic/metadata.json
+msgid "Lunaria wallpapers that go from day to evening to night with the sun"
+msgstr ""
+
+#: wallpapers/LunariaArc/metadata.json
+msgid "Lunaria Arc"
+msgstr ""
+
+#: wallpapers/LunariaArcEvening/metadata.json
+msgid "Lunaria Arc Evening"
+msgstr ""
+
+#: wallpapers/LunariaArcMidnight/metadata.json
+msgid "Lunaria Arc Midnight"
+msgstr ""
+
+#: wallpapers/LunariaArcNight/metadata.json
+msgid "Lunaria Arc Night"
+msgstr ""
+
+#: wallpapers/LunariaClouds/metadata.json
+msgid "Lunaria Clouds"
+msgstr ""
+
+#: wallpapers/LunariaCloudsEvening/metadata.json
+msgid "Lunaria Clouds Evening"
+msgstr ""
+
+#: wallpapers/LunariaCloudsMidnight/metadata.json
+msgid "Lunaria Clouds Midnight"
+msgstr ""
+
+#: wallpapers/LunariaCloudsNight/metadata.json
+msgid "Lunaria Clouds Night"
+msgstr ""
+
+#: wallpapers/LunariaDunes/metadata.json
+msgid "Lunaria Dunes"
+msgstr ""
+
+#: wallpapers/LunariaDunesEvening/metadata.json
+msgid "Lunaria Dunes Evening"
+msgstr ""
+
+#: wallpapers/LunariaDunesMidnight/metadata.json
+msgid "Lunaria Dunes Midnight"
+msgstr ""
+
+#: wallpapers/LunariaDunesNight/metadata.json
+msgid "Lunaria Dunes Night"
+msgstr ""
+
+#: wallpapers/LunariaGlass/metadata.json
+msgid "Lunaria Glass"
+msgstr ""
+
+#: wallpapers/LunariaHalo/metadata.json
+msgid "Lunaria Halo"
+msgstr ""
+
+#: wallpapers/LunariaHaloEvening/metadata.json
+msgid "Lunaria Halo Evening"
+msgstr ""
+
+#: wallpapers/LunariaHaloMidnight/metadata.json
+msgid "Lunaria Halo Midnight"
+msgstr ""
+
+#: wallpapers/LunariaHaloNight/metadata.json
+msgid "Lunaria Halo Night"
+msgstr ""
+
+#: wallpapers/LunariaSilk/metadata.json
+msgid "Lunaria Silk"
+msgstr ""
+
+#: wallpapers/LunariaSilkEvening/metadata.json
+msgid "Lunaria Silk Evening"
+msgstr ""
+
+#: wallpapers/LunariaSilkMidnight/metadata.json
+msgid "Lunaria Silk Midnight"
+msgstr ""
+
+#: wallpapers/LunariaSilkNight/metadata.json
+msgid "Lunaria Silk Night"
+msgstr ""
+
+#: aurorae/Lunaria/metadata.desktop
+#: aurorae/LunariaDark/metadata.desktop
+msgid "Lunaria window decoration"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/notify/lunaria_clock.notifyrc
+msgid "Timer finished"
+msgstr ""
+
+#: plasmoids/org.lunaria.clock/contents/notify/lunaria_clock.notifyrc
+msgid "The timer of the bar has reached zero"
+msgstr ""
+
+#: settings/org.lunaria.dnd.desktop
+msgid "Do Not Disturb (Lunaria)"
+msgstr ""
+
+#: settings/org.lunaria.dnd.desktop
+msgid "Turns the notifications off, or on again"
+msgstr ""
+
+#: settings/org.lunaria.dnd.desktop
+msgid "Notifications are back"
+msgstr ""
+
+#: settings/org.lunaria.settings.desktop
+msgid "Theme Settings"
+msgstr ""
+
+#: settings/org.lunaria.settings.desktop
+msgid "lunaria;theme;accent;colour;color;dark;bar;logo;clock;animations;"
+msgstr ""

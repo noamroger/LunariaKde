@@ -47,7 +47,7 @@ RowLayout {
     }
     PlasmaComponents.Label {
         Layout.preferredWidth: Kirigami.Units.gridUnit * 1.9
-        text: Math.round(row.shown * 100) + "%"
+        text: i18n("%1%", Math.round(row.shown * 100))
         color: Qt.rgba(1, 1, 1, 0.75)
         font: Kirigami.Theme.smallFont
         horizontalAlignment: Text.AlignRight

@@ -3,11 +3,13 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Appearance",
+        "Description[fr]": "Les menus s’ouvrent depuis le pointeur, les infobulles apparaissent en fondu",
         "Description": "Menus grow out of the pointer, tooltips fade",
         "EnabledByDefault": false,
         "Icon": "preferences-system-windows-effect-fadingpopups",
         "Id": "lunaria_popups",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Menus et infobulles Lunaria",
         "Name": "Lunaria menus and popups"
     },
     "X-KDE-Ordering": 60,

@@ -3,11 +3,13 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Appearance",
+        "Description[fr]": "Les fenêtres glissent vers leur nouvelle taille : agrandie, plein écran, moitié ou quart de l’écran",
         "Description": "Windows glide to their new size: maximized, full screen, half or quarter of the screen",
         "EnabledByDefault": false,
         "Icon": "preferences-system-windows-effect-maximize",
         "Id": "lunaria_resize",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Agrandissement, plein écran et mosaïque Lunaria",
         "Name": "Lunaria maximize, full screen and tiling"
     },
     "X-KDE-Ordering": 60,

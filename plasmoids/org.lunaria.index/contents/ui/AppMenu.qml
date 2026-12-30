@@ -8,7 +8,6 @@ import org.kde.plasma.extras as PlasmaExtras
 Item {
     id: root
     property var favorites      // Plasma's favorites model
-    property var tr
     property var menu: null
     readonly property bool opened: menu !== null && menu.status === PlasmaExtras.Menu.Open
 
@@ -35,9 +34,9 @@ Item {
         if (entry.id && favorites) {
             const known = [entry.id, "applications:" + entry.id].find(id => favorites.isFavorite(id));
             if (known) {
-                add({ text: tr("Remove from favorites"), icon: "bookmark-remove" }, () => favorites.removeFavorite(known));
+                add({ text: i18n("Remove from favorites"), icon: "bookmark-remove" }, () => favorites.removeFavorite(known));
             } else {
-                add({ text: tr("Add to favorites"), icon: "bookmark-new" }, () => favorites.addFavorite(entry.id));
+                add({ text: i18n("Add to favorites"), icon: "bookmark-new" }, () => favorites.addFavorite(entry.id));
             }
         }
         let separator = entry.id && favorites;

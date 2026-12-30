@@ -1,2 +1,3 @@
 singleton TimerStore TimerStore.qml
 BarTimer BarTimer.qml
+TimerWords TimerWords.qml

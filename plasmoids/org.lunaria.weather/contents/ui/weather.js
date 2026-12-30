@@ -3,39 +3,40 @@
 
 // WMO code -> [day label, night label, kind, day icon, night icon]
 const CODES = {
-    0:  ["Sunny", "Clear", "clear", "weather-clear", "weather-clear-night"],
-    1:  ["Mostly Sunny", "Mostly Clear", "clear", "weather-few-clouds", "weather-few-clouds-night"],
-    2:  ["Partly Sunny", "Partly Cloudy", "partly", "weather-few-clouds", "weather-few-clouds-night"],
-    3:  ["Cloudy", "Cloudy", "cloudy", "weather-overcast", "weather-overcast"],
-    45: ["Fog", "Fog", "fog", "weather-fog", "weather-fog"],
-    48: ["Icy Fog", "Icy Fog", "fog", "weather-fog", "weather-fog"],
-    51: ["Light Drizzle", "Light Drizzle", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
-    53: ["Drizzle", "Drizzle", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
-    55: ["Heavy Drizzle", "Heavy Drizzle", "rain", "weather-showers", "weather-showers-night"],
-    56: ["Freezing Drizzle", "Freezing Drizzle", "rain", "weather-freezing-rain", "weather-freezing-rain"],
-    57: ["Freezing Drizzle", "Freezing Drizzle", "rain", "weather-freezing-rain", "weather-freezing-rain"],
-    61: ["Light Rain", "Light Rain", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
-    63: ["Rain", "Rain", "rain", "weather-showers", "weather-showers-night"],
-    65: ["Heavy Rain", "Heavy Rain", "rain", "weather-showers", "weather-showers-night"],
-    66: ["Freezing Rain", "Freezing Rain", "rain", "weather-freezing-rain", "weather-freezing-rain"],
-    67: ["Freezing Rain", "Freezing Rain", "rain", "weather-freezing-rain", "weather-freezing-rain"],
-    71: ["Light Snow", "Light Snow", "snow", "weather-snow-scattered", "weather-snow-scattered-night"],
-    73: ["Snow", "Snow", "snow", "weather-snow", "weather-snow"],
-    75: ["Heavy Snow", "Heavy Snow", "snow", "weather-snow", "weather-snow"],
-    77: ["Snow Grains", "Snow Grains", "snow", "weather-snow", "weather-snow"],
-    80: ["Showers", "Showers", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
-    81: ["Showers", "Showers", "rain", "weather-showers", "weather-showers-night"],
-    82: ["Heavy Showers", "Heavy Showers", "rain", "weather-showers", "weather-showers-night"],
-    85: ["Snow Showers", "Snow Showers", "snow", "weather-snow-scattered", "weather-snow-scattered-night"],
-    86: ["Snow Showers", "Snow Showers", "snow", "weather-snow", "weather-snow"],
-    95: ["Thunderstorm", "Thunderstorm", "storm", "weather-storm", "weather-storm-night"],
-    96: ["Thunderstorm", "Thunderstorm", "storm", "weather-storm", "weather-storm-night"],
-    99: ["Thunderstorm", "Thunderstorm", "storm", "weather-storm", "weather-storm-night"]
+    0:  [QT_TR_NOOP("Sunny"), QT_TR_NOOP("Clear"), "clear", "weather-clear", "weather-clear-night"],
+    1:  [QT_TR_NOOP("Mostly Sunny"), QT_TR_NOOP("Mostly Clear"), "clear", "weather-few-clouds", "weather-few-clouds-night"],
+    2:  [QT_TR_NOOP("Partly Sunny"), QT_TR_NOOP("Partly Cloudy"), "partly", "weather-few-clouds", "weather-few-clouds-night"],
+    3:  [QT_TR_NOOP("Cloudy"), "Cloudy", "cloudy", "weather-overcast", "weather-overcast"],
+    45: [QT_TR_NOOP("Fog"), "Fog", "fog", "weather-fog", "weather-fog"],
+    48: [QT_TR_NOOP("Icy Fog"), "Icy Fog", "fog", "weather-fog", "weather-fog"],
+    51: [QT_TR_NOOP("Light Drizzle"), "Light Drizzle", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
+    53: [QT_TR_NOOP("Drizzle"), "Drizzle", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
+    55: [QT_TR_NOOP("Heavy Drizzle"), "Heavy Drizzle", "rain", "weather-showers", "weather-showers-night"],
+    56: [QT_TR_NOOP("Freezing Drizzle"), "Freezing Drizzle", "rain", "weather-freezing-rain", "weather-freezing-rain"],
+    57: [QT_TR_NOOP("Freezing Drizzle"), "Freezing Drizzle", "rain", "weather-freezing-rain", "weather-freezing-rain"],
+    61: [QT_TR_NOOP("Light Rain"), "Light Rain", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
+    63: [QT_TR_NOOP("Rain"), "Rain", "rain", "weather-showers", "weather-showers-night"],
+    65: [QT_TR_NOOP("Heavy Rain"), "Heavy Rain", "rain", "weather-showers", "weather-showers-night"],
+    66: [QT_TR_NOOP("Freezing Rain"), "Freezing Rain", "rain", "weather-freezing-rain", "weather-freezing-rain"],
+    67: [QT_TR_NOOP("Freezing Rain"), "Freezing Rain", "rain", "weather-freezing-rain", "weather-freezing-rain"],
+    71: [QT_TR_NOOP("Light Snow"), "Light Snow", "snow", "weather-snow-scattered", "weather-snow-scattered-night"],
+    73: [QT_TR_NOOP("Snow"), "Snow", "snow", "weather-snow", "weather-snow"],
+    75: [QT_TR_NOOP("Heavy Snow"), "Heavy Snow", "snow", "weather-snow", "weather-snow"],
+    77: [QT_TR_NOOP("Snow Grains"), "Snow Grains", "snow", "weather-snow", "weather-snow"],
+    80: [QT_TR_NOOP("Showers"), "Showers", "rain", "weather-showers-scattered", "weather-showers-scattered-night"],
+    81: [QT_TR_NOOP("Showers"), "Showers", "rain", "weather-showers", "weather-showers-night"],
+    82: [QT_TR_NOOP("Heavy Showers"), "Heavy Showers", "rain", "weather-showers", "weather-showers-night"],
+    85: [QT_TR_NOOP("Snow Showers"), "Snow Showers", "snow", "weather-snow-scattered", "weather-snow-scattered-night"],
+    86: [QT_TR_NOOP("Snow Showers"), "Snow Showers", "snow", "weather-snow", "weather-snow"],
+    95: [QT_TR_NOOP("Thunderstorm"), "Thunderstorm", "storm", "weather-storm", "weather-storm-night"],
+    96: [QT_TR_NOOP("Thunderstorm"), "Thunderstorm", "storm", "weather-storm", "weather-storm-night"],
+    99: [QT_TR_NOOP("Thunderstorm"), "Thunderstorm", "storm", "weather-storm", "weather-storm-night"]
 };
 
 function info(code) {
     return CODES[code] || CODES[3];
 }
+// in English: the caller translates it with i18n()
 function label(code, isDay) { return info(code)[isDay ? 0 : 1]; }
 function kind(code) { return info(code)[2]; }
 function icon(code, isDay) { return info(code)[isDay ? 3 : 4]; }
@@ -61,8 +62,7 @@ function dayMonth(ms, offset) {
     const d = wall(ms, offset);
     return pad(d.getUTCDate()) + "/" + pad(d.getUTCMonth() + 1);
 }
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-function weekday(ms, offset) { return WEEKDAYS[wall(ms, offset).getUTCDay()]; }
+function weekday(ms, offset) { return wall(ms, offset).getUTCDay(); }
 
 // Open-Meteo answer -> what the widget shows
 function parse(j) {
