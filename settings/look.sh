@@ -23,7 +23,8 @@ look_hex() {
 }
 
 # look_colors HEX: "palette old new" for each shade of colors.map. Operations:
-#   accent        the colour itself, dark enough for white symbols on it (3:1)
+#   accent        the colour itself, dark enough for white symbols on it (3.55:1,
+#                 as the blue of Lunaria), light enough to be seen on dark surfaces
 #   lighter X     the accent with a share X of white
 #   read BG       the accent, darker or lighter until it reads on BG (4.5:1)
 #   mix BG X      BG with a share X of the accent
@@ -50,9 +51,11 @@ look_colors() {
       for (t = 0; t <= 1; t += 0.01) { out = mix(c, to, t); if (contrast(out, bg) >= want) return out }
       return to
     }
-    BEGIN { H = "0123456789ABCDEF"; base = readable(accent, "FFFFFF", 3) }
+    BEGIN { H = "0123456789ABCDEF"; dark = readable(accent, "FFFFFF", 3.55); lit = readable(dark, "26323E", 2.5) }
     /^#/ || NF < 3 { next }
-    { new = $3 == "accent" ? base : $3 == "lighter" ? mix(base, "FFFFFF", $4) : $3 == "mix" ? mix($4, base, $5) : readable(base, $4, 4.5)
+    { base = $1 == "light" ? dark : lit   # a black accent stays black on white
+      new = $3 == "accent" ? base : $3 == "lighter" ? mix(base, "FFFFFF", $4) : $3 == "mix" ? mix($4, base, $5) : readable(base, $4, 4.5)
+      if (toupper(accent) == "4781FF") new = $2   # the blue of Lunaria: as drawn
       print $1, $2, new }' "$LOOK_DIR/colors.map"
 }
 # look_shade HEX PALETTE NUMBER: one of them (1 is the accent)

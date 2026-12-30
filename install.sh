@@ -114,9 +114,12 @@ say "Current settings backed up to $BACKUP"
 # ------------------------------------------------------------ install
 RESTART_SHELL=0   # set to 1 by a module whose files Plasma only reads at startup
 say "Copying theme files…"
+# get.sh puts the previous version back when this file is still there at the end
+touch "$HERE/.installing" 2>/dev/null || true
 run_hook files
 run_hook apply
 run_hook finish
+rm -f "$HERE/.installing"
 
 if [ -n "$QDBUS" ]; then "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true; fi
 

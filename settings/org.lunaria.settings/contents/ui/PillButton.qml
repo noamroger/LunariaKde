@@ -13,7 +13,7 @@ Rectangle {
     implicitWidth: word.implicitWidth + Kirigami.Units.largeSpacing * 4
     implicitHeight: 34
     radius: height / 2
-    color: primary ? Qt.darker(look.accent, area.containsMouse ? 1.25 : 1.12)
+    color: primary ? area.containsMouse ? Qt.darker(look.accentFill, 1.12) : look.accentFill
                    : Qt.rgba(look.text.r, look.text.g, look.text.b, area.containsMouse ? 0.13 : 0.08)
     opacity: enabled ? 1 : 0.45
     scale: area.pressed ? 0.96 : 1

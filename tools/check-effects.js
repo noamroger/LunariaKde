@@ -72,7 +72,7 @@ class Session {
         });
         this.effects = strict("effects", {
             windowAdded: signal(), windowClosed: signal(), windowDataChanged: signal(),
-            stackingOrder: this.windows, hasActiveFullScreenEffect: false, cursorPos: { x: 100, y: 100 },
+            stackingOrder: this.windows, hasActiveFullScreenEffect: false, addRepaintFull: () => {}, cursorPos: { x: 100, y: 100 },
             isEffectLoaded: n => loaded.includes(n)
         });
         const Effect = { MapTexture: 1, Modulate: 4, AdjustSaturation: 8, Forward: 0, Backward: 1,
