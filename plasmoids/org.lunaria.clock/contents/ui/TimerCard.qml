@@ -81,7 +81,7 @@ Section {
             Layout.preferredWidth: card.gu * 4.6
             Layout.preferredHeight: Layout.preferredWidth
             property real ratio: TimerStore.duration > 0 ? Math.min(1, TimerStore.remaining / TimerStore.duration) : 0
-            Behavior on ratio { NumberAnimation { duration: 400 } }
+            Behavior on ratio { NumberAnimation { duration: Theme.durationReveal; easing.type: Easing.OutCubic } }
             Shape {
                 anchors.fill: parent
                 preferredRendererType: Shape.CurveRenderer
