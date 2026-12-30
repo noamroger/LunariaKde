@@ -1,18 +1,20 @@
 # Lunaria for KDE Plasma 6
 
-An all-in-one theme that brings the LunariaOS look (as shown in the videos on its website) to any Linux distribution running KDE Plasma 6. Colors, shapes, layout and animations are matched to the LunariaOS presentation videos. The wallpapers, launcher icon, window decorations and effects are original work: no LunariaOS logo or wallpaper is copied.
+An all-in-one theme that brings the look of LunariaOS, as shown in the videos on its website, to any Linux distribution with KDE Plasma 6. It covers the whole desktop: windows, KDE and GTK apps, bar, launcher, notifications, control center, lock and login screens, icons, wallpapers and animations. Everything is original work: no logo, wallpaper or code of LunariaOS is copied.
 
-![Lunaria light: Dolphin and the music player of the Activity Bar](docs/preview.png)
+![Lunaria light: files, the bar and its pills](docs/preview.png)
 
-![Lunaria dark: Index launcher and the Lunaria Konsole profile](docs/preview-dark.png)
+![Lunaria dark: the control center](docs/preview-dark.png)
 
-![Lock screen: bold clock and music card tinted with the album colors](docs/preview-lock.png)
-
-![Notification center with Do not disturb](docs/preview-notifications.png)
+| | |
+|---|---|
+| ![Index, the launcher](docs/preview-launcher.png) | ![Clock panel: calendar, weather, timer](docs/preview-clock.png) |
+| ![Alt+Tab](docs/preview-alttab.png) | ![Lunaria Settings](docs/preview-settings.png) |
+| ![Notification center](docs/preview-notifications.png) | ![Lock screen](docs/preview-lock.png) |
 
 ![Window animations](docs/animations.gif)
 
-> Captured on Lunaria 1.7.1 in a headless Plasma 6.6 test session. The track in the player is a test track.
+> Captured on Lunaria 2.0 in a Plasma 6.6 test session with simulated hardware.
 
 ## Install in one line
 
@@ -32,9 +34,11 @@ A menu opens:
   4) Quit
 ```
 
+When Lunaria is already there, the menu starts with **u) Update**, which keeps your version, your options and everything you chose in Lunaria Settings.
+
 When the installation is done, **log out and log back in**.
 
-The command detects your distribution (Debian/Ubuntu, Fedora, Arch, openSUSE), installs what is missing, downloads the [latest release](https://github.com/noamroger/LunariaKde/releases/latest) (built from the `main` branch) and runs the installer. `sudo` asks for your password for the packages. Do not run the command as root.
+The command detects your distribution (Debian/Ubuntu, Fedora, Arch, openSUSE), installs what is missing, downloads the [latest release](https://github.com/noamroger/LunariaKde/releases/latest) (built from the `main` branch) and runs the installer. `sudo` asks for your password when a package is missing and for the login screen. Do not run the command as root.
 
 ### Options
 
@@ -50,42 +54,59 @@ curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | 
 
 | Option | Effect |
 |---|---|
-| `--install` | install without the menu |
-| `--uninstall` | uninstall without the menu |
-| `--dark` | dark version |
-| `--dev` | install the current `dev` branch instead of the latest release |
-| `--version v1.2.0` | install a specific release |
-| `--no-packages` | do not install any package (no `sudo`) |
-| `--no-download` | do not download icons, cursor, font or widget |
+| `--install`, `--uninstall` | install or uninstall without the menu |
+| `--light`, `--dark` | light or dark version |
+| `--dev` | the current `dev` branch instead of the latest release |
+| `--version v1.8.5` | a specific release |
+| `--defaults` | forget the choices kept from the last installation |
 | `--keep-layout` | keep your current panels |
 | `--logo NAME` | launcher logo: `sparkle` (default), `orbit`, `crescent`, `halo`, `classic`, or a path to your own `.svg`/`.png` |
+| `--wallpaper NAME` | dynamic wallpaper: `arc` (default), `dunes`, `silk`, `halo` or `clouds` |
+| `--screen-corners` | rounded corners on the screen |
+| `--reduce-motion` | fades only: windows, menus and widgets do not move (`--full-motion` goes back) |
+| `--firefox` | also theme Firefox (all its profiles) |
+| `--union` | experimental, Plasma 6.8+: Union app style instead of Kvantum, with opaque windows |
+| `--no-gtk` | leave the GTK apps as they are |
+| `--no-flatpak` | do not let Flatpak apps read the GTK theme |
+| `--no-app-layouts` | keep the toolbars and menus of the KDE apps as they are |
+| `--no-notifications` | keep Plasma's notification popups and volume indicator |
+| `--no-icons` | WhiteSur (or Papirus) icons instead of the Lunaria icon set |
 | `--no-sddm` | keep your login screen (the Lunaria one is installed system-wide with `sudo`) |
-| `--no-icons` | keep the WhiteSur (or Papirus) icons instead of the Lunaria icon set |
+| `--no-packages` | do not install any package |
+| `--no-download` | do not download the cursor and the font |
+
+An update remembers these options. To undo a `--no-…` one, use it without `no-`: `--gtk`, `--icons`, `--sddm`…
 
 `--dev` and `--version` also work with the menu: `... | bash -s -- --dev` opens the menu with "Source: dev branch".
 
 Before changing anything, your settings are backed up to `~/.config/lunaria-backup-<date>/`.
 
+If an update fails (no connection, damaged download, window closed), the previous version comes back with your settings.
+
 Your pinned taskbar apps are kept when you reinstall or update Lunaria, and also across an uninstall followed by a new install.
 
-### Change the launcher logo
+### Lunaria Settings
 
-Pick one of the built-in logos, or use your own image (SVG or PNG), at any time:
+Open **Lunaria Settings** from the launcher, or *System Settings › Appearance & Style*, to change the theme without a terminal: light, dark or automatic, accent colour (eight, or your own), transparency, density, wallpaper, launcher logo, bar, animations, Alt+Tab, the clock of the lock screen, and updates.
 
-```bash
-~/.local/share/lunaria-kde/set-logo.sh crescent
-~/.local/share/lunaria-kde/set-logo.sh ~/Pictures/my-logo.svg
-```
-
-Plasma restarts on its own so the new logo shows right away. Running the script without an argument lists the built-in logos. You can also choose it at install time with `--logo`.
-
-### Change the clock of the lock and login screens
+The same choices exist as scripts in `~/.local/share/lunaria-kde/`:
 
 ```bash
-~/.local/share/lunaria-kde/set-clock-style.sh stacked
+./set-logo.sh crescent            # or ~/Pictures/my-logo.svg
+./set-clock-style.sh stacked      # bold, classic, inverted, stacked, text, one
+./set-motion.sh reduced           # or full
+./settings/lunaria-settings.sh    # everything else: prints its commands
 ```
 
-Styles: `bold` (a huge, heavy time, default), `classic` (date above the time), `inverted` (time above the date), `stacked` (hours over minutes), `text` (the time in words, "three ten") and `one` (a short date above the time). `sudo` asks for your password to change the login screen too; add `--no-sddm` to change only the lock screen. Your choice is kept when you reinstall.
+### Keyboard
+
+| Keys | Action |
+|---|---|
+| `Super` | Index, the launcher |
+| `Alt+Space` | KRunner |
+| `Alt+Tab` | switch windows |
+| `Meta+W` | Overview |
+| `Meta+N` | "Do not disturb" on or off |
 
 ### Requirements
 
@@ -95,7 +116,8 @@ Styles: `bold` (a huge, heavy time, default), `classic` (date above the time), `
   - Arch: `sudo pacman -S plasma-meta`
 - A running Plasma session, preferably **Wayland** (smoother blur and animations).
 - The Lunaria login screen needs **SDDM** (the usual KDE login manager), version 0.21 or later with Qt 6. The installer also turns off SDDM's on-screen keyboard (`InputMethod=` in `/etc/sddm.conf.d/lunaria.conf`), which otherwise pops up over the login screen as soon as you click the password field.
-- The installer adds these packages: the **Aurorae** decoration engine (`kwin-style-aurorae` on Debian/Ubuntu, `aurorae` elsewhere, a separate package since Plasma 6.3), **Kvantum**, the Inter and JetBrains Mono fonts, and `git`/`curl`.
+- The installer adds these packages: the **Aurorae** decoration engine (`kwin-style-aurorae` on Debian/Ubuntu, `aurorae` elsewhere, a separate package since Plasma 6.3), **Kvantum**, the Inter and JetBrains Mono fonts, and `git`/`curl`. Only the missing ones are installed.
+- Optional: **KDE Connect** for the phone pill of the bar.
 
 ### Manual install
 
@@ -105,47 +127,43 @@ Styles: `bold` (a huge, heavy time, default), `classic` (date above the time), `
 
 ## What you get
 
-| In the LunariaOS videos | In this theme |
-|---|---|
-| Bright, almost white apps, very rounded corners, large soft shadows | **Lunaria** color scheme (`#F5F8FB` windows, white cards), **KvLunaria** Kvantum app style (rounded flat controls, selected items filled with the accent) and **Lunaria** window decoration: 18 px radius, a white rim, 28 px diffuse shadow, rounded bottom corners |
-| Dark mode: near-black windows with a light rim | **Lunaria Dark**: `#0C0E11` windows, `#17191D` cards, a light 2 px rim around each window |
-| Vivid blue accent | `#4781FF` (`#2F8CFF` in dark mode) everywhere: selections, buttons, links, focus |
-| Window buttons grouped in one pill: dash, two overlapping squares, cross | Same: minimize, maximize and close share one white pill (dark grey in dark mode), a round highlight on hover, red for close |
-| One floating bar at the bottom, almost black navy glass | **lunaria** Plasma style (`#0E1923` at 80 %, strong blur, 16 px radius); popups in a lighter glass |
-| Bar: crescent logo, a short line, apps on the left (a short bar under the app in use, a dot under the other open apps, no tile); pills, date and time and a notification counter on the right | Layout installed as is: Lunaria Index (crescent and star logo), **Lunaria Separator**, task manager with the Lunaria indicators, system tray (app icons), Activity Bar pills, "Sat 21 22:57" clock, **Lunaria Notifications** ring. The logo keeps its place whether the bar floats or touches a maximized window |
-| Activity Bar: a music pill (cover and title), a "Do not disturb" pill and a status pill (wifi, Bluetooth, volume, battery); the music pill opens a glass player tinted with the cover's colors | **Lunaria Activity Bar** widget (included): same pills (the "Do not disturb" one shows while notifications are silenced; click it to turn it off), a player card tinted with the album color (draggable seek bar, shuffle, previous/play/next, repeat all/one, volume; click the cover to open the player app), and a status card with shortcuts to the network, Bluetooth, sound and battery settings |
-| Index launcher: "Search anything", category pills, app grid, user bar | **Lunaria Index** widget (included): search field, category pills, 5-column app grid (or a list), user with a power menu (Sleep, Log out, Shut down), files and view buttons. Search uses the KRunner plugins (apps, settings, files, calculator…) |
-| Shortcuts | `Super` (Windows key) alone opens the Index launcher, `Alt+Space` opens KRunner (centered, same style). Each key opens one thing only |
-| Weather app: city list with local times, live sky with the current conditions, daily and hourly forecast, sunrise and sunset | **Lunaria Weather** widget (included, add it from *Add Widgets*): the same layout on the desktop, or a temperature in the bar that opens it. Sky drawn live for the weather and time of day (clouds, sun rays, rain, snow, stars), colour weather icons, Standby clock, search to add cities. Data from [Open-Meteo](https://open-meteo.com) (free, no account or key). Follows the light or dark color scheme |
-| Lock screen: a huge bold clock, the music playing in a glass card tinted with the album colors and an album pill, the user picture and name side by side, a wide glass password field with an eye | **Lunaria** lock screen: the same (seek bar and previous/play/next work), the user and the field appear when you touch the mouse or keyboard. The **Lunaria** SDDM login screen has the same clock, user row and field, plus round corner buttons |
-| Notification counter and notification center | **Lunaria Notifications** widget: a ring with the number of unread notifications (hidden when there are none) that opens a glass list with "Do not disturb" and "Clear all" |
-| Terminal: dark see-through glass | **Lunaria** Konsole profile (dark navy, 82 % opaque, blurred) set as the default |
-| Clock styles (Customization app) | Bold, Classic, Inverted, Stacked, Text and One with `set-clock-style.sh` |
-| Launcher and notifications in dark glass | Same slate glass for every popup, with glass search fields and rounded highlights |
-| You can see what is behind windows | Apps are 93 % and title bars 97 % opaque with the desktop blurred behind them. Video players, image and document viewers, editors and creative apps stay opaque |
-| Bold animations with real frosted glass | **Lunaria Open** effect: the window rises from below as a blurred, milky, see-through glass pane and the glass clears with a bounce. **Lunaria Minimize** effect: the window frosts over and dives into its taskbar icon, then springs back. Popups of the Activity Bar fade in from blurred to sharp. Desktops slide, popups fade |
-| Start animation: a glowing blue orb on a pale sky while the desktop loads | **Lunaria loading screen** (KSplash, light and dark): the orb with the crescent and star rises in, the star twinkles, a thin blue progress pill fills up, then everything fades into the desktop |
-| Colorful glossy icons | **Lunaria icons**: original free-form glossy icons for the default apps (files, terminal, settings, calculator, clock, music, photos, notes, weather, browser, mail, calendar, store, video, camera…), blue folders with an engraved emblem, white document pages with a coloured badge. Monochrome volume, microphone and brightness icons for the bar and the on-screen popups. Every other icon (brand logos, toolbar, status and menu icons) keeps the look of WhiteSur, Papirus or Breeze: the installer links them into the theme by their exact names |
-| Rounded white cursor with a black outline | **Bibata Modern Ice** |
-| Rounded geometric font | **DM Sans** (Inter as fallback) |
-| Day and night wallpapers, a huge glowing blue disc | Original **Arc** and **Arc Night** (default, also on the lock and login screens), **Halo**, **Halo Night**, **Clouds**, **Clouds Night** and **Glass** wallpapers (4K) |
-| Index (file search) | Type in Index (`Super`) or in KRunner (`Alt+Space`) |
-| Multitasking | `Meta+W` opens the Overview |
-| Automatic light/dark | Lunaria during the day, Lunaria Dark at night (Plasma 6.5+) |
+**Windows and apps**
+- **KDE and Qt apps** in a Kvantum style drawn for Lunaria: pill buttons, toolbars grouped in pills, rounded cards, a visible keyboard focus, text contrast of at least 4.5:1. Dolphin, Gwenview, Okular, Ark, Kate and Konsole have shorter toolbars.
+- **GTK 3, GTK 4 and libadwaita apps**, Flatpak ones included, in the same colours, shapes and window buttons. **Firefox** on request (`--firefox`).
+- **Window frame** with a translucent rim, 24 px corners, a soft shadow and one pill for the buttons. Apps and title bars let the blurred desktop through; video players, viewers and editors stay opaque.
+- **Animations**: windows appear through frosted glass, dive into their icon, and glide to their new size. One set of durations everywhere, which follows the animation speed of System Settings.
+- **Alt+Tab** with large live pictures, larger previews in the bar, and a small map of the desktops when you change desktop.
 
-## Finishing touches (5 minutes, optional)
+**Bar**
+- **Index** (`Super`): favorites, recent apps, LunariaOS categories, search in apps, settings, files and more. KRunner (`Alt+Space`) has the same look.
+- **Control center**: Wi-Fi, Bluetooth, "Do not disturb", dark mode, night light, power mode, volume per app, brightness per screen, battery, clipboard, background apps, and your phone with KDE Connect.
+- **Music pill** that opens a player tinted with the colours of the album.
+- **Clock panel**: calendar and events, weather, timer with its own pill, world clocks.
+- **Notifications** in glass cards, with a center grouped by app and a timed "Do not disturb". Volume and brightness show in a small pill.
+- **Weather** widget for the desktop or the bar, with a live sky. Data from [Open-Meteo](https://open-meteo.com), without an account; nothing is sent before you choose a city.
 
-1. **Wallpaper**: right-click the desktop › *Configure Desktop* › pick **Lunaria Arc**, **Lunaria Halo**, **Lunaria Clouds**, **Lunaria Glass** or a Night version.
-2. **Effect timings**: *System Settings › Window Management › Desktop Effects* lists **Lunaria window open/close** and **Lunaria minimize**.
+**Look**
+- **Lunaria** and **Lunaria Dark**, switched by hand or with the day (Plasma 6.5+), eight accent colours or your own, three levels of transparency and three densities.
+- **Icons**: glossy ones for the apps, bright folders, documents with a badge, and one set of rounded monochrome symbols for toolbars, menus and settings.
+- **Dynamic wallpaper** that follows the real sunrise and sunset, in five original sets: Arc, Dunes, Silk, Halo and Clouds.
+- **Loading, login, lock and logout screens** of one family, with six clock styles and the music on the lock screen.
+- **Plasma's own widgets**, the widget explorer and the edit mode redrawn, DM Sans and the Bibata cursor.
+
+**Languages**: English and French. German, Spanish, Italian and Portuguese only have part of the launcher. Lunaria follows the language of Plasma; see [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) to add one.
+
+[docs/FEATURES.md](docs/FEATURES.md) lists every feature of the LunariaOS videos and how it is done here.
 
 ## Known limits
 
-- **App content** (Dolphin, System Settings…) keeps the structure of KDE apps. The theme changes colors, roundness, fonts and animations, not the window layouts shown in the LunariaOS mockups.
-- **Lock screen**: Plasma 6 reads the lock screen from its shell package. A script run at each login (`~/.config/plasma-workspace/env/lunaria-shell.sh`) copies that package into `~/.local/share/plasma/shells/` with the Lunaria lock screen in it, so it follows Plasma updates at the next login. Uninstalling removes the copy.
-- **Launcher**: the category pills are the menu categories of your distribution (Development, Games, Graphics…), not the LunariaOS ones ("Productivity", "Developing"…).
-- **Translucent windows** need Kvantum and a compositor with blur. Apps that draw their own background (Firefox, Electron apps) stay opaque.
-- **Animations** need a working GPU compositor. On a virtual machine without 3D acceleration KWin turns them off. Without OpenGL shaders, the windows still zoom and fade but without the frosted glass.
-- **Activity Bar**: there is no "like" button, because players (Spotify included) do not share that action with the desktop on Linux. The timer pill and the "Connected to phone" pill of the videos are not reproduced yet. The network part needs Plasma's network applet (`plasma-nm`, installed with Plasma on most distributions).
+- **App content** keeps the structure of KDE apps: the theme changes their look and their toolbars, not what is in their windows. Dialogs inside System Settings and Discover keep KDE's small corners.
+- **Dolphin 26.12** draws its files up to the edges of the window; older versions show them on a rounded card.
+- **Translucent windows** need Kvantum and a compositor with blur. Apps that draw their own background (Electron apps, Firefox) stay opaque.
+- **Animations** need a graphics card. Without one, KWin turns them off.
+- **Plasma 6.0**: the lock screen stays KDE's own. The clipboard cards need Plasma 6.1, the automatic light and dark mode 6.5.
+- **Lock screen and notifications**: Plasma reads them from its own packages. Scripts run at each login (`~/.config/plasma-workspace/env/lunaria-*.sh`) make a copy with the Lunaria parts, so they follow the updates of Plasma. When a part does not load, KDE's own takes over.
+- **Accent colour**: folders, app icons and Konsole's colours do not follow it.
+- **Player**: no "like" button, because players do not share that action on Linux.
+- **Terminal messages** of the installer are in English only.
 
 ## Uninstall
 
@@ -155,51 +173,32 @@ Run the install command again and choose **3) Uninstall**, or directly:
 curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | bash -s -- --uninstall
 ```
 
-If you installed by hand, run `./uninstall.sh` from the archive folder. Uninstalling restores your last backup, switches the effects back to the KDE defaults, puts back your previous login screen (with `sudo`) and the stock lock screen, and removes the Lunaria files. Log out afterwards. The Lunaria icons and loading screen are removed, the WhiteSur icons, Bibata cursor and DM Sans font stay installed, since other themes can use them.
+If you installed by hand, run `./uninstall.sh` from the archive folder. Uninstalling restores the settings saved before Lunaria, puts back your previous login screen (with `sudo`) and KDE's lock screen, and removes the Lunaria files. Log out afterwards. The Bibata cursor and the DM Sans font stay installed, since other themes can use them, and your Lunaria choices stay in `~/.config/lunariarc` for a later install.
+
+To go back to an older version, uninstall, then install it with `--version v1.8.5`.
 
 ## Repository layout
 
 ```
-get.sh                          one-line install / uninstall menu
-install.sh / uninstall.sh       install and roll back: run the modules of install.d/
-install.d/NN-name.sh            one part of the theme each: files, settings, removal (see its README)
-shell/                          changes to Plasma's shell package, applied at each login
-color-schemes/                  LunariaLight.colors, LunariaDark.colors
-desktoptheme/lunaria/           Plasma style: bar, popups, tooltips in slate glass
-aurorae/Lunaria, LunariaDark/   light and dark window decorations
-kvantum/KvLunaria, ...Dark/     app style (based on KvLibadwaita)
-kwin-effects/lunaria_*/         window open/close and minimize animations (+ frosted glass shader)
-plasmoids/org.lunaria.activitybar/  Activity Bar widget (music and status pills)
-plasmoids/org.lunaria.index/    Index launcher (Super key)
-plasmoids/org.lunaria.weather/  Weather widget (Open-Meteo)
-plasmoids/org.lunaria.edgespacer/   keeps the logo in place when the bar docks
-plasmoids/org.lunaria.separator/    short line after the logo
-plasmoids/org.lunaria.notifications/  notification ring and notification center
-konsole/                        Lunaria terminal profile and colors
-lockscreen/                     lock screen (installed through the shell package)
-sddm/lunaria/                   SDDM login screen (Clock.qml shared with lockscreen/)
-set-logo.sh                     change the launcher logo
-set-clock-style.sh              change the clock of the lock and login screens
-look-and-feel/org.lunaria.*     light and dark global themes + bar layout
-wallpapers/Lunaria*/            4K wallpapers
-icons/logos/                    built-in launcher logos (sparkle, orbit, crescent, halo, classic)
-icon-theme/Lunaria/             Lunaria icon theme (generated by tools/icons.py)
-look-and-feel/*/contents/splash/  loading screen (generated by tools/splash.py + tools/render-splash.sh)
-look-and-feel/*/contents/previews/  pictures shown in System Settings > Global Theme
-*/lunaria/                      copies of the shared QML kit (generated, do not edit)
-changes/                        release notes in progress, one file per branch
-tools/generate.py               regenerates everything from the design tokens
-tools/lunaria/tokens.py         the design tokens: colors, opacities, radii, spacings, durations
-tools/lunaria/*.py              one generator per part of the theme
-tools/qml/                      shared QML kit: glass card, pill, round button, slider, switch
-tools/layout.d/                 the bar layout of both global themes, one file per part
-tools/testenv/                  Plasma test session in Docker, pictures and comparisons
-tools/changelog.py              joins changes/ into CHANGELOG.md for a release
-tools/render-wallpapers.sh      renders tools/wallpaper-src/*.svg to 4K PNG
-tools/icons.py                  draws the Lunaria icons and links every app / file type name to them
-tools/splash.py, render-splash.sh  loading screen QML and pictures
-tools/check-contrast.py         checks that the Kvantum text colours are readable (run by CI)
-docs/                           screenshots, FEATURES.md (every LunariaOS feature and its status)
+get.sh                     one-line install, update and uninstall
+install.sh, uninstall.sh   run the modules of install.d/ (one part of the theme each)
+set-*.sh                   launcher logo, clock style, animations
+settings/                  Lunaria Settings and the scripts behind it
+look-and-feel/             light and dark global themes: bar layout, loading and logout screens
+color-schemes/, kvantum/, union/, apps/, konsole/    KDE and Qt apps
+gtk/, firefox/             GTK apps and Firefox
+aurorae/                   window frames
+kwin-effects/, kwin-tabbox/, kwin-scripts/    animations, Alt+Tab, desktop indicator
+desktoptheme/              Plasma's own widgets, bar and popups
+plasmoids/                 Index, Activity Bar, clock, notifications, weather, separator, spacer
+krunner/, shell/           changes to KRunner and to Plasma's shell, applied at each login
+lockscreen/, sddm/         lock and login screens
+icon-theme/, icons/        icon set and launcher logos
+wallpapers/, wallpaper-plugin/    pictures and the dynamic wallpaper
+translations/              one .po file per language
+changes/                   release notes in progress, one file per branch
+tools/                     generators, design tokens, checks, test session
+docs/                      contributing, features, translations, pictures
 ```
 
 ## Development
@@ -207,11 +206,15 @@ docs/                           screenshots, FEATURES.md (every LunariaOS featur
 - `main` = production. Every push to `main` runs the checks, then, if the number in `VERSION` is new, publishes the `vX.Y.Z` release with the `lunaria-kde.tar.gz` archive. The one-line install uses that release.
 - `dev` = work in progress. The checks (CI) run on every push, and `get.sh --dev` installs it.
 - To ship a version: work on `dev`, bump `VERSION`, run `tools/changelog.py X.Y.Z` to turn `changes/` into its section of `CHANGELOG.md` (it becomes the release notes), then merge `dev` into `main`.
-- Colors and shapes live in `tools/lunaria/tokens.py`, the drawings in the generators next to it. After a change, run `python3 tools/generate.py` and commit the generated files (CI checks they are up to date). Wallpaper PNGs are rendered with `tools/render-wallpapers.sh` (needs Node and Playwright).
+- [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) explains how to work on the theme. Colors and shapes live in `tools/lunaria/tokens.py`, the drawings in the generators next to it. After a change, run `python3 tools/generate.py` and commit the generated files (CI checks they are up to date). Wallpaper PNGs are rendered with `tools/render-wallpapers.sh` (needs Node and Playwright).
 
 ## Credits
 
-- KvLunaria is a recolor of [KvLibadwaita](https://github.com/GabePoel/KvLibadwaita) by GabePoel (GPL-3.0, see `kvantum/LICENSE-KvLibadwaita`).
-- Downloaded at install time: [WhiteSur icons](https://github.com/vinceliuice/WhiteSur-icon-theme), [Bibata cursor](https://github.com/ful1e5/Bibata_Cursor), [DM Sans](https://fonts.google.com/specimen/DM+Sans), [Plasmusic Toolbar](https://github.com/ccatterina/plasmusic-toolbar) (fallback music widget).
+- The Kvantum style started from [KvLibadwaita](https://github.com/GabePoel/KvLibadwaita) by GabePoel (GPL-3.0, see `kvantum/LICENSE-KvLibadwaita`).
+- Monochrome symbols: [Phosphor Icons](https://phosphoricons.com) (MIT).
+- The Union style starts from KDE's own Breeze style for Union (BSD-2-Clause, see `union/lunaria/LICENSE.breeze`).
+- Some screens start from the files of KDE Plasma, which are patched or replaced on your computer.
+- Downloaded at install time: the [Bibata cursor](https://github.com/ful1e5/Bibata_Cursor) and [DM Sans](https://fonts.google.com/specimen/DM+Sans). With `--no-icons` only: the [WhiteSur icons](https://github.com/vinceliuice/WhiteSur-icon-theme).
+- Weather data: [Open-Meteo](https://open-meteo.com).
 
 This theme is not affiliated with LunariaOS or the Dimension Team.
