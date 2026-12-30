@@ -54,7 +54,7 @@ Status: **Done** (shipped), **New** (added in this release),
 
 | # | Feature | Lunaria | Status |
 |---|---|---|---|
-| 20 | Wallpapers: blue abstract disc, clouds day/night, glass | Original Halo, Halo Night, Clouds, Clouds Night, Glass | Done |
+| 20 | Wallpapers: blue abstract disc, clouds day/night, glass; they go from day to night | **Lunaria Dynamic** wallpaper: day, evening and night with the real sunrise and sunset. Original sets Arc, Dunes, Silk, Halo and Clouds, plus Glass | Done |
 | 21 | Automatic light / dark switching | Lunaria by day, Lunaria Dark by night (Plasma 6.5+) | Done |
 | 22 | Colorful glossy icons, white rounded cursor, geometric font | Lunaria icon theme (`icon-theme/Lunaria`: original drawings for apps, folders and files, monochrome symbols from Phosphor Icons for toolbars, sidebars, settings and states, Breeze for the rare rest), Bibata Modern Ice, DM Sans | Done |
 | 23 | Notifications stacked in dark glass at the bottom right | Plasma notifications with the Lunaria style | Done |
