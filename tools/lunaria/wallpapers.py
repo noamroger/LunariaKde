@@ -142,6 +142,7 @@ def wp_arc(phase):
     }[phase]
     c1, o1, c2, o2, c3, o3 = p["blobs"]
     base, band_op, beam_op, disc, rim, glow = p["base"], p["band"], p["beam"], p["disc"], "#FFFFFF", p["glow"]
+    inner = "" if p["inner"] == 1 else f' opacity="{p["inner"]}"'
     blobs = [(250, -250, 1500, c1, o1), (3650, 650, 1350, c2, o2), (1900, 2100, 900, c3, o3)]
     defs = f'''<linearGradient id="disc" x1="{cx - R * 0.7}" y1="{cy - R}" x2="{cx + R * 0.5}" y2="{cy - R * 0.1}" gradientUnits="userSpaceOnUse">
 <stop offset="0" stop-color="{disc[0]}"/><stop offset="0.35" stop-color="{disc[1]}"/><stop offset="0.7" stop-color="{disc[2]}"/><stop offset="1" stop-color="{disc[3]}"/></linearGradient>
@@ -161,7 +162,7 @@ def wp_arc(phase):
     # the disc, its glow and a bright rim
     body.append(f'<circle cx="{cx}" cy="{cy}" r="{R + 30}" fill="none" stroke="{glow}" stroke-width="90" opacity="{p["glow_op"]}" filter="url(#b60)"/>')
     body.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#disc)"/>')
-    body.append(f'<g clip-path="url(#inDisc)" opacity="{p["inner"]}">'
+    body.append(f'<g clip-path="url(#inDisc)"{inner}>'
                 f'<path d="M3300 600 L3650 600 L1900 2300 L1450 2300 Z" fill="url(#beam)" opacity="0.45" filter="url(#b60)"/>'
                 f'<path d="M2600 700 L2700 700 L1100 2300 L980 2300 Z" fill="#FFFFFF" opacity="0.18" filter="url(#b30)"/>'
                 f'<circle cx="{cx}" cy="{cy}" r="{R - 26}" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.35" filter="url(#b8)"/></g>')
