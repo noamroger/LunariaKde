@@ -1,7 +1,9 @@
 // Lunaria Activity Bar: the pills on the right of the LunariaOS taskbar.
 //  - music pill (cover + title) when something is playing; click: glass player
 //  - "Do not disturb" pill while notifications are silenced; click: turn off
-//  - status pill (network, bluetooth, volume, battery); click: status card
+//  - phone pill while a phone is connected (KDE Connect)
+//  - status pill (background apps, network, bluetooth, volume, battery);
+//    click: control center, wheel: volume
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
@@ -52,17 +54,67 @@ PlasmoidItem {
     readonly property int batteryPercent: hasBattery ? power.data["Battery"]["Percent"] : 0
     readonly property bool charging: !!power.data["AC Adapter"] && power.data["AC Adapter"]["Plugged in"] === true
 
-    Loader {
-        id: network
-        source: "NetworkSource.qml"
+    readonly property string batteryState: {
+        if (!hasBattery) return "";
+        const battery = power.data["Battery"];
+        const state = battery["State"];
+        if (state === "FullyCharged" || (charging && batteryPercent >= 100)) return i18n("Fully charged");
+        const minutes = Math.round((battery["Smoothed Remaining msec"] || battery["Remaining msec"] || 0) / 60000);
+        const time = minutes < 1 ? "" : minutes < 60 ? i18n("%1 min", minutes)
+            : i18n("%1 h %2", Math.floor(minutes / 60), ("0" + minutes % 60).slice(-2));
+        if (state === "Charging") return time ? i18n("Full in %1", time) : i18n("Charging");
+        if (charging) return i18n("Plugged in, not charging");
+        return time ? i18n("%1 left", time) : i18n("On battery");
     }
-    readonly property string networkIcon: network.item ? network.item.iconName : "network-wireless-symbolic"
-    readonly property string networkLabel: network.item ? network.item.label : ""
 
-    Loader { id: volume; source: "VolumeSource.qml" }
-    Loader { id: bluetooth; source: "BluetoothSource.qml" }
-    Loader { id: dnd; source: "DndSource.qml" }
-    readonly property bool dndActive: !!dnd.item && dnd.item.active
+    // Each part of the system comes from a library that may be missing: the
+    // Loader then has no item and what depends on it is hidden.
+    Loader { id: networkLoader; source: "NetworkSource.qml" }
+    Loader { id: volumeLoader; source: "VolumeSource.qml" }
+    Loader { id: bluetoothLoader; source: "BluetoothSource.qml" }
+    Loader { id: dndLoader; source: "DndSource.qml" }
+    Loader { id: phoneLoader; source: "PhoneSource.qml" }
+    readonly property var network: networkLoader.item
+    readonly property var volume: volumeLoader.item
+    readonly property var bluetooth: bluetoothLoader.item
+    readonly property var dnd: dndLoader.item
+    readonly property var phones: phoneLoader.item
+    readonly property alias tray: tray
+    readonly property string networkIcon: network ? network.iconName : "network-wireless-symbolic"
+    readonly property string networkLabel: network ? network.label : ""
+    readonly property bool dndActive: !!dnd && dnd.active
+
+    TraySource {
+        id: tray
+        containment: Plasmoid.containment
+        enabled: Plasmoid.configuration.appIcons
+    }
+
+    // ------------------------------------------------------ dark mode, commands
+    P5Support.DataSource {
+        id: shell
+        engine: "executable"
+        property var callbacks: ({})
+        onNewData: (command, data) => {
+            const done = callbacks[command];
+            delete callbacks[command];
+            disconnectSource(command);
+            if (done) done(data["stdout"].trim());
+        }
+    }
+    function run(command, done) {
+        if (done) shell.callbacks[command] = done;
+        shell.connectSource(command);
+    }
+    property bool darkMode: false
+    function readAppearance() {
+        run("kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage", name => darkMode = /dark$/.test(name));
+    }
+    function setDarkMode(on) {
+        darkMode = on;
+        run("plasma-apply-lookandfeel -a org.lunaria.desktop" + (on ? ".dark" : ""), readAppearance);
+    }
+    Component.onCompleted: readAppearance()
 
     function batteryIcon() {
         if (!hasBattery) return "battery-missing-symbolic";
@@ -153,9 +205,10 @@ PlasmoidItem {
             Pill {
                 id: dndPill
                 visible: root.dndActive
+                tint: Theme.negative
                 Layout.preferredHeight: compact.pillHeight
                 Layout.preferredWidth: implicitWidth
-                onClicked: if (dnd.item) dnd.item.toggle()
+                onClicked: if (root.dnd) root.dnd.toggle()
                 // a white "no entry" disc, as in LunariaOS
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
@@ -171,21 +224,65 @@ PlasmoidItem {
                 BarLabel { text: i18n("Do not disturb") }
             }
 
+            // The phone says its name when it connects, then keeps to its
+            // battery level.
+            Pill {
+                id: phonePill
+                readonly property var phone: root.phones ? root.phones.first : null
+                property bool news: false
+                visible: !!phone && Plasmoid.configuration.phonePill
+                Layout.preferredHeight: compact.pillHeight
+                Layout.preferredWidth: implicitWidth
+                onVisibleChanged: if (visible) { news = true; newsTimer.restart(); }
+                onClicked: root.open("status")
+                // not while the card is open: it would move with the pill
+                Timer { id: newsTimer; interval: 8000; onTriggered: if (!root.expanded) phonePill.news = false; else restart() }
+
+                BarIcon { source: "smartphone-symbolic" }
+                BarLabel {
+                    visible: text !== ""
+                    text: !phonePill.phone ? "" : phonePill.news ? i18n("Connected to %1", phonePill.phone.name)
+                        : phonePill.phone.charge >= 0 ? phonePill.phone.charge + "%" : ""
+                    elide: Text.ElideRight
+                    width: Math.min(implicitWidth, Kirigami.Units.gridUnit * 13)
+                }
+            }
+
+            // Timer of the Lunaria clock (org.lunaria.clock), which owns it
+            Loader {
+                id: timerPill
+                source: "../../../org.lunaria.clock/contents/ui/timer/BarTimer.qml"
+                visible: status === Loader.Ready && item.active
+                Layout.preferredHeight: compact.pillHeight
+                Layout.preferredWidth: item ? item.implicitWidth : 0
+            }
+
             Pill {
                 id: statusPill
                 Layout.preferredHeight: compact.pillHeight
                 Layout.preferredWidth: implicitWidth
                 active: root.expanded && root.page === "status"
                 onClicked: root.open("status")
+                onScrolled: direction => { if (root.volume) root.volume.step(direction); }
 
+                Repeater {
+                    model: tray.visibleApps
+                    delegate: TrayIcon {
+                        tray: root.tray.tray
+                        apps: root.tray.visibleApps
+                        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                        width: compact.iconSize * 1.15; height: compact.pillHeight
+                        iconSize: Math.round(compact.iconSize * 1.15)
+                    }
+                }
                 BarIcon { source: root.networkIcon }
                 BarIcon {
-                    visible: !!bluetooth.item && bluetooth.item.available
-                    source: bluetooth.item ? bluetooth.item.iconName : ""
+                    visible: !!root.bluetooth && root.bluetooth.available
+                    source: root.bluetooth ? root.bluetooth.iconName : ""
                 }
                 BarIcon {
-                    visible: !!volume.item && volume.item.available
-                    source: volume.item ? volume.item.iconName : ""
+                    visible: !!root.volume && root.volume.available
+                    source: root.volume ? root.volume.iconName : ""
                 }
                 BarIcon {
                     visible: root.hasBattery
@@ -202,9 +299,10 @@ PlasmoidItem {
     fullRepresentation: Item {
         id: full
         Layout.preferredWidth: Kirigami.Units.gridUnit * 21
-        Layout.preferredHeight: Kirigami.Units.gridUnit * 12.5
+        Layout.preferredHeight: root.page === "music" ? Kirigami.Units.gridUnit * 12.5 : center.wantedHeight
         Layout.minimumWidth: Layout.preferredWidth
         Layout.minimumHeight: Layout.preferredHeight
+        Layout.maximumHeight: Layout.preferredHeight
 
         PlayerCard {
             anchors.fill: parent
@@ -217,16 +315,12 @@ PlasmoidItem {
             playing: root.playing
             accent: root.albumColor
         }
-        StatusCard {
+        ControlCenter {
+            id: center
             anchors.fill: parent
             visible: root.page === "status"
             shown: root.expanded && root.page === "status"
-            networkIcon: root.networkIcon
-            networkLabel: root.networkLabel
-            hasBattery: root.hasBattery
-            batteryIcon: root.batteryIcon()
-            batteryPercent: root.batteryPercent
-            charging: root.charging
+            bar: root
         }
     }
 }

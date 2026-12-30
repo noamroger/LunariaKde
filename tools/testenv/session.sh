@@ -25,6 +25,12 @@ export -p > /tmp/env.sh
 eval "$(dbus-launch --sh-syntax)"; echo "export DBUS_SESSION_BUS_ADDRESS='$DBUS_SESSION_BUS_ADDRESS'" > /tmp/bus.sh
 dbus-update-activation-environment --all 2>/dev/null
 
+# simulated Wi-Fi, Bluetooth, battery, sound, brightness and phone
+if [ -n "${HARDWARE:-}" ]; then
+  python3 /testenv/hardware.py >/tmp/hardware.err 2>&1 &
+  for _ in $(seq 20); do grep -qs ready /tmp/hardware.log && break; sleep 1; done
+fi
+
 start_kwin() {
   if [ "$TYPE" = wayland ]; then
     kwin_wayland --x11-display $SCREEN --width ${RES%x*} --height ${RES#*x} --socket wayland-0 --xwayland --xwayland-display :7 >/tmp/kwin.log 2>&1 &
