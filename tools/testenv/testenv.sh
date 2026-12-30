@@ -3,7 +3,7 @@
 #
 #   testenv.sh build                               image "lunaria-plasma" (about 5 min, once)
 #   testenv.sh start NAME [--wayland] [--dark] [--repo DIR] [--size 1600x900] [-- install.sh options]
-#   testenv.sh shot NAME PREFIX [shell|apps|session|all]   pictures in $WORK/out
+#   testenv.sh shot NAME PREFIX [shell|apps|gtk|session|all]   pictures in $WORK/out
 #   testenv.sh cycle NAME [--repo DIR] [N]         reinstalls N times, checks bar and wallpaper
 #   testenv.sh snapshot NAME FILE                  installed files and settings, one line each
 #   testenv.sh run NAME COMMAND...                 a command in the session
