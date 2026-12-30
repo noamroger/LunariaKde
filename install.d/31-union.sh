@@ -21,11 +21,16 @@ union_files() {
     warn "union-styletool could not install the Lunaria style: Kvantum is used instead."
     UNION=0
   fi
+  if [ "$UNION" = 1 ]; then
+    # A light/dark switch takes the app style from the global themes. These are
+    # the copies that 05-global-theme.sh has just made.
+    sed -i 's/^widgetStyle=.*/widgetStyle=Union/' "$DATA"/plasma/look-and-feel/org.lunaria.desktop*/contents/defaults
+  fi
 }
 
 union_apply() {
   if [ "$UNION" = 1 ]; then
-    # over the Kvantum setting of 30-app-style.sh, the one key both of them set
+    # replaces the Kvantum setting of 30-app-style.sh, the only shared key
     k --file kdeglobals --group KDE --key widgetStyle Union
     k --file kdeglobals --group KDE --key unionStyle lunaria
   else

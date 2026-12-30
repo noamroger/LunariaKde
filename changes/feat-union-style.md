@@ -3,7 +3,8 @@
   `--union` and the KDE apps, System Settings and Discover included, get the
   pills, cards and switches of Lunaria from Union instead of Kvantum. The same
   style serves the light and dark versions and follows the accent of the color
-  scheme. Union is still in development at KDE: Kvantum stays the default, and
+  scheme, also when you switch between light and dark. Union is still in
+  development at KDE: Kvantum stays the default, and
   installing again without `--union` goes back to it.
 
 ### For developers
