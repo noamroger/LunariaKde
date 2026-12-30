@@ -92,7 +92,9 @@ Rectangle {
             password.reject();
             password.forceActiveFocus();
         }
+        function onInformationMessage(message) { root.message = message; }
         function onLoginSucceeded() {
+            watchdog.stop();
             root.message = "";
             iris.start();
         }
@@ -104,11 +106,15 @@ Rectangle {
         onTriggered: root.message = ""
     }
 
+    // If SDDM never answers, the field opens again
+    Timer { id: watchdog; interval: 20000; onTriggered: { root.waiting = false; password.forceActiveFocus(); } }
+
     function login() {
         if (root.waiting) {
             return;
         }
         root.waiting = true;
+        watchdog.restart();
         root.message = "";
         sddm.login(root.userName, password.text, root.sessionIndex);
     }
@@ -198,16 +204,21 @@ Rectangle {
             opacity: text.length > 0 ? 0.9 : 0
             font.family: root.fontFamily
             font.pixelSize: Math.round(16 * root.unit)
-            Behavior on opacity { NumberAnimation { duration: 200 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.durationLeave } }
         }
     }
 
-    StatusRow {
+    // Only a bonus: in a Loader, so that the password never depends on it
+    Loader {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.margins: Math.round(34 * root.unit)
-        unit: root.unit
-        fontFamily: root.fontFamily
+        asynchronous: true
+        source: "lunaria/StatusRow.qml"
+        onLoaded: {
+            item.unit = Qt.binding(() => root.unit);
+            item.fontFamily = Qt.binding(() => root.fontFamily);
+        }
     }
 
     // who logs in, to which desktop, with which keyboard

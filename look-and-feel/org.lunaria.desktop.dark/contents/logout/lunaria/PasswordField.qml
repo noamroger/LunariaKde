@@ -16,13 +16,16 @@ FocusScope {
     signal accepted()
     signal escaped()
     signal typed()
+    signal touched()                    // with a finger: an on-screen keyboard may help
 
     implicitWidth: Math.round(720 * unit)
     implicitHeight: Math.round(64 * unit)
 
     function reject() {
         input.text = "";
-        shake.restart();
+        if (!Theme.still) {
+            shake.restart();
+        }
     }
     function hidePassword() { eye.on = false; }
 
@@ -65,6 +68,12 @@ FocusScope {
                 field.typed();
                 event.accepted = false;
             }
+        }
+        TapHandler {
+            acceptedDevices: PointerDevice.TouchScreen
+            gesturePolicy: TapHandler.ReleaseWithinBounds
+            grabPermissions: PointerHandler.ApprovesTakeOverByAnything
+            onTapped: field.touched()
         }
         Item {
             id: eye
