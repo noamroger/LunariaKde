@@ -154,7 +154,8 @@ set_density() {
   local units
   one_of "$1" compact standard roomy
   look_save Density "$1" standard
-  case "$1" in compact) units=2.3 ;; roomy) units=3.3 ;; *) units=2.8 ;; esac
+  # 2.5 is the height of a first install, before the font of Lunaria is in use
+  case "$1" in compact) units=2.2 ;; roomy) units=2.9 ;; *) units=2.5 ;; esac
   plasma_script "panels().forEach(function (p) {
     if (p.widgets('org.lunaria.activitybar').length > 0) p.height = Math.round(gridUnit * $units); });" || true
   look_refresh >/dev/null
