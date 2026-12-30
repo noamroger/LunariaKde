@@ -15,7 +15,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 WORK="${WORK:-$HOME/.cache/lunaria-testenv}"
-IMAGE=lunaria-plasma
+IMAGE="${IMAGE:-lunaria-plasma}"
 
 cmd="${1:-help}"; [ $# -eq 0 ] || shift
 session() { local c="$1"; shift; docker exec -u lun "$c" /testenv/in-session.sh "$@"; }
