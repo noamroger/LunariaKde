@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "LunariaArcMidnight",
+    "Name": "Lunaria Arc Midnight",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}

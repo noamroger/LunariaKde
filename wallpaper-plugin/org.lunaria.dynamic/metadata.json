@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "org.lunaria.dynamic",
+    "Name": "Lunaria Dynamic",
+    "Description": "Lunaria wallpapers that go from day to evening to night with the sun",
+    "Icon": "preferences-desktop-wallpaper",
+    "Authors": [{"Name": "Noam"}],
+    "License": "GPL-2.0-or-later",
+    "Version": "2.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
