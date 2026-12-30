@@ -1,0 +1,14 @@
+{
+    "input-type": "css",
+    "input-version": 1,
+    "name": "Lunaria",
+    "description": "Pills, cards and a blue accent, in the colours of the color scheme.",
+    "version": "1.0",
+    "license": "BSD-2-Clause",
+    "url": "https://github.com/noamroger/LunariaKde",
+    "authors": [
+        "Noam",
+        "Arjen Hiemstra (Breeze)",
+        "Akseli Lahtinen (Breeze)"
+    ]
+}
