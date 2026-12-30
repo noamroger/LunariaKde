@@ -15,14 +15,14 @@ SETTINGS_KCM="$DATA/plasma/systemsettings/externalmodules/$SETTINGS_ID.desktop"
 # bar and Alt+Tab show those of Lunaria Settings
 SETTINGS_WINDOW="$DATA/applications/org.kde.plasmawindowed.desktop"
 SETTINGS_ICON="$DATA/icons/hicolor/scalable/apps/lunaria-settings.svg"
-SETTINGS_DND="$DATA/kglobalaccel/org.lunaria.dnd.desktop"
+SETTINGS_DND="$DATA/applications/org.lunaria.dnd.desktop"
 
 settings_files() {
   local ui="$DATA/plasma/plasmoids/$SETTINGS_ID/contents/ui"
   copy_dirs "$HERE/settings" "$DATA/plasma/plasmoids"
   # where the app finds lunaria-settings.sh
   printf '.pragma library\n// Written by install.sh\nvar home = "%s";\n' "$(printf '%s' "$HERE" | sed 's/[\\"]/\\&/g')" > "$ui/place.js"
-  mkdir -p "${SETTINGS_APP%/*}" "${SETTINGS_KCM%/*}" "${SETTINGS_DND%/*}"
+  mkdir -p "${SETTINGS_APP%/*}" "${SETTINGS_KCM%/*}"
   mkdir -p "${SETTINGS_ICON%/*}"
   cp -f "$HERE/settings/lunaria-settings.svg" "$SETTINGS_ICON"
   cp -f "$HERE/settings/$SETTINGS_ID.desktop" "$SETTINGS_APP"
@@ -43,5 +43,5 @@ settings_remove() {
   if grep -qs "$SETTINGS_ID" "$SETTINGS_WINDOW"; then rm -f "$SETTINGS_WINDOW"; fi
   rm -f "$SETTINGS_ICON" "$SETTINGS_APP" "$SETTINGS_KCM" "$SETTINGS_DND" "$DATA/lunaria/toggle-dnd.sh" "$DATA/lunaria/update.sh" "$DATA"/lunaria/logo.*
   k --file kglobalshortcutsrc --group services --group org.lunaria.dnd.desktop --key _launch --delete
-  rmdir "$DATA/lunaria" "${SETTINGS_KCM%/*}" "${SETTINGS_DND%/*}" 2>/dev/null || true
+  rmdir "$DATA/lunaria" "${SETTINGS_KCM%/*}" 2>/dev/null || true
 }
