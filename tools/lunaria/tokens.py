@@ -25,6 +25,17 @@ PALETTES = {
         "glyph": "#111318", "glyph_inactive": "#9AA1AB",
         "pill": "#FFFFFF", "pill_border": "#000000", "pill_border_op": 0.05,
         "btn_hover": "#E8EDF4",
+        # text and fills that must reach 4.5:1 (the plain accent and status
+        # colours are too light under or as text)
+        "accent_fill": "#2F6BEE",      # behind white text
+        "accent_text": "#2F66E0", "fg_muted": "#5F6874",
+        "negative_text": "#C9343A", "neutral_text": "#A05E00",
+        "positive_text": "#1B7A4B", "visited_text": "#6A48EE",
+        "field": "#FFFFFF", "card": "#FFFFFF", "row": "#F6F8FB",
+        "hairline_op": 0.10, "field_border_op": 0.16,
+        "tint_op": 0.20,               # accent behind a selected or checked item
+        "hover_op": 0.05,              # "outline" colour behind a hovered item
+        "groove": "#D9E0EA",           # empty part of sliders and progress bars
     },
     # LunariaOS dark mode: near-black neutral windows, #17191D cards
     "dark": {
@@ -43,6 +54,15 @@ PALETTES = {
         "glyph": "#F2F4F7", "glyph_inactive": "#6B7480",
         "pill": "#1D2025", "pill_border": "#FFFFFF", "pill_border_op": 0.04,
         "btn_hover": "#2C3037",
+        "accent_fill": "#1D70E2",
+        "accent_text": "#5AA3FF", "fg_muted": "#969CA5",
+        "negative_text": "#F7777B", "neutral_text": "#F5B340",
+        "positive_text": "#3DD68C", "visited_text": "#A68CFA",
+        "field": "#121418", "card": "#17191D", "row": "#1B1E22",
+        "hairline_op": 0.09, "field_border_op": 0.17,
+        "tint_op": 0.30,
+        "hover_op": 0.07,
+        "groove": "#33383F",
     },
 }
 
@@ -82,6 +102,9 @@ RADIUS = {
     "card": 12,          # a card or row inside a popup
     "field": 12,         # text fields
     "item": 10,          # highlight behind a list or grid item
+    "button": 18,        # push and tool buttons: a pill up to 36 px high
+    "box": 14,           # group boxes and tab pages in the Qt apps
+    "menu": 10,          # menus and tooltips of the apps (KWin blurs 10 at most)
 }
 
 # ---------------------------------------------------------------- spacing (px)
