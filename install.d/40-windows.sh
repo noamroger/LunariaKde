@@ -26,9 +26,16 @@ windows_apply() {
 }
 
 windows_remove() {
-  if [ -z "$BACKUP" ]; then
+  local key
+  if ! in_backup kwinrc; then
     k --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
     k --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
+    for key in ButtonsOnLeft ButtonsOnRight BorderSize BorderSizeAuto; do
+      k --file kwinrc --group org.kde.kdecoration2 --key "$key" --delete
+    done
+  fi
+  if ! in_backup kdeglobals; then
+    k --file kdeglobals --group WM --key activeFont --delete
   fi
   rm -rf "$DATA/aurorae/themes/Lunaria" "$DATA/aurorae/themes/LunariaDark"
 }
