@@ -49,12 +49,16 @@ def wifi():
     for i, (ap, ssid, strength, security) in enumerate(points):
         paths[ap] = nm.AddAccessPoint(dev, ap, ssid, f"00:23:F8:7E:12:B{i}", 2, 5180, 54000,
                                       dbus.Byte(strength), security)
+    paths["office"] = nm.AddAccessPoint(dev, "office", "Bureau", "00:23:F8:7E:12:C0", 2, 5180, 54000,
+                                        dbus.Byte(74), 0x200)   # 802.1X, company network
     known = nm.AddWiFiConnection(dev, "home", "Maison", "wpa-psk")
     nm.AddWiFiConnection(dev, "phone", "Pixel 10 Pro", "wpa-psk")
     # KDE also wants the cipher, which AddWiFiConnection refuses
     for ap in ("home", "neighbour", "phone", "far"):
         dbus.Interface(dbus.SystemBus().get_object(name, paths[ap]), MOCK).UpdateProperties(
             name + ".AccessPoint", {"RsnFlags": dbus.UInt32(0x188), "Flags": dbus.UInt32(1)})
+    dbus.Interface(dbus.SystemBus().get_object(name, paths["office"]), MOCK).UpdateProperties(
+        name + ".AccessPoint", {"RsnFlags": dbus.UInt32(0x288), "Flags": dbus.UInt32(1)})
     active = nm.AddActiveConnection([dev], known, paths["home"], "home", 2)
     nm.SetDeviceActive(dev, active)
     device = dbus.Interface(dbus.SystemBus().get_object(name, dev), MOCK)
