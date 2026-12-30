@@ -1,252 +1,212 @@
 /*
- * The Index launcher itself, shown in the taskbar popup.
- * compact = true shows only the search box and "View all apps".
+ * The Index launcher itself, shown in the taskbar popup: search field,
+ * category pills, apps (or search results), user bar.
+ *
+ * Keyboard: the search field keeps the focus, so typing always searches.
+ *   arrows, Page Up/Down   move in the apps or results     Enter   open
+ *   Ctrl+Tab, Ctrl+Shift+Tab   next, previous category
+ *   Menu, Shift+F10        menu of the selected app
+ *   Escape                 clear the search, then close
+ *   Tab                    to the pills, then the buttons below
  */
 import QtCore
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PC3
-import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 import org.kde.coreaddons as KCoreAddons
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.private.sessions as Sessions
+import "lunaria"
+import "strings.js" as Strings
 
 FocusScope {
     id: view
 
-    property bool compact: false
-    property var appsModel
+    property var library                // Library.qml
     property var plasmoidItem
     property int category: 0
 
-    readonly property bool searching: searchField.text.length > 0
+    readonly property bool searching: searchField.text.trim().length > 0
     readonly property bool listMode: Plasmoid.configuration.listView
     readonly property real gu: Kirigami.Units.gridUnit
-    readonly property real pad: Math.round(gu * 0.6)
-    readonly property real cellWidth: Math.round(gu * 5.4)
-    readonly property real cellHeight: Math.round(gu * 5.2)
-    readonly property int columns: 5
+
+    readonly property var categories: [tr("All apps"), ...library.categories.map(c => tr(c.name))]
+    readonly property var sections: category === 0 ? library.home.map(s => ({ title: s.title ? tr(s.title) : "", entries: s.entries }))
+        : [{ title: "", entries: library.categories[category - 1]?.entries ?? [] }]
+    onCategoriesChanged: if (category >= categories.length) category = 0
 
     signal closeRequested()
 
-    implicitWidth: cellWidth * columns + pad * 2
-    implicitHeight: compact ? (column.implicitHeight + pad * 2) : Math.round(gu * 28)
+    implicitWidth: Math.round(gu * 27)
+    implicitHeight: Math.round(gu * 31)
 
+    function tr(text) {
+        return Strings.tr(text, Qt.locale().name);
+    }
     function reset() {
         powerMenu.close();
         searchField.text = "";
         category = 0;
-        appsView.currentIndex = -1;
-        resultsView.currentIndex = 0;
+        grid.reset();
         focusSearch();
     }
     function focusSearch() {
         searchField.forceActiveFocus();
     }
-    function launch(model, index) {
-        if (model) {
-            model.trigger(index, "", null);
-            closeRequested();
-        }
+    function choose(index) {
+        category = index;
+        grid.reset();
     }
-
-    readonly property var currentApps: appsModel && appsModel.count > 0
-        ? appsModel.modelForRow(Math.min(category, appsModel.count - 1)) : null
+    function launch(entry) {
+        entry.source.trigger(entry.row, "", null);
+        closeRequested();
+    }
 
     Kicker.RunnerModel {
         id: runnerModel
         appletInterface: view.plasmoidItem
+        favoritesModel: view.library.favoritesModel
         mergeResults: true
         runners: ["krunner_services", "krunner_systemsettings", "krunner_sessions",
                   "krunner_powerdevil", "calculator", "unitconverter", "locations",
-                  "baloosearch", "krunner_webshortcuts"]
-        query: searchField.text
+                  "krunner_recentdocuments", "baloosearch", "krunner_webshortcuts"]
+        query: searchField.text.trim()
     }
-    readonly property var results: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
 
     KCoreAddons.KUser { id: kuser }
     Sessions.SessionManagement { id: sessionManagement }
 
-    ColumnLayout {
-        id: column
-        anchors.fill: parent
-        anchors.margins: view.pad
-        spacing: Math.round(view.gu * 0.5)
+    AppMenu {
+        id: appMenu
+        favorites: view.library.favoritesModel
+        tr: view.tr
+        onActionTriggered: view.closeRequested()
+    }
 
-        PlasmaExtras.SearchField {
+    ColumnLayout {
+        anchors.fill: parent
+        spacing: Math.round(view.gu * 0.55)
+
+        SearchBox {
             id: searchField
             Layout.fillWidth: true
-            placeholderText: view.compact ? i18n("Search") : i18n("Search anything")
+            placeholderText: view.tr("Search anything")
+            clearText: view.tr("Clear")
             focus: true
-            onTextChanged: resultsView.currentIndex = 0
-            Keys.onEscapePressed: event => {
-                if (text.length > 0) {
-                    text = "";
-                } else {
-                    view.closeRequested();
-                }
+            KeyNavigation.tab: view.searching ? powerButton : pills
+            onTextChanged: {
+                results.touched = false;
+                grid.reset();
             }
-            Keys.onDownPressed: {
-                if (view.searching) {
-                    resultsView.forceActiveFocus();
-                } else if (!view.compact) {
-                    appsView.currentIndex = Math.max(appsView.currentIndex, 0);
-                    appsView.forceActiveFocus();
-                } else {
-                    allAppsRow.forceActiveFocus();
-                }
-            }
-            Keys.onReturnPressed: event => {
-                if (view.searching) {
-                    view.launch(view.results, Math.max(resultsView.currentIndex, 0));
-                } else if (view.compact) {
-                    view.compact = false;
-                }
-            }
-            Keys.onEnterPressed: event => Keys.returnPressed(event)
-        }
-
-        // Index Search: "View all apps" under a thin separator
-        Rectangle {
-            visible: view.compact && !view.searching
-            Layout.fillWidth: true
-            Layout.preferredHeight: 1
-            color: Kirigami.Theme.textColor
-            opacity: 0.12
-        }
-        ListRow {
-            id: allAppsRow
-            visible: view.compact && !view.searching
-            Layout.fillWidth: true
-            iconName: "view-app-grid-symbolic"
-            fallbackIcon: "view-grid"
-            text: i18n("View all apps")
-            onTriggered: {
-                view.compact = false;
-                view.focusSearch();
-            }
-            Keys.onUpPressed: view.focusSearch()
-            Keys.onReturnPressed: triggered()
-        }
-
-        // Category pills
-        Flickable {
-            id: pills
-            visible: !view.compact && !view.searching
-            Layout.fillWidth: true
-            Layout.preferredHeight: pillRow.height
-            contentWidth: pillRow.width
-            clip: true
-            flickableDirection: Flickable.HorizontalFlick
-            boundsBehavior: Flickable.StopAtBounds
-
-            Row {
-                id: pillRow
-                spacing: Math.round(view.gu * 0.4)
-                Repeater {
-                    model: view.appsModel
-                    delegate: CategoryPill {
-                        required property int index
-                        required property var model
-                        text: index === 0 ? i18n("All apps") : (model.display || "")
-                        selected: view.category === index
-                        onClicked: {
-                            view.category = index;
-                            appsView.currentIndex = -1;
-                            appsView.positionViewAtBeginning();
-                        }
+            Keys.onPressed: event => {
+                const ctrl = event.modifiers & Qt.ControlModifier;
+                const page = Math.max(1, Math.floor((view.searching ? results.height / (view.gu * 2) : grid.height / (view.gu * 4.7)) - 1));
+                let step = 0;
+                event.accepted = true;
+                switch (event.key) {
+                case Qt.Key_Down: step = 1; break;
+                case Qt.Key_Up: step = -1; break;
+                case Qt.Key_J: step = ctrl ? 1 : 0; break;
+                case Qt.Key_K: step = ctrl ? -1 : 0; break;
+                case Qt.Key_PageDown: step = page; break;
+                case Qt.Key_PageUp: step = -page; break;
+                case Qt.Key_Left:
+                case Qt.Key_Right: {
+                    const forward = (event.key === Qt.Key_Right) !== (Application.layoutDirection === Qt.RightToLeft);
+                    if (!view.searching && grid.current >= 0) {
+                        grid.select(Math.max(0, grid.current + (forward ? 1 : -1)));
+                        return;
                     }
+                    break;
                 }
-            }
-            WheelHandler {
-                orientation: Qt.Vertical
-                onWheel: event => {
-                    pills.contentX = Math.max(0, Math.min(pills.contentWidth - pills.width,
-                        pills.contentX - event.angleDelta.y));
+                case Qt.Key_Tab:
+                case Qt.Key_Backtab:
+                    if (ctrl && !view.searching) {
+                        const last = view.categories.length;
+                        view.choose((view.category + (event.key === Qt.Key_Tab ? 1 : last - 1)) % last);
+                        return;
+                    }
+                    break;
+                case Qt.Key_Return:
+                case Qt.Key_Enter:
+                    view.searching ? results.launchCurrent() : grid.launchCurrent();
+                    return;
+                case Qt.Key_Menu:
+                    view.searching ? results.openMenu() : grid.openMenu();
+                    return;
+                case Qt.Key_F10:
+                    if (event.modifiers & Qt.ShiftModifier) {
+                        view.searching ? results.openMenu() : grid.openMenu();
+                        return;
+                    }
+                    break;
+                case Qt.Key_Escape:
+                    if (text.length > 0) {
+                        clear();
+                    } else {
+                        view.closeRequested();
+                    }
+                    return;
+                }
+                if (step === 0) {
+                    event.accepted = false;
+                } else if (view.searching) {
+                    results.touched = true;
+                    results.move(step);
+                } else {
+                    grid.moveLines(step);
                 }
             }
         }
 
-        // App grid (or list)
-        GridView {
-            id: appsView
-            visible: !view.compact && !view.searching
+        CategoryPills {
+            id: pills
+            visible: !view.searching
+            Layout.fillWidth: true
+            Layout.preferredHeight: implicitHeight
+            model: view.categories
+            selected: view.category
+            onChosen: index => view.choose(index)
+            KeyNavigation.tab: powerButton
+            KeyNavigation.backtab: searchField
+            KeyNavigation.down: searchField
+        }
+
+        AppGrid {
+            id: grid
+            visible: !view.searching
             Layout.fillWidth: true
             Layout.fillHeight: true
-            clip: true
-            model: view.currentApps
-            cellWidth: view.listMode ? width : view.cellWidth
-            cellHeight: view.listMode ? Math.round(view.gu * 2.4) : view.cellHeight
-            currentIndex: -1
-            keyNavigationEnabled: true
-            highlightFollowsCurrentItem: false
-            boundsBehavior: Flickable.StopAtBounds
-            PC3.ScrollBar.vertical: PC3.ScrollBar { }
-            delegate: AppTile {
-                listMode: view.listMode
-                onTriggered: view.launch(view.currentApps, index)
-            }
-            Keys.onReturnPressed: view.launch(view.currentApps, currentIndex)
-            Keys.onEnterPressed: view.launch(view.currentApps, currentIndex)
-            Keys.onUpPressed: event => {
-                if (currentIndex < (view.listMode ? 1 : view.columns)) {
-                    view.focusSearch();
-                } else {
-                    event.accepted = false;
-                }
-            }
-            Keys.onEscapePressed: view.closeRequested()
+            sections: view.sections
+            listMode: view.listMode
+            onLaunched: entry => view.launch(entry)
+            onMenuRequested: (entry, item, x, y) => appMenu.popup({
+                id: entry.id, source: entry.source, row: entry.row, actions: entry.node.model.actionList
+            }, item, x, y)
         }
 
-        // Search results
-        ListView {
-            id: resultsView
+        ResultsView {
+            id: results
             visible: view.searching
             Layout.fillWidth: true
-            Layout.fillHeight: !view.compact
-            Layout.preferredHeight: view.compact
-                ? Math.min(count, 7) * Math.round(view.gu * 2.4) : -1
-            clip: true
-            model: view.results
-            currentIndex: 0
-            keyNavigationEnabled: true
-            boundsBehavior: Flickable.StopAtBounds
-            PC3.ScrollBar.vertical: PC3.ScrollBar { }
-            delegate: ListRow {
-                required property int index
-                required property var model
-                width: ListView.view.width
-                iconSource: model.decoration
-                text: model.display
-                subtitle: model.description || ""
-                current: ListView.isCurrentItem
-                onHoveredChanged: if (hovered) ListView.view.currentIndex = index
-                onTriggered: view.launch(view.results, index)
-            }
-            Keys.onReturnPressed: view.launch(view.results, currentIndex)
-            Keys.onEnterPressed: view.launch(view.results, currentIndex)
-            Keys.onUpPressed: event => {
-                if (currentIndex === 0) {
-                    view.focusSearch();
-                } else {
-                    event.accepted = false;
-                }
-            }
-            Keys.onEscapePressed: view.closeRequested()
+            Layout.fillHeight: true
+            model: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
+            querying: runnerModel.querying
+            emptyText: view.tr("No results")
+            onLaunched: entry => view.launch(entry)
+            onMenuRequested: (entry, item, x, y) => appMenu.popup(entry, item, x, y)
+        }
 
-            PC3.Label {
-                anchors.centerIn: parent
-                visible: view.searching && resultsView.count === 0 && !runnerModel.querying
-                text: i18n("No results")
-                opacity: 0.6
-            }
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 1
+            color: Qt.rgba(1, 1, 1, 0.16)
         }
 
         // User and shortcuts
         RowLayout {
-            visible: !view.compact
             Layout.fillWidth: true
             spacing: Math.round(view.gu * 0.4)
 
@@ -255,7 +215,7 @@ FocusScope {
                 Layout.preferredWidth: Math.round(view.gu * 1.6)
                 Layout.preferredHeight: Layout.preferredWidth
                 radius: width / 2
-                color: Kirigami.Theme.highlightColor
+                color: Theme.accent
                 PC3.Label {
                     anchors.centerIn: parent
                     visible: face.status !== Image.Ready
@@ -275,50 +235,57 @@ FocusScope {
             }
             PC3.Label {
                 Layout.fillWidth: true
-                text: kuser.loginName
+                text: kuser.fullName || kuser.loginName
+                textFormat: Text.PlainText
                 font.weight: Font.DemiBold
+                color: Theme.glassText
                 elide: Text.ElideRight
             }
-            PC3.ToolButton {
+
+            component BarButton: PC3.ToolButton {
+                display: PC3.AbstractButton.IconOnly
+                PC3.ToolTip.text: text
+                PC3.ToolTip.visible: hovered && !checked
+                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
+                Keys.onEscapePressed: view.focusSearch()
+            }
+            BarButton {
                 id: powerButton
                 icon.name: "system-shutdown-symbolic"
-                display: PC3.AbstractButton.IconOnly
-                text: i18n("Power")
+                text: view.tr("Power")
                 checked: powerMenu.visible
-                PC3.ToolTip.text: text
-                PC3.ToolTip.visible: hovered && !powerMenu.visible
-                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                KeyNavigation.backtab: view.searching ? searchField : pills
+                KeyNavigation.tab: filesButton
                 onClicked: powerMenu.visible ? powerMenu.close() : powerMenu.open()
 
                 // Sleep / Log out / Shut down, opening upwards
                 PowerMenu {
                     id: powerMenu
                     sessions: sessionManagement
+                    tr: view.tr
                     x: powerButton.width - width
                     y: -height - Math.round(view.gu * 0.3)
                     onActionTriggered: view.closeRequested()
                     onClosed: view.focusSearch()
                 }
             }
-            PC3.ToolButton {
+            BarButton {
+                id: filesButton
                 icon.name: "folder-symbolic"
-                display: PC3.AbstractButton.IconOnly
-                text: i18n("Files")
-                PC3.ToolTip.text: text
-                PC3.ToolTip.visible: hovered
-                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                text: view.tr("Files")
+                KeyNavigation.tab: layoutButton
                 onClicked: {
                     view.closeRequested();
                     Qt.openUrlExternally(StandardPaths.writableLocation(StandardPaths.HomeLocation));
                 }
             }
-            PC3.ToolButton {
+            BarButton {
+                id: layoutButton
                 icon.name: view.listMode ? "view-app-grid-symbolic" : "view-list-details-symbolic"
-                display: PC3.AbstractButton.IconOnly
-                text: view.listMode ? i18n("Show as grid") : i18n("Show as list")
-                PC3.ToolTip.text: text
-                PC3.ToolTip.visible: hovered
-                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                text: view.listMode ? view.tr("Show as grid") : view.tr("Show as list")
+                KeyNavigation.tab: searchField
                 onClicked: Plasmoid.configuration.listView = !Plasmoid.configuration.listView
             }
         }

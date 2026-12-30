@@ -41,7 +41,39 @@ restore_krunner_shortcut() {
   fi
 }
 
+KRUNNER_DATA="$DATA/lunaria-krunner"
+KRUNNER_UNIT="$CONF/systemd/user/plasma-krunner.service.d/lunaria.conf"
+KRUNNER_DBUS="$DATA/dbus-1/services/org.kde.krunner.service"
+
+launcher_files() {
+  # KRunner draws its results with Lunaria's version of a QML module, built by
+  # lunaria-krunner.sh at each login. Only KRunner gets the path to it: Plasma
+  # starts it with systemd, or D-Bus alone where systemd is not used.
+  local bin
+  rm -rf "$KRUNNER_DATA"
+  mkdir -p "$KRUNNER_DATA" "$CONF/plasma-workspace/env" "${KRUNNER_UNIT%/*}" "${KRUNNER_DBUS%/*}"
+  cp -R "$HERE/krunner/milou" "$KRUNNER_DATA/"
+  cp -f "$HERE/krunner/lunaria-krunner.sh" "$CONF/plasma-workspace/env/"
+  # shellcheck source=../krunner/lunaria-krunner.sh
+  . "$CONF/plasma-workspace/env/lunaria-krunner.sh"
+  printf '[Service]\nEnvironment="QML_IMPORT_PATH=%s"\n' "$KRUNNER_DATA/qml" > "$KRUNNER_UNIT"
+  bin="$(command -v krunner || echo /usr/bin/krunner)"
+  if [ ! -e "$KRUNNER_DBUS" ] || grep -q lunaria-krunner "$KRUNNER_DBUS"; then
+    printf '[D-BUS Service]\nName=org.kde.krunner\nExec=/usr/bin/env "QML_IMPORT_PATH=%s" %s --daemon\nSystemdService=plasma-krunner.service\n' \
+      "$KRUNNER_DATA/qml" "$bin" > "$KRUNNER_DBUS"
+  fi
+}
+
+krunner_reload() { # D-Bus and systemd read their files again; KRunner starts again on demand
+  if have systemctl; then systemctl --user daemon-reload >/dev/null 2>&1 || true; fi
+  if have busctl; then
+    busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null 2>&1 || true
+  fi
+  if have kquitapp6; then kquitapp6 krunner >/dev/null 2>&1 || true; fi
+}
+
 launcher_apply() {
+  krunner_reload
   # KRunner: a floating search box in the middle of the screen
   k --file krunnerrc --group General --key FreeFloating true
 
@@ -70,4 +102,9 @@ launcher_remove() {
   # KRunner back to its default place, unless the backup had its own setting
   in_backup krunnerrc || k --file krunnerrc --group General --key FreeFloating --delete
   restore_krunner_shortcut
+  rm -rf "$KRUNNER_DATA"
+  rm -f "$KRUNNER_UNIT" "$CONF/plasma-workspace/env/lunaria-krunner.sh"
+  rmdir "${KRUNNER_UNIT%/*}" 2>/dev/null || true
+  if grep -qs lunaria-krunner "$KRUNNER_DBUS"; then rm -f "$KRUNNER_DBUS"; fi
+  krunner_reload
 }
