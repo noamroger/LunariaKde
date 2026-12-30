@@ -45,6 +45,7 @@ FocusScope {
         powerMenu.close();
         searchField.text = "";
         category = 0;
+        pills.scrollTo(0, false);
         grid.reset();
         focusSearch();
     }
