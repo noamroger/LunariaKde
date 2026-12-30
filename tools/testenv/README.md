@@ -23,6 +23,9 @@ button calls the right service, not that a real device obeys.
 `start NAME --lang fr` runs the session in French (or de, es, it, pt), KDE's own
 texts included.
 
+`start NAME --scale 1.25` runs a Wayland session at that scale. The positions in
+`shots.sh` are for 100 %: click by hand at other scales.
+
 Behind a proxy with its own certificate: `CA_BUNDLE=/path/ca.crt ./testenv.sh build`.
 
 Before and after:
