@@ -3,7 +3,7 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Appearance",
-        "Description": "Lunaria-style minimize: the window dives into its taskbar icon and bounces back on restore",
+        "Description": "Lunaria-style minimize: the window dives into its taskbar icon as frosted glass, and comes back out of it",
         "EnabledByDefault": false,
         "Icon": "preferences-system-windows-effect-squash",
         "Id": "lunaria_minimize",

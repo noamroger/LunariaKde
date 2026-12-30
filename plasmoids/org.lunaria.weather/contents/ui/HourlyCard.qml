@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
+import "lunaria"
 import "weather.js" as W
 
 Card {
@@ -31,7 +32,7 @@ Card {
     }
 
     property real progress: 1
-    NumberAnimation { id: grow; target: card; property: "progress"; from: 0; to: 1; duration: 900; easing.type: Easing.OutCubic }
+    NumberAnimation { id: grow; target: card; property: "progress"; from: 0; to: 1; duration: Theme.durationScene; easing.type: Easing.OutCubic }
     onHoursChanged: { canvas.requestPaint(); }
     onDChanged: grow.restart()
     onExpandedChanged: grow.restart()
@@ -124,7 +125,7 @@ Card {
                     width: card.step
                     height: chart.height
                     opacity: card.progress >= index / Math.max(1, card.hours.length - 1) ? 1 : 0
-                    Behavior on opacity { NumberAnimation { duration: 200 } }
+                    Behavior on opacity { NumberAnimation { duration: Theme.durationHover; easing.type: Easing.OutCubic } }
 
                     QQC2.Label {
                         anchors.horizontalCenter: parent.horizontalCenter

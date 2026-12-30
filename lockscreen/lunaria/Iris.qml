@@ -6,7 +6,7 @@ import QtQuick.Shapes
 
 Item {
     id: iris
-    property int duration: 380
+    property int duration: Theme.durationReveal
     property color color: "#05080D"
     readonly property bool running: grow.running
     signal finished()

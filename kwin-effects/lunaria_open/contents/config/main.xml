@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="">
+    <!-- written by set-motion.sh: fades only, nothing moves -->
+    <entry name="ReducedMotion" type="Bool"><default>false</default></entry>
+    <entry name="InScale" type="Double"><default>0.9</default></entry>
+    <entry name="OutScale" type="Double"><default>0.94</default></entry>
+    <entry name="Lift" type="Int"><default>36</default></entry>
+  </group>
+</kcfg>

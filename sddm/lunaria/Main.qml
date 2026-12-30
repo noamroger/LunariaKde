@@ -204,7 +204,7 @@ Rectangle {
             opacity: text.length > 0 ? 0.9 : 0
             font.family: root.fontFamily
             font.pixelSize: Math.round(16 * root.unit)
-            Behavior on opacity { NumberAnimation { duration: 200 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.durationLeave } }
         }
     }
 

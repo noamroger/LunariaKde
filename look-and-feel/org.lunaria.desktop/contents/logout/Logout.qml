@@ -263,7 +263,7 @@ Item {
                     transform: Translate { id: rise; y: Math.round(28 * root.unit) }
                     SequentialAnimation {
                         running: true
-                        PauseAnimation { duration: 60 + 45 * slot.index }
+                        PauseAnimation { duration: Theme.still ? 0 : 60 + 45 * slot.index }
                         ParallelAnimation {
                             NumberAnimation { target: slot; property: "opacity"; to: 1; duration: Theme.durationReveal; easing.type: Easing.OutCubic }
                             NumberAnimation { target: rise; property: "y"; to: 0; duration: Theme.durationReveal; easing.type: Easing.OutCubic }

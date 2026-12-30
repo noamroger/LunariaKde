@@ -23,7 +23,9 @@ FocusScope {
 
     function reject() {
         input.text = "";
-        shake.restart();
+        if (!Theme.still) {
+            shake.restart();
+        }
     }
     function hidePassword() { eye.on = false; }
 

@@ -2,6 +2,7 @@
  * It looks at the time twice a minute and draws nothing in between. */
 import QtQuick
 import org.kde.plasma.plasmoid
+import "lunaria"
 import "sun.js" as Sun
 import "place.js" as Place
 import "sets.js" as Sets
@@ -80,8 +81,8 @@ WallpaperItem {
         target: root.scene
         property: "opacity"
         from: 0; to: 1
-        duration: 1200
-        easing.type: Easing.InOutQuad
+        duration: Theme.durationScene
+        easing.type: Easing.OutCubic
         onFinished: if (old) { old.destroy(); old = null; }
     }
 
