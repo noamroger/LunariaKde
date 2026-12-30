@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "LunariaDunes",
+    "Name": "Lunaria Dunes",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}
