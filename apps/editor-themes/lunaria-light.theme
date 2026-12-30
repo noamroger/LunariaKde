@@ -171,5 +171,27 @@
     "TemplateFocusedPlaceholder": "#CBDCFF",
     "TemplateReadOnlyPlaceholder": "#FBE5E6",
     "WordWrapMarker": "#D9E0EA"
+  },
+  "custom-styles": {
+    "Alerts": {
+      "Alert Level 1": {
+        "text-color": "#C9343A",
+        "selected-text-color": "#FFFFFF",
+        "bold": true,
+        "background-color": "#FDF2F3"
+      },
+      "Alert Level 2": {
+        "text-color": "#A05E00",
+        "selected-text-color": "#FFFFFF",
+        "bold": true,
+        "background-color": "#FEF9F0"
+      },
+      "Alert Level 3": {
+        "text-color": "#1B7A4B",
+        "selected-text-color": "#FFFFFF",
+        "bold": true,
+        "background-color": "#F1F9F5"
+      }
+    }
   }
 }

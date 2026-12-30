@@ -109,7 +109,10 @@ def check_editor(path):
     with open(path, encoding="utf-8") as f:
         theme = json.load(f)
     editor, bad = theme["editor-colors"], 0
-    for name, style in theme["text-styles"].items():
+    styles = dict(theme["text-styles"])
+    for custom in theme["custom-styles"].values():
+        styles.update(custom)
+    for name, style in styles.items():
         own = style.get("background-color")
         backs = [own] if own else [editor["BackgroundColor"], editor["CurrentLine"]]
         pairs = [(style["text-color"], b) for b in backs] + [(style["selected-text-color"], editor["TextSelection"])]

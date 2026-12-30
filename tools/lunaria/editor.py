@@ -43,6 +43,9 @@ def theme(variant):
         "Alert": style(p["fg"], bold=True, **{"background-color": tint(p["neutral"])}),
         "Error": style(p["negative_text"], underline=True), "Others": style(s["string"]),
     }
+    # TODO, FIXME...: KDE's own colours are made for a dark background
+    alerts = {f"Alert Level {n}": style(p[f"{c}_text"], bold=True, **{"background-color": mix(view, p[c], 0.07)})
+              for n, c in enumerate(("negative", "neutral", "positive"), 1)}
     editor = {
         "BackgroundColor": view, "CodeFolding": tint(p["accent"]), "BracketMatching": mix(view, p["accent"], 0.28),
         "CurrentLine": p["row"], "IconBorder": view, "IndentationLine": p["groove"],
@@ -59,7 +62,7 @@ def theme(variant):
     return {
         "metadata": {"name": p["name"] if variant == "dark" else f"{p['name']} Light", "revision": 1,
                      "license": "SPDX-License-Identifier: MIT", "copyright": ["Lunaria"]},
-        "text-styles": styles, "editor-colors": editor,
+        "text-styles": styles, "editor-colors": editor, "custom-styles": {"Alerts": alerts},
     }
 
 
