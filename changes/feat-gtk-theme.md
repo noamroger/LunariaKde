@@ -14,7 +14,8 @@
   Off by default, since an update of Firefox can break part of it. Updates of
   Lunaria keep it.
 - Uninstalling puts back your GTK theme and your own `gtk.css`, `userChrome.css`
-  and Flatpak permissions.
+  and Flatpak permissions. If `~/.config/gtk-4.0/gtk.css` was a symbolic link, it
+  comes back as a regular file with the same rules.
 
 ### For developers
 - `tools/lunaria/gtk.py` writes `gtk/` and `firefox/` from the tokens and the
