@@ -1,0 +1,2 @@
+singleton TimerStore TimerStore.qml
+BarTimer BarTimer.qml
