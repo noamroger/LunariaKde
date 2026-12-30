@@ -306,11 +306,11 @@ Item {
                         // unknown amount: it goes back and forth
                         SequentialAnimation on x {
                             running: card.job && !card.stopped && !card.suspended && !track.known && card.visible
-                                     && Kirigami.Units.longDuration > 1
+                                     && !Theme.still
                             loops: Animation.Infinite
                             onRunningChanged: if (!running) bar.x = 0
-                            NumberAnimation { from: 0; to: track.width * 0.7; duration: 900; easing.type: Easing.InOutQuad }
-                            NumberAnimation { from: track.width * 0.7; to: 0; duration: 900; easing.type: Easing.InOutQuad }
+                            NumberAnimation { from: 0; to: track.width * 0.7; duration: Theme.durationLoop; easing.type: Easing.InOutQuad }
+                            NumberAnimation { from: track.width * 0.7; to: 0; duration: Theme.durationLoop; easing.type: Easing.InOutQuad }
                         }
                     }
                 }

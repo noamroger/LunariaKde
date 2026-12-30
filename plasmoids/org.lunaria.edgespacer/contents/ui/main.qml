@@ -8,7 +8,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
-import org.kde.kirigami as Kirigami
+import "lunaria"
 
 PlasmoidItem {
     id: root
@@ -17,7 +17,7 @@ PlasmoidItem {
     readonly property bool floating: (Plasmoid.containmentDisplayHints
         & PlasmaCore.Types.ContainmentPrefersFloatingApplets) !== 0
     property real size: floating ? floatingMargin : 0
-    Behavior on size { NumberAnimation { duration: Kirigami.Units.longDuration; easing.type: Easing.OutCubic } }
+    Behavior on size { NumberAnimation { duration: Theme.durationResize; easing.type: Easing.OutCubic } }
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation

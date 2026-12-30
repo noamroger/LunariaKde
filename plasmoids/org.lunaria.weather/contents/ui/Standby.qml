@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
+import "lunaria"
 import "weather.js" as W
 
 Item {
@@ -21,8 +22,8 @@ Item {
     visible: opacity > 0
     opacity: shown ? 1 : 0
     scale: shown ? 1 : 1.04
-    Behavior on opacity { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
-    Behavior on scale { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
+    Behavior on opacity { NumberAnimation { duration: Theme.durationLeave; easing.type: Easing.OutCubic } }
+    Behavior on scale { NumberAnimation { duration: Theme.durationReveal; easing.type: Easing.OutCubic } }
     onShownChanged: if (shown) forceActiveFocus()
     Keys.onEscapePressed: close()
 
