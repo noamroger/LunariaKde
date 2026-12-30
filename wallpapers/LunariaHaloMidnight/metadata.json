@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "LunariaHaloMidnight",
+    "Name": "Lunaria Halo Midnight",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}

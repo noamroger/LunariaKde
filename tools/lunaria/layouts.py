@@ -9,9 +9,9 @@ from .common import ROOT, read, write
 
 VARIANTS = {
     "org.lunaria.desktop": {
-        "SCHEME": "LunariaLight", "ICONS": "Lunaria", "DECORATION": "Lunaria", "WALLPAPER": "LunariaArc"},
+        "SCHEME": "LunariaLight", "STYLE": "kvantum", "ICONS": "Lunaria", "DECORATION": "Lunaria", "WALLPAPER": "LunariaArc"},
     "org.lunaria.desktop.dark": {
-        "SCHEME": "LunariaDark", "ICONS": "Lunaria-Dark", "DECORATION": "LunariaDark", "WALLPAPER": "LunariaArcNight"},
+        "SCHEME": "LunariaDark", "STYLE": "kvantum-dark", "ICONS": "Lunaria-Dark", "DECORATION": "LunariaDark", "WALLPAPER": "LunariaArcNight"},
 }
 
 

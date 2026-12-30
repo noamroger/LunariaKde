@@ -5,6 +5,7 @@
 #   testenv.sh start NAME [--wayland] [--dark] [--repo DIR] [--size 1600x900] [--hardware] [-- install.sh options]
 #   testenv.sh shot NAME PREFIX [shell|apps|gtk|session|all]   pictures in $WORK/out
 #   testenv.sh cycle NAME [--repo DIR] [N]         reinstalls N times, checks bar and wallpaper
+#   testenv.sh switch NAME                         light/dark switch and back, checks the settings
 #   testenv.sh snapshot NAME FILE                  installed files and settings, one line each
 #   testenv.sh run NAME COMMAND...                 a command in the session
 #   testenv.sh stop NAME
@@ -15,7 +16,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 WORK="${WORK:-$HOME/.cache/lunaria-testenv}"
-IMAGE=lunaria-plasma
+IMAGE="${IMAGE:-lunaria-plasma}"
 
 cmd="${1:-help}"; [ $# -eq 0 ] || shift
 session() { local c="$1"; shift; docker exec -u lun "$c" /testenv/in-session.sh "$@"; }
@@ -68,8 +69,9 @@ case "$cmd" in
     if [ "$repo" != /repo ]; then docker exec "$name" rm -rf /tmp/repo; docker cp -q "$repo" "$name:/tmp/repo"; repo=/tmp/repo; fi
     session "$name" /testenv/cycle.sh "$repo" "$n"
     ;;
+  switch) session "$1" /testenv/switch.sh ;;
   snapshot) session "$1" /testenv/snapshot.sh > "$2"; wc -l "$2" ;;
   run) name="$1"; shift; session "$name" "$@" ;;
   stop) docker rm -f "$1" >/dev/null ;;
-  *) sed -n '2,15p' "$0" ;;
+  *) sed -n '2,16p' "$0" ;;
 esac

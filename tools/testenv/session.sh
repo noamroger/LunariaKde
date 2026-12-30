@@ -9,6 +9,8 @@ export KWIN_COMPOSE=O2 LIBGL_ALWAYS_SOFTWARE=1 QT_LOGGING_RULES='*.debug=false'
 # fills it, so the same tools can take pictures and click.
 export SCREEN=:8 DISPLAY=:8 RES
 [ "$TYPE" = wayland ] && export DISPLAY=:7 WAYLAND_DISPLAY=wayland-0 QT_QPA_PLATFORM=wayland
+# startplasma does this: applying a global theme writes its settings there
+export XDG_CONFIG_DIRS=$HOME/.config/kdedefaults:/etc/xdg
 D=$HOME/.local/share
 mkdir -p $XDG_RUNTIME_DIR $D/icons $D/fonts $HOME/{Desktop,Documents,Downloads,Music,Pictures,Videos}
 chmod 700 $XDG_RUNTIME_DIR

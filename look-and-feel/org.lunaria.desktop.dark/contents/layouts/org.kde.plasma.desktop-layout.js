@@ -11,15 +11,11 @@ var known = (typeof knownWidgetTypes !== "undefined") ? knownWidgetTypes : [];
 function has(id) { return known.indexOf(id) !== -1; }
 
 // ---------- wallpaper
-// "data" matters: without it userDataPath() is the home folder. A wallpaper
-// that does not exist can leave Plasma waiting for it forever, with a black
-// desktop and no bar.
+// The dynamic one. install.d/25-wallpapers.sh then puts back your own choice
+// when Lunaria was already installed.
 var allDesktops = desktops();
 for (var i = 0; i < allDesktops.length; i++) {
-    var d = allDesktops[i];
-    d.wallpaperPlugin = "org.kde.image";
-    d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-    d.writeConfig("Image", "file://" + userDataPath("data") + "/wallpapers/LunariaArcNight");
+    allDesktops[i].wallpaperPlugin = "org.lunaria.dynamic";
 }
 
 // ---------- taskbar
@@ -108,21 +104,55 @@ if (has("org.lunaria.activitybar")) {
     bar.addWidget("org.kde.plasma.mediacontroller");
 }
 
-var clock = bar.addWidget("org.kde.plasma.digitalclock");
-clock.currentConfigGroup = ["Appearance"];
-clock.writeConfig("showDate", "true");
-clock.writeConfig("dateDisplayFormat", "BesideTime");
-clock.writeConfig("dateFormat", "custom");
-clock.writeConfig("customDateFormat", "ddd d");
-clock.writeConfig("use24hFormat", "2");
-// a plain, medium-weight "Sat 21 22:57" like LunariaOS, not scaled to the bar
-clock.writeConfig("autoFontAndSize", "false");
-clock.writeConfig("fontSize", "11");
-clock.writeConfig("fontWeight", "500");
+// Date and time ("Sat 21 22:57"), with the calendar, the weather, a timer and
+// world clocks on click. install.sh fills this in with the settings of the
+// clock you had (install.d/52-clock.sh).
+var savedClock = {};
+
+if (has("org.lunaria.clock")) {
+    var clock = bar.addWidget("org.lunaria.clock");
+    clock.currentConfigGroup = ["General"];
+    if (savedClock.weatherCities) {      // from the weather widget
+        try {
+            var place = JSON.parse(savedClock.weatherCities)[Number(savedClock.weatherCity) || 0];
+            savedClock.weatherPlace = JSON.stringify({ name: place.name, lat: place.lat, lon: place.lon });
+        } catch (e) {}
+    }
+    delete savedClock.weatherCities;
+    delete savedClock.weatherCity;
+    for (var key in savedClock) {
+        var list = key === "timeZones" || key === "enabledCalendarPlugins";
+        clock.writeConfig(key, list && savedClock[key] !== "" ? savedClock[key].split(",") : savedClock[key]);
+    }
+} else {
+    clock = bar.addWidget("org.kde.plasma.digitalclock");
+    clock.currentConfigGroup = ["Appearance"];
+    clock.writeConfig("showDate", "true");
+    clock.writeConfig("dateDisplayFormat", "BesideTime");
+    clock.writeConfig("dateFormat", "custom");
+    clock.writeConfig("customDateFormat", "ddd d");
+    // a plain, medium-weight text like LunariaOS, not scaled to the bar
+    clock.writeConfig("autoFontAndSize", "false");
+    clock.writeConfig("fontSize", "11");
+    clock.writeConfig("fontWeight", "500");
+}
 
 // unread notification ring and notification center
 if (has("org.lunaria.notifications")) {
     bar.addWidget("org.lunaria.notifications");
+}
+// The ring also shows the popups: turn off Plasma's applet in the system tray.
+// A new tray turns on every applet it does not know yet, hence knownItems.
+if (has("org.lunaria.notifications") && has("org.lunaria.activitybar")) {
+    var stock = "org.kde.plasma.notifications";
+    var items = function (key) {
+        var value = trayConfig.readConfig(key, "");
+        return (Array.isArray(value) ? value : String(value || "").split(","))
+            .filter(function (x) { return x !== "" && x !== stock; });
+    };
+    trayConfig.currentConfigGroup = ["General"];
+    trayConfig.writeConfig("knownItems", items("knownItems").concat([stock]));
+    trayConfig.writeConfig("extraItems", items("extraItems"));
 }
 
 if (has("org.lunaria.edgespacer")) {
