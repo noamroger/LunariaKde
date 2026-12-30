@@ -9,6 +9,7 @@ Item {
         notification.text = body;
         notification.sendEvent();
     }
+    function dismiss() { notification.close(); }
     Notification {
         id: notification
         componentName: "lunaria_clock"

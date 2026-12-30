@@ -9,5 +9,6 @@ P5Support.DataSource {
         const quote = (s) => "'" + s.replace(/'/g, "'\\''") + "'";
         connectSource("notify-send -u critical -i chronometer " + quote(title) + " " + quote(body));
     }
+    function dismiss() {}
     onNewData: (source) => disconnectSource(source)
 }

@@ -29,6 +29,7 @@ Item {
         resume();
     }
     function resume() {
+        dismiss();
         end = Date.now() + remaining;
         phase = "running";
         tick();
@@ -52,6 +53,7 @@ Item {
         save();
     }
     function stop() {
+        dismiss();
         phase = "idle";
         remaining = duration;
         save();
@@ -84,8 +86,12 @@ Item {
     Timer {
         interval: 60000
         running: store.phase === "done"
-        onTriggered: store.stop()
+        onTriggered: {
+            store.phase = "idle";
+            store.stop();
+        }
     }
+    function dismiss() { if (phase === "done" && notification.item) notification.item.dismiss(); }
     Loader {
         id: notification
         source: "TimerNotification.qml"

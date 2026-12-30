@@ -5,11 +5,12 @@ import org.kde.plasma.plasma5support as P5Support
 
 QtObject {
     id: clock
-    property string timeZone: local["Timezone"] || ""
+    property string timeZone: ""
+    readonly property string systemZone: local["Timezone"] || ""
     property bool trackSeconds: false
     readonly property var local: engine.data["Local"] || ({})
     readonly property var dateTime: {
-        const zone = engine.data[timeZone];
+        const zone = timeZone !== "" ? engine.data[timeZone] : null;
         const now = local["DateTime"] || new Date();
         if (!zone) return now;
         return new Date(now.getTime() + (zone["Offset"] - local["Offset"]) * 1000);

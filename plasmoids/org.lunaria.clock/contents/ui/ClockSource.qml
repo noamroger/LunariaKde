@@ -6,7 +6,7 @@ Item {
     property string zone: ""
     property bool seconds: false
     readonly property var dateTime: impl.item ? impl.item.dateTime : new Date()
-    readonly property string timeZone: impl.item ? "" + impl.item.timeZone : ""
+    readonly property string timeZone: impl.item ? "" + (impl.item.systemZone || impl.item.timeZone) : ""
     visible: false
 
     function configure() {
