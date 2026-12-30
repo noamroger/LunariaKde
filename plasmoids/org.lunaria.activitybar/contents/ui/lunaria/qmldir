@@ -1,6 +1,8 @@
 singleton Theme Theme.qml
+FieldBackground FieldBackground.qml
 GlassCard GlassCard.qml
 GlassSlider GlassSlider.qml
 GlassSwitch GlassSwitch.qml
 Pill Pill.qml
+ResultRow ResultRow.qml
 RoundButton RoundButton.qml

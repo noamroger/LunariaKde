@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="appIcons" type="Bool">
+      <label>Show the background apps in the status pill and hide Plasma's system tray</label>
+      <default>true</default>
+    </entry>
+    <entry name="phonePill" type="Bool">
+      <label>Show a pill for the phone connected with KDE Connect</label>
+      <default>true</default>
+    </entry>
+  </group>
+</kcfg>
