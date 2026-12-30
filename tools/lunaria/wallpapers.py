@@ -210,6 +210,9 @@ def wp_dunes(phase, seed=8):
     glow = "".join(f'<stop offset="{i / 16:.4f}" stop-color="{lit}" stop-opacity="{0.6 * (1 - i / 16) ** 3:.4f}"/>' for i in range(17))
     defs = [f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="{H * 0.72:.0f}" gradientUnits="userSpaceOnUse">{stops(sky)}</linearGradient>',
             f'<radialGradient id="halo">{glow}</radialGradient>',
+            # a flat line has a flat box, which would cut its blur: use the whole picture
+            f'<filter id="soft" filterUnits="userSpaceOnUse" x="-200" y="-200" width="{W + 400}" height="{H + 400}">'
+            f'<feGaussianBlur stdDeviation="30"/></filter>',
             # the light falls from the sun or the moon on the crest of each hill
             f'<radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="{orb_x}" cy="{orb_y}" r="2100">'
             f'<stop offset="0" stop-color="{lit}" stop-opacity="{lit_op}"/><stop offset="1" stop-color="{lit}" stop-opacity="0"/></radialGradient>']
@@ -227,7 +230,7 @@ def wp_dunes(phase, seed=8):
                     f'<stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{low}"/></linearGradient>'
                     f'<clipPath id="c{i}"><path d="{d} L {W + 900} {H + 50} L -900 {H + 50} Z"/></clipPath>')
         body.append(f'<g clip-path="url(#c{i})"><rect width="{W}" height="{H}" fill="url(#h{i})"/>'
-                    f'<path d="{d}" fill="none" stroke="url(#lit)" stroke-width="{70 + 60 * t:.0f}" filter="url(#b30)"/>'
+                    f'<path d="{d}" fill="none" stroke="url(#lit)" stroke-width="{70 + 60 * t:.0f}" filter="url(#soft)"/>'
                     f'<path d="{d}" fill="none" stroke="url(#lit)" stroke-width="5" filter="url(#b2)"/></g>')
     return svg_wrap("".join(defs), "\n".join(body))
 
