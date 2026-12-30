@@ -4,6 +4,7 @@
 config_files konsolerc
 APP_LAYOUTS=1
 add_flag --no-app-layouts APP_LAYOUTS 0 "keep the toolbars and menus of the KDE apps as they are"
+remember APP_LAYOUTS
 
 APPS_THEMES="$DATA/org.kde.syntax-highlighting/themes"
 # What Lunaria changed, to tell it from the user's own changes and to undo it:

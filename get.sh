@@ -5,6 +5,7 @@
 #
 # Without options a menu opens: install (light or dark), uninstall, quit.
 # Skip the menu with options after "bash -s --":
+#   ... | bash -s -- --install          an update keeps your version and your choices
 #   ... | bash -s -- --install [--dark] [--logo crescent] [--no-packages] [--keep-layout]
 #   ... | bash -s -- --uninstall
 # Choose what to install:
@@ -55,16 +56,20 @@ if [ -z "$ACTION" ]; then
     {
       printf '\n\033[1m  ◐  Lunaria for KDE Plasma 6\033[0m%s\n' "$INSTALLED"
       printf '     Source: %s\n\n' "$SOURCE_LABEL"
+      if [ -n "$INSTALLED" ]; then
+        printf '  u) Update, with all your settings\n'
+      fi
       printf '  1) Install (light)\n'
       printf '  2) Install (dark)\n'
       printf '  3) Uninstall\n'
       printf '  4) Quit\n\n'
     } > /dev/tty
     while :; do
-      printf '  Your choice [1-4]: ' > /dev/tty
+      printf '  Your choice: ' > /dev/tty
       read -r choice < /dev/tty || choice=4
       case "$choice" in
-        1) ACTION=install; break ;;
+        u|U) [ -n "$INSTALLED" ] || continue; ACTION=install; break ;;
+        1) ACTION=install; ARGS+=(--light); break ;;
         2) ACTION=install; ARGS+=(--dark); break ;;
         3) ACTION=uninstall; break ;;
         4|q|Q) say "Nothing was changed."; exit 0 ;;
@@ -139,9 +144,9 @@ fetch_theme() {
     url="https://github.com/$REPO/releases/download/$RELEASE_TAG/lunaria-kde.tar.gz"
   fi
   say "Downloading Lunaria ($SOURCE_LABEL)…"
-  download "$url" "$TMP/lunaria.tar.gz" || die "Download failed: $url"
+  download "$url" "$TMP/lunaria.tar.gz" || die "Download failed, nothing was changed. Check your connection, then try again. ($url)"
   mkdir -p "$TMP/extract"
-  tar -xzf "$TMP/lunaria.tar.gz" -C "$TMP/extract"
+  tar -xzf "$TMP/lunaria.tar.gz" -C "$TMP/extract" || die "The downloaded archive is damaged. Try again later."
   local dir
   dir="$(find "$TMP/extract" -mindepth 1 -maxdepth 1 -type d | head -1)"
   [ -n "$dir" ] && [ -x "$dir/install.sh" ] || die "Unexpected archive: install.sh not found."
@@ -195,9 +200,50 @@ fi
 
 fetch_theme
 
+# Until the new version is installed, the previous one stays beside it: when the
+# installation fails or is stopped, it comes back.
+PREVIOUS="$DEST.previous"
+CHOICES="${XDG_CONFIG_HOME:-$HOME/.config}/lunariarc"
+bring_back() {
+  local code=$? args=(--no-packages --no-download) theme
+  set +e
+  trap '' INT HUP TERM
+  # the window can be closed already
+  if ! printf '' 2>/dev/null >/dev/tty; then exec >/dev/null 2>&1; fi
+  if [ -d "$PREVIOUS" ]; then
+    printf '\033[1;31m✗\033[0m The installation did not finish.\n'
+    local started=0
+    if [ -e "$DEST/.installing" ]; then started=1; fi
+    rm -rf "$DEST"; mv "$PREVIOUS" "$DEST"
+    if [ -f "$TMP/choices" ]; then cp -f "$TMP/choices" "$CHOICES"; else rm -f "$CHOICES"; fi
+    if [ "$started" = 1 ]; then
+      say "Putting Lunaria $(cat "$DEST/VERSION" 2>/dev/null) back…"
+      # versions that do not remember the choices
+      if ! grep -q recall_options "$DEST/install.sh"; then
+        theme="$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)"
+        case "$theme" in *.dark) args+=(--dark) ;; esac
+      fi
+      "$DEST/install.sh" "${args[@]}" >"$TMP/back.log" 2>&1 || { tail -5 "$TMP/back.log"; code=1; }
+    fi
+    say "Lunaria $(cat "$DEST/VERSION" 2>/dev/null) is still installed, with your settings."
+  fi
+  rm -rf "$TMP"
+  exit "$code"
+}
+# stopped during the previous update, by a power cut for instance
+if [ -d "$PREVIOUS" ]; then
+  if [ -e "$DEST/.installing" ] || [ ! -x "$DEST/install.sh" ]; then rm -rf "$DEST"; mv "$PREVIOUS" "$DEST"; else rm -rf "$PREVIOUS"; fi
+fi
+if [ -f "$CHOICES" ]; then cp -f "$CHOICES" "$TMP/choices"; fi
+trap bring_back EXIT
+trap 'exit 130' INT; trap 'exit 129' HUP TERM
+
 # Keep a local copy so it can be uninstalled later, even offline
-rm -rf "$DEST"; mkdir -p "${DEST%/*}"; cp -R "$TMP/lunaria-kde" "$DEST"
+mkdir -p "${DEST%/*}"
+if [ -d "$DEST" ]; then mv "$DEST" "$PREVIOUS"; fi
+cp -R "$TMP/lunaria-kde" "$DEST"
 
 say "Starting the installation…"
 "$DEST/install.sh" ${ARGS[@]+"${ARGS[@]}"}
+rm -rf "$PREVIOUS"
 say "To uninstall later, run the same command again and choose \"Uninstall\"."

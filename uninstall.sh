@@ -36,6 +36,7 @@ fi
 # With or without a backup: it may come from a previous Lunaria install
 run_hook_reversed remove
 rm -f "$CONF/lunaria-last-backup"
+if [ -f "$CONF/$LUNARIA_RC" ]; then echo "Your Lunaria choices stay in $CONF/$LUNARIA_RC for a later install; delete it to forget them."; fi
 
 if [ -n "$QDBUS" ]; then "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true; fi
 echo "Lunaria is uninstalled. Log out and back in to finish."

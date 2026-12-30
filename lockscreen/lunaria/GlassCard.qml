@@ -12,6 +12,9 @@ Item {
     property bool shown: false
     property color tint: Theme.glass
     property real tintStrength: 0.55
+    // the transparency chosen in Lunaria Settings, from clear to solid
+    readonly property real level: Theme.glassLevel
+    readonly property real strength: level > 0 ? tintStrength + (1 - tintStrength) * level : tintStrength * (1 + level)
     default property alias content: body.data
 
     // The Plasma style frame of the popup (blurred slate glass) stays visible
@@ -46,8 +49,8 @@ Item {
         border.color: Qt.rgba(1, 1, 1, 0.14)
         antialiasing: true
         gradient: Gradient {
-            GradientStop { position: 0; color: Qt.rgba(card.tint.r, card.tint.g, card.tint.b, card.tintStrength) }
-            GradientStop { position: 1; color: Qt.rgba(card.tint.r * 0.35, card.tint.g * 0.35, card.tint.b * 0.35, card.tintStrength + 0.25) }
+            GradientStop { position: 0; color: Qt.rgba(card.tint.r, card.tint.g, card.tint.b, card.strength) }
+            GradientStop { position: 1; color: Qt.rgba(card.tint.r * 0.35, card.tint.g * 0.35, card.tint.b * 0.35, Math.min(1, card.strength + 0.25 * (1 + Math.min(0, card.level)))) }
         }
     }
 

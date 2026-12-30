@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "Utilities",
+        "Description": "Accent colour, dark mode, bar, animations, lock screen and updates of Lunaria",
+        "Icon": "lunaria-settings",
+        "Id": "org.lunaria.settings",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria Settings",
+        "Version": "1.0"
+    },
+    "NoDisplay": true,
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

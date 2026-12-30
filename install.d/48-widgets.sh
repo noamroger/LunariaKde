@@ -17,7 +17,51 @@ widgets_fetch() {
   fi
 }
 
+# An update sets the bar up again: these two bring back how you had set it (its
+# height, its edge, floating or hiding) and the settings of the Lunaria
+# widgets. The clock has its own way (52-clock.sh).
+WIDGETS_KEPT=""
+_widgets_read() {
+  if [ "$KEEP" = 0 ] || [ "$UPGRADE" = 0 ] || [ "$RESET_LAYOUT" = 0 ]; then return 0; fi
+  WIDGETS_KEPT="$(desktop_script '
+var kept = null;
+panels().forEach(function (p) {
+  if (kept || p.widgets("org.lunaria.activitybar").length === 0) return;
+  kept = { bar: { location: p.location, height: p.height, floating: p.floating, hiding: p.hiding }, widgets: {} };
+  p.widgets().forEach(function (w) {
+    if (w.type.indexOf("org.lunaria.") !== 0 || w.type === "org.lunaria.clock" || kept.widgets[w.type]) return;
+    var values = {};
+    w.currentConfigGroup = ["General"];
+    w.configKeys.forEach(function (k) {
+      var v = w.readConfig(k);
+      values[k] = Array.isArray(v) ? v : String(v);
+    });
+    kept.widgets[w.type] = values;
+  });
+});
+if (kept) print(JSON.stringify(kept));')"
+  case "$WIDGETS_KEPT" in '{'*'}') ;; *) WIDGETS_KEPT="" ;; esac
+}
+_widgets_restore() {
+  if [ -z "$WIDGETS_KEPT" ]; then return 0; fi
+  plasma_script "var kept = $WIDGETS_KEPT;"'
+var lists = ["favorites", "hiddenApplications"];   // a list must be written as one
+panels().forEach(function (p) {
+  if (p.widgets("org.lunaria.activitybar").length === 0) return;
+  for (var k in kept.bar) if (p[k] !== kept.bar[k]) p[k] = kept.bar[k];
+  for (var type in kept.widgets) p.widgets(type).forEach(function (w) {
+    w.currentConfigGroup = ["General"];
+    for (var k in kept.widgets[type]) {
+      var v = kept.widgets[type][k];
+      w.writeConfig(k, lists.indexOf(k) >= 0 && !Array.isArray(v) && v !== "" ? v.split(",") : v);
+    }
+    w.reloadConfig();
+  });
+});' || warn "The settings of your bar were not kept."
+}
+
 widgets_files() {
+  _widgets_read
   local w js launchers="" escaped
   for w in "$HERE"/plasmoids/*/; do
     [ -d "$DATA/plasma/plasmoids/$(basename "$w")" ] || RESTART_SHELL=1
@@ -42,6 +86,7 @@ widgets_files() {
 
 widgets_apply() {
   [ -n "$QDBUS" ] || return 0
+  _widgets_restore
   # System tray: hide the system icons the Lunaria pills replace, also in kept
   # layouts and in bars set up by Lunaria 1.8.2 and older (on Plasma 6.0 to 6.4
   # the tray keeps its settings in a containment of its own, which they missed).

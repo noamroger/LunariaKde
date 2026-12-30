@@ -19,6 +19,7 @@ NOTIF_QML="$DATA/lunaria-qml"
 NOTIF_CHECK="$DATA/lunaria/lunaria-popups.sh"
 NOTIF_AUTOSTART="$CONF/autostart/lunaria-popups.desktop"
 add_flag --no-notifications NOTIF_POPUPS 0 "keep Plasma's notification popups and volume indicator"
+remember NOTIF_POPUPS
 
 notifications_fetch() {   # before the widgets are copied
   local ui="$DATA/plasma/plasmoids/org.lunaria.notifications/contents/ui"

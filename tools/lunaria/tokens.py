@@ -100,6 +100,13 @@ SYNTAX = {
              "type": "#67D8EF", "special": "#FF8FB3", "comment": "#969CA5"},
 }
 
+# The accents offered by Lunaria Settings, besides any colour of your own. The
+# first one is the one of PALETTES. settings/look.sh derives the other shades.
+ACCENTS = {
+    "blue": "#4781FF", "violet": "#8B5CF6", "pink": "#E0529C", "red": "#E5484D",
+    "orange": "#E8752B", "green": "#2B9A66", "teal": "#0E9AA7", "graphite": "#6B7480",
+}
+
 # ---------------------------------------------------------------- opacity
 PANEL_OPACITY = 0.80     # taskbar glass
 DIALOG_OPACITY = 0.62    # popups, launcher, notifications: lighter glass
@@ -114,6 +121,10 @@ WIDGET_OPACITY = 0.70    # widgets on the desktop: more than popups, for small t
 # A button on glass: a light veil with a thin rim
 BUTTON_FILL = 0.12
 BUTTON_RIM = 0.18
+
+# The two other levels of "Transparency" in Lunaria Settings
+CLEAR = {"panel": 0.58, "dialog": 0.48, "tooltip": 0.62, "widget": 0.55, "window": 0.82}
+# (solid: 1 everywhere)
 
 # ---------------------------------------------------------------- radii (px)
 RADIUS = {

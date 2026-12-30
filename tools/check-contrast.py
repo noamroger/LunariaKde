@@ -7,7 +7,7 @@ colour, then compared with the text colour of that state (WCAG contrast).
 Without argument, the text colours of the color schemes and of the editor themes
 are checked as well.
 
-    tools/check-contrast.py [theme folder ...]     (default: kvantum/*)
+    tools/check-contrast.py [theme folder or .colors file ...]     (default: kvantum/*)
 """
 import configparser
 import glob
@@ -126,7 +126,7 @@ def check_editor(path):
 
 if __name__ == "__main__":
     folders = sys.argv[1:] or sorted(glob.glob(f"{ROOT}/kvantum/Kv*/"))
-    problems = sum(check(f) for f in folders)
+    problems = sum(check_scheme(f) if f.endswith(".colors") else check(f) for f in folders)
     if not sys.argv[1:]:
         problems += sum(check_scheme(f) for f in sorted(glob.glob(f"{ROOT}/color-schemes/*.colors")))
         problems += sum(check_editor(f) for f in sorted(glob.glob(f"{ROOT}/apps/editor-themes/*.theme")))
