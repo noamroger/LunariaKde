@@ -8,8 +8,14 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$HERE/install.d/lib.sh"
 load_modules
 
+# The newest backup made before Lunaria: an update backs up Lunaria's own settings
 BACKUP=""
-[ -f "$CONF/lunaria-last-backup" ] && BACKUP="$(cat "$CONF/lunaria-last-backup")"
+for dir in "$CONF"/lunaria-backup-*/; do   # oldest first
+  [ -d "$dir" ] || continue
+  grep -qsx 'name=lunaria' "$dir/plasmarc" && continue
+  grep -qs '^plugin=org\.lunaria\.' "$dir/plasma-org.kde.plasma.desktop-appletsrc" && continue
+  BACKUP="${dir%/}"
+done
 
 # Remember the pinned taskbar apps so a later reinstall keeps them
 PINS="$(read_launchers)"
@@ -17,7 +23,7 @@ PINS="$(read_launchers)"
 
 plasma-apply-lookandfeel -a org.kde.breeze.desktop >/dev/null 2>&1 || true
 
-if [ -n "$BACKUP" ] && [ -d "$BACKUP" ]; then
+if [ -n "$BACKUP" ]; then
   echo "Restoring $BACKUP"
   # plasmashell rewrites its config when it quits: stop it during the copy
   if have kquitapp6; then kquitapp6 plasmashell >/dev/null 2>&1 || true; fi
@@ -25,7 +31,6 @@ if [ -n "$BACKUP" ] && [ -d "$BACKUP" ]; then
   if have kstart; then (kstart plasmashell >/dev/null 2>&1 &) || true; fi
 else
   echo "No backup found: switching back to the default Breeze theme."
-  BACKUP=""
 fi
 
 # With or without a backup: it may come from a previous Lunaria install
