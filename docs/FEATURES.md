@@ -26,7 +26,7 @@ Status: **Done** (shipped), **New** (added in this release),
 | 6 | The logo keeps the same place in the bar whether the bar floats or touches the screen edges | `org.lunaria.edgespacer` widgets at both ends: 8 px while floating, 0 when a window touches the bar (the Plasma style's side margins are 8 px narrower to keep the floating look) | New |
 | 7 | Right: music pill (cover + title), wifi/battery pill, date and time | `org.lunaria.activitybar` widget + digital clock "Mon 15 14:23" | Done |
 | 8 | Music pill opens a glass player tinted with the album colors (seek bar, controls) | Player card: tint from the cover, seek, shuffle, repeat, volume | Done |
-| 8b | Timer pill ("8:42") and phone pill ("Connected to Pixel 10 Pro") | KDE has no system timer service to read; KDE Connect would be needed for the phone | Not reproduced |
+| 8b | Timer pill ("8:42") and phone pill ("Connected to Pixel 10 Pro") | The timer of the Lunaria clock; the phone through KDE Connect, when it is installed and paired | Done |
 
 ## Launcher and search
 
@@ -77,4 +77,4 @@ Files, lock screen, terminal, clipboard). Status **New** = added in 1.7.
 | 32 | Terminal in dark see-through glass, tabs as pills | Lunaria Konsole profile and colors (82 % opaque, blur). Konsole keeps its own tab bar | Partial |
 | 33 | Dark wallpaper with the edge of a huge glowing blue disc and diagonal beams | Original **Arc** / **Arc Night** wallpapers (default; Arc Night on the lock and login screens) | New |
 | 34 | Settings / Files / Notes / Music apps with split sidebar cards | These are LunariaOS applications; KDE apps keep their layouts with the Lunaria colors | Not reproduced |
-| 35 | Clipboard popup: glass card, "Clear all" pill, rows as rounded cards | Plasma's clipboard applet takes the Lunaria glass and highlights | Partial |
+| 35 | Clipboard popup: glass card, "Clear all" pill, rows as rounded cards | Clipboard page of the control center (Plasma 6.1+) | Done |
