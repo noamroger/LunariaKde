@@ -1,0 +1,15 @@
+# The toolbars of the apps as KDE ships them (Gear 25.12), one per line: file toolbar:actions
+# KDE copies them to the user's folder with any shortcut change, so finding one
+# there does not mean that the user edited it. An unknown toolbar counts as edited.
+dolphin/dolphinui.rc mainToolBar:go_back go_forward view_settings url_navigators split_view split_stash toggle_search hamburger_menu
+konsole/konsoleui.rc mainToolBar:new-tab split-view
+konsole/sessionui.rc sessionToolbar:> edit_copy edit_paste edit_find hamburger_menu
+kate/kateui.rc mainToolBar:file_new file_open | @file_operations | @print_merge | @edit_operations | @find_operations | @zoom_operations
+kate/kateui.rc hamburgerBar:> hamburger_menu
+kwrite/kateui.rc mainToolBar:file_new file_open | @file_operations | @print_merge | @edit_operations | @find_operations | @zoom_operations
+kwrite/kateui.rc hamburgerBar:> hamburger_menu
+gwenview/gwenviewui.rc mainToolBar:go_start_page | browse view align_with_sidebar | go_previous go_next toggle_operations_sidebar share > fullscreen hamburger_menu
+okular/part.rc mainToolBar:show_leftpanel | view_zoom_in view_zoom_out zoom_to view_render_mode > page_number > mouse_drag mouse_selecttools annotation_favorites | hamburger_menu
+okular/part.rc annotationToolBar:annotation_highlighter annotation_underline annotation_squiggle annotation_strike_out annotation_typewriter annotation_inline_note annotation_popup_note annotation_freehand_line annotation_geometrical_shape annotation_stamp | annotation_settings_width annotation_settings_color annotation_settings_inner_color annotation_settings_opacity annotation_settings_font annotation_settings_advanced | annotation_bookmark annotation_settings_pin > hide_annotation_toolbar
+okular/part.rc quickAnnotationToolBar:quick_annotation_action_bar
+ark/ark_part.rc mainToolBar:extract add edit_find | preview openfile deletefile > hamburger_menu

@@ -45,6 +45,9 @@ jobs:
             node --check "$f"
           done
 
+      - name: Hours of the dynamic wallpaper
+        run: node tools/check-sun.js
+
       - name: Changelog entry for VERSION
         run: |
           V="$(tr -d '[:space:]' < VERSION)"
@@ -56,7 +59,11 @@ jobs:
           test -f VERSION
           for d in look-and-feel/*/; do test -f "$d/metadata.json" && test -f "$d/contents/defaults"; done
           for d in aurorae/*/; do n="$(basename "$d")"; test -f "$d/${n}rc" && test -f "$d/decoration.svg"; done
-          for d in wallpapers/*/; do test -f "$d/metadata.json" && ls "$d"/contents/images/*.png > /dev/null; done
+          for d in wallpapers/*/; do test -f "$d/metadata.json" && ls "$d"/contents/images/3840x2160.* > /dev/null; done
+          test -f wallpapers/LunariaArcNight/contents/images/3840x2160.png   # lock and login screens
+          for f in metadata.json contents/config/main.xml contents/ui/main.qml contents/ui/config.qml; do
+            test -f "wallpaper-plugin/org.lunaria.dynamic/$f"
+          done
           for d in kwin-effects/*/; do test -f "$d/metadata.json" && test -f "$d/contents/code/main.js"; done
           for d in plasmoids/*/; do test -f "$d/metadata.json" && test -f "$d/contents/ui/main.qml"; done
           for d in kwin-effects/*/; do test -f "$d/contents/shaders/lunaria_glass.frag" && test -f "$d/contents/shaders/lunaria_glass_core.frag"; done
