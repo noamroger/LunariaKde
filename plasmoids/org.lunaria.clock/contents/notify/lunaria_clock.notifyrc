@@ -1,0 +1,9 @@
+[Global]
+IconName=chronometer
+Name=Lunaria Clock
+
+[Event/timerFinished]
+Name=Timer finished
+Comment=The timer of the bar has reached zero
+Action=Sound|Popup
+Sound=alarm-clock-elapsed
