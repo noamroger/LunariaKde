@@ -308,7 +308,9 @@ k --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
 k --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__$DECO"
 k --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
 k --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
-k --file kwinrc --group org.kde.kdecoration2 --key BorderSize None
+# Normal, not None: Aurorae only draws the bottom of the frame (round corners and
+# light rim) when windows have a border. Maximized windows have none either way.
+k --file kwinrc --group org.kde.kdecoration2 --key BorderSize Normal
 k --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false
 has_lib 'plugins/org.kde.kdecoration*/*aurorae' || warn "The Aurorae decoration engine is missing: windows keep Breeze buttons. Install the 'aurorae' / 'kwin-style-aurorae' package."
 

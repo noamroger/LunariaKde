@@ -5,6 +5,39 @@ section of the version being published into the GitHub release notes, so
 each new version needs its own `## X.Y.Z` section before VERSION is bumped
 on `main` (CI checks it).
 
+## 1.8.5
+
+Five visible defects of 1.8.4, fixed in light and dark mode.
+
+### Fixed
+- **Windows had square bottom corners and no rim.** `install.sh` asked KWin
+  for windows without borders, so the Aurorae decoration only drew the title
+  bar. Windows now get the whole frame: 18 px corners all around and the thin
+  light rim. Maximized windows still fill the screen without any border.
+- **White text on a light background** in light mode: the active tab of Kate,
+  the "Browse" button of Gwenview, checked and pressed buttons, open menu bar
+  entries and pressed list headers are now written in dark.
+- **Dark text on bright blue** in the sidebar of Dolphin and of the file
+  dialog (light mode). KDE writes the selected place in the normal text colour
+  while the sidebar does not have the keyboard focus: the selection is now
+  pale blue in that case, and stays bright blue with white text in the list
+  that has the focus.
+- **`todo.txt` showed a page marked "CHANGELOG"** from the WhiteSur icon
+  pack: that file name has a type of its own (`text/x-todo-txt`), which
+  Lunaria did not draw. It now has the Lunaria page, and so do 40 other kinds
+  of notes and source files (reStructuredText, Org, Scala, Sass, Verilog…).
+- **System Settings showed the Breeze desktop** as the picture of both Lunaria
+  global themes. They now have their own previews (desktop, lock screen and
+  loading screen).
+
+### For developers
+- `tools/check-contrast.py` measures the contrast of the text of every widget
+  of the Kvantum styles in each state; CI runs it.
+
+### How to get it
+- Run the one-line installer again (or `./install.sh` from the archive), then
+  restart the open apps.
+
 ## 1.8.4
 
 ### Fixed

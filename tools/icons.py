@@ -834,6 +834,10 @@ def build():
     # mimetypes
     add("mimetypes", "text-x-generic", page(lines=True), "text-plain", "text-x-readme", "text-markdown",
         "text-x-log", "text-x-changelog", "text-x-copying", "text-x-authors", "text-rtf", "application-rtf",
+        # plain texts the fallback packs draw as something else (WhiteSur shows
+        # a "CHANGELOG" page for todo.txt, whose type is text/x-todo-txt)
+        "text-x-todo-txt", "text-x-credits", "text-x-install", "text-x-nfo", "text-x-rst", "text-x-setext",
+        "text-x-txt2tags", "text-org", "text-richtext", "text-tab-separated-values", "text-vnd.kde.kcrash-report",
         "text-csv")
     add("mimetypes", "unknown", page(), "application-octet-stream", "application-x-zerosize")
     add("mimetypes", "application-pdf", page("documents", "#FF5A5F", "#D92D35"), "application-x-pdf",
@@ -871,7 +875,13 @@ def build():
         "application-x-yaml", "text-x-yaml", "application-toml", "text-x-lua", "text-x-php", "application-x-php",
         "text-x-ruby", "application-x-ruby", "text-x-qml", "application-sql", "text-x-sql", "text-x-patch",
         "text-x-diff", "application-x-perl", "text-x-perl", "application-typescript", "text-x-typescript",
-        "text-x-kotlin", "text-x-csharp", "text-x-swift", "text-x-haskell", "text-x-tex", "text-x-source")
+        "text-x-kotlin", "text-x-csharp", "text-x-swift", "text-x-haskell", "text-x-tex", "text-x-source",
+        "text-x-basic", "text-x-vb", "text-vbscript", "text-x-pascal", "text-x-fortran", "text-x-objcsrc",
+        "text-x-objc++src", "text-x-scala", "text-x-groovy", "text-x-gradle", "text-x-vala", "text-x-nim",
+        "text-x-erlang", "text-x-elixir", "text-x-ocaml", "text-x-emacs-lisp", "text-x-common-lisp",
+        "text-x-scheme", "text-x-scss", "text-x-sass", "text-x-meson", "text-x-systemd-unit",
+        "text-x-dbus-service", "text-x-rpm-spec", "text-x-matlab", "text-julia", "text-tcl", "text-x-typst",
+        "text-x-verilog", "text-x-vhdl", "text-x-bibtex")
     add("mimetypes", "application-x-executable", page("download", "#5FA8FF", "#1F6FEB"),
         "application-x-ms-dos-executable", "application-x-msdownload", "application-x-msi",
         "application-vnd.microsoft.portable-executable", "application-vnd.debian.binary-package",

@@ -6481,15 +6481,15 @@
        x="24"
        y="468.74997" />
   </g>
-<path id="itemview-toggled-topleft" d="M300 957 A7 7 0 0 1 307 950 V957 Z" style="fill:#4781ff;fill-opacity:1"/>
-<rect id="itemview-toggled-top" x="307" y="950" width="8" height="7" style="fill:#4781ff;fill-opacity:1"/>
-<path id="itemview-toggled-topright" d="M315 950 A7 7 0 0 1 322 957 H315 Z" style="fill:#4781ff;fill-opacity:1"/>
-<rect id="itemview-toggled-left" x="300" y="957" width="7" height="8" style="fill:#4781ff;fill-opacity:1"/>
-<rect id="itemview-toggled" x="307" y="957" width="8" height="8" style="fill:#4781ff;fill-opacity:1"/>
-<rect id="itemview-toggled-right" x="315" y="957" width="7" height="8" style="fill:#4781ff;fill-opacity:1"/>
-<path id="itemview-toggled-bottomleft" d="M300 965 H307 V972 A7 7 0 0 1 300 965 Z" style="fill:#4781ff;fill-opacity:1"/>
-<rect id="itemview-toggled-bottom" x="307" y="965" width="8" height="7" style="fill:#4781ff;fill-opacity:1"/>
-<path id="itemview-toggled-bottomright" d="M315 965 H322 A7 7 0 0 1 315 972 Z" style="fill:#4781ff;fill-opacity:1"/>
+<path id="itemview-toggled-topleft" d="M300 957 A7 7 0 0 1 307 950 V957 Z" style="fill:#cfe0ff;fill-opacity:1"/>
+<rect id="itemview-toggled-top" x="307" y="950" width="8" height="7" style="fill:#cfe0ff;fill-opacity:1"/>
+<path id="itemview-toggled-topright" d="M315 950 A7 7 0 0 1 322 957 H315 Z" style="fill:#cfe0ff;fill-opacity:1"/>
+<rect id="itemview-toggled-left" x="300" y="957" width="7" height="8" style="fill:#cfe0ff;fill-opacity:1"/>
+<rect id="itemview-toggled" x="307" y="957" width="8" height="8" style="fill:#cfe0ff;fill-opacity:1"/>
+<rect id="itemview-toggled-right" x="315" y="957" width="7" height="8" style="fill:#cfe0ff;fill-opacity:1"/>
+<path id="itemview-toggled-bottomleft" d="M300 965 H307 V972 A7 7 0 0 1 300 965 Z" style="fill:#cfe0ff;fill-opacity:1"/>
+<rect id="itemview-toggled-bottom" x="307" y="965" width="8" height="7" style="fill:#cfe0ff;fill-opacity:1"/>
+<path id="itemview-toggled-bottomright" d="M315 965 H322 A7 7 0 0 1 315 972 Z" style="fill:#cfe0ff;fill-opacity:1"/>
 <path id="itemview-pressed-topleft" d="M330 957 A7 7 0 0 1 337 950 V957 Z" style="fill:#3a6fe0;fill-opacity:1"/>
 <rect id="itemview-pressed-top" x="337" y="950" width="8" height="7" style="fill:#3a6fe0;fill-opacity:1"/>
 <path id="itemview-pressed-topright" d="M345 950 A7 7 0 0 1 352 957 H345 Z" style="fill:#3a6fe0;fill-opacity:1"/>
