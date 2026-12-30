@@ -189,13 +189,14 @@ def wp_dunes(phase, seed=8):
     """Dunes: soft hills in the haze, one behind the other, under a low sun or
     a full moon."""
     rnd = random.Random(seed)
-    sky, hills, orb, orb_y, orb_r, lit, lit_op = {
-        "day": (("#7FB8F5", "#BBDCFB", "#F3F8FE"), ("#CFE4FA", "#7FB2F3", "#2F6FD6"), "#FFFFFF", 600, 180, "#FFFFFF", 0.55),
-        "evening": (("#2A2066", "#B5508C", "#FFB27C"), ("#F59A82", "#A83E84", "#2A1552"), "#FFE6C4", 960, 230, "#FFC08C", 0.55),
-        "night": (("#04102E", "#0B2F78", "#2F7BE0"), ("#2F78DC", "#123F92", "#040F2C"), "#E6F1FF", 560, 140, "#7DB8FF", 0.45),
-        "midnight": (("#01030A", "#050F28", "#0D2656"), ("#10306A", "#081A40", "#01040E"), "#C9DAF5", 420, 115, "#3F74C4", 0.4),
+    sky, hills, orb, lit, lit_op = {
+        "day": (("#7FB8F5", "#BBDCFB", "#F3F8FE"), ("#CFE4FA", "#7FB2F3", "#2F6FD6"), "#FFFFFF", "#FFFFFF", 0.55),
+        "evening": (("#2A2066", "#B5508C", "#FFB27C"), ("#F59A82", "#A83E84", "#2A1552"), "#FFE6C4", "#FFC08C", 0.55),
+        "night": (("#04102E", "#0B2F78", "#2F7BE0"), ("#2F78DC", "#123F92", "#040F2C"), "#E6F1FF", "#7DB8FF", 0.45),
+        "midnight": (("#01030A", "#050F28", "#0D2656"), ("#10306A", "#081A40", "#01040E"), "#C9DAF5", "#3F74C4", 0.4),
     }[phase]
-    orb_x, n = 2560, 5
+    # one place for the sun and the moon: they melt into each other at dusk
+    orb_x, orb_y, orb_r, n = 2560, 900, 200, 5
 
     def mix(a, b, t):
         ch = [int(c[i:i + 2], 16) for c in (a, b) for i in (1, 3, 5)]

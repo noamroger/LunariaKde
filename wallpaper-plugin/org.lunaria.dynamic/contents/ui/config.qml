@@ -9,6 +9,10 @@ import "sets.js" as Sets
 ColumnLayout {
     id: root
 
+    // given by Plasma
+    property var configDialog
+    property var wallpaperConfiguration
+
     property string cfg_Set
     property string cfg_Moment
     property string cfg_Version
@@ -75,7 +79,7 @@ ColumnLayout {
         }
         Choice {
             Kirigami.FormData.label: "Version:"
-            model: [{ value: "auto", text: "Same as the colour scheme" }, { value: "light", text: "Light" },
+            model: [{ value: "auto", text: "Same as the color scheme" }, { value: "light", text: "Light" },
                     { value: "dark", text: "Dark" }]
             current: root.cfg_Version
             onPicked: value => root.cfg_Version = value
@@ -149,7 +153,7 @@ ColumnLayout {
                         color: "transparent"
                         radius: 12
                         border.width: card.chosen ? 3 : card.hovered || card.visualFocus ? 2 : 0
-                        border.color: Kirigami.Theme.highlightColor
+                        border.color: card.chosen ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.35)
                     }
                 }
                 QQC2.Label {
