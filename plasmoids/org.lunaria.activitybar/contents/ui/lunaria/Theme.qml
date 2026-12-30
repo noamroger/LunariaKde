@@ -20,6 +20,9 @@ QtObject {
     readonly property int radiusCard: 12
     readonly property int radiusField: 12
     readonly property int radiusItem: 10
+    readonly property int radiusButton: 18
+    readonly property int radiusBox: 14
+    readonly property int radiusMenu: 10
     readonly property int popupRim: 7   // glass visible around a popup's card
 
     readonly property int durationPress: 120

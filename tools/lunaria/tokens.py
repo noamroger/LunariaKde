@@ -80,6 +80,10 @@ SHELL = {
     "negative": "#F2555A", "neutral": "#F5B340", "positive": "#3DD68C",
     "sel_bg": "#4781FF", "sel_fg": "#FFFFFF",
     "title_bg": "#0E1923",
+    # same names as in PALETTES: here the plain colours can already be read
+    "accent_fill": "#4781FF", "accent_text": "#6FA3FA", "fg_muted": "#A7B0BC",
+    "negative_text": "#F2555A", "neutral_text": "#F5B340", "positive_text": "#3DD68C",
+    "visited_text": "#A68CFA", "row": "#1A2733",
 }
 
 # ---------------------------------------------------------------- opacity
