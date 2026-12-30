@@ -46,7 +46,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         anchors.leftMargin: Kirigami.Units.smallSpacing * 2.5
         anchors.rightMargin: Kirigami.Units.smallSpacing * 2
-        spacing: Kirigami.Units.smallSpacing
+        spacing: below.implicitHeight > 0 ? Kirigami.Units.smallSpacing : 0
         RowLayout {
             spacing: Kirigami.Units.smallSpacing * 2.5
             Layout.minimumHeight: Math.round(Kirigami.Units.gridUnit * 1.8)
@@ -87,7 +87,6 @@ Rectangle {
         ColumnLayout {
             id: below
             Layout.fillWidth: true
-            visible: children.length > 0 && visibleChildren.length > 0
         }
     }
 }

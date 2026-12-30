@@ -79,6 +79,8 @@ Page {
                 sorted.setData(sorted.index(index, 0), on, PlasmaNM.NetworkModel.DelayModelUpdatesRole);
                 page.asking = on ? key : "";
             }
+            // once the list has measured the taller row
+            onHeightChanged: if (asking) Qt.callLater(() => { if (row.ListView.view) row.ListView.view.positionViewAtIndex(row.index, ListView.Contain); })
             Component.onDestruction: if (asking) page.asking = ""
 
             PlasmaComponents.BusyIndicator {

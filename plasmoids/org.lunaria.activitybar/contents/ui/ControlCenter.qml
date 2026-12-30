@@ -61,7 +61,7 @@ GlassCard {
                 Layout.columnSpan: tiles.wideTile === networkTile ? 2 : 1
                 visible: !!card.network
                 readonly property bool wifi: !!card.network && card.network.wifiAvailable
-                icon: card.bar.networkIcon
+                icon: wifi && !card.network.wifiOn ? "network-wireless-off" : card.bar.networkIcon
                 title: wifi ? i18n("Wi-Fi") : i18n("Network")
                 detail: !card.network ? "" : wifi && !card.network.wifiOn ? i18n("Off")
                     : wifi && card.network.wifiName !== "" ? card.network.wifiName
@@ -183,7 +183,7 @@ GlassCard {
         }
 
         ListRow {
-            id: apps
+            id: appsRow
             Layout.fillWidth: true
             readonly property var tray: card.bar.tray
             visible: tray.available && appIcons.count > 0
@@ -191,10 +191,10 @@ GlassCard {
             title: i18n("Background apps")
             Repeater {
                 id: appIcons
-                model: apps.tray.allApps
+                model: appsRow.tray.allApps
                 delegate: TrayIcon {
-                    tray: apps.tray.tray
-                    apps: apps.tray.allApps
+                    tray: appsRow.tray.tray
+                    apps: appsRow.tray.allApps
                     Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 1.7)
                     Layout.preferredHeight: Layout.preferredWidth
                     iconSize: Kirigami.Units.iconSizes.smallMedium

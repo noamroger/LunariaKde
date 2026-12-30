@@ -112,12 +112,13 @@ Page {
                     }
                 }
             }
-            Heading { text: i18n("Microphone"); visible: mic.visible }
+            Heading { text: i18n("Microphone"); visible: mic.present }
             SliderRow {
                 id: mic
                 Layout.fillWidth: true
                 readonly property var source: PreferredDevice.source
-                visible: !!source && !/\.monitor$/.test(source.name)
+                readonly property bool present: !!source && !/\.monitor$/.test(source.name)
+                visible: present
                 value: source ? source.volume / PulseAudio.NormalVolume : 0
                 dimmed: !!source && source.muted
                 icon: dimmed ? "microphone-sensitivity-muted-symbolic" : "audio-input-microphone-symbolic"

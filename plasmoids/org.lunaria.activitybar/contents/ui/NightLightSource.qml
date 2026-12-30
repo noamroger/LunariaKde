@@ -14,7 +14,7 @@ DBus.Properties {
     readonly property bool warm: Boolean(properties.running) && Number(properties.currentTemperature) < 6400
     readonly property double next: Number(properties.scheduledTransitionDateTime) * 1000
     readonly property string time: next > 0
-        ? new Date(next).toLocaleTimeString(Qt.locale(), Locale.ShortFormat) : ""
+        ? new Date(next).toLocaleTimeString(Qt.locale(), Locale.ShortFormat).replace(/(\d+:\d\d):\d\d/, "$1") : ""
     readonly property string detail: !on ? i18n("Off")
         : time === "" || Number(properties.mode) === 3 ? i18n("On")
         : warm ? i18n("Until %1", time) : i18n("From %1", time)

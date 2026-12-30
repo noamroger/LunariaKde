@@ -57,7 +57,13 @@ def wifi():
             name + ".AccessPoint", {"RsnFlags": dbus.UInt32(0x188), "Flags": dbus.UInt32(1)})
     active = nm.AddActiveConnection([dev], known, paths["home"], "home", 2)
     nm.SetDeviceActive(dev, active)
-    dbus.Interface(dbus.SystemBus().get_object(name, dev), MOCK).AddProperties(
+    device = dbus.Interface(dbus.SystemBus().get_object(name, dev), MOCK)
+    device.AddMethod(name + ".Device", "Disconnect", "", "", f"""
+manager = objects["{path}"]
+for active in list(manager.props["{name}"]["ActiveConnections"]):
+    manager.RemoveActiveConnection("{dev}", active)
+""")
+    device.AddProperties(
         name + ".Device.Wireless", {"ActiveAccessPoint": dbus.ObjectPath(paths["home"], variant_level=1)})
     nm.AddProperties(name, {"PrimaryConnection": dbus.ObjectPath(active, variant_level=1),
                             "PrimaryConnectionType": "802-11-wireless"})
