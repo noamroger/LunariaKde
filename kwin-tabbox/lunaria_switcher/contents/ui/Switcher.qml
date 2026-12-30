@@ -53,8 +53,8 @@ PlasmaCore.Dialog {
         readonly property int currentIndex: view.switcher.currentIndex
         readonly property var currentCard: plan.cards[currentIndex] ?? null
 
-        width: cards.count > 0 ? Math.min(plan.width, maxWidth) : unit * 18
-        height: cards.count > 0 ? Math.min(plan.height, maxHeight) : unit * 9
+        width: cards.count > 0 ? Math.min(plan.width, maxWidth) : unit * 14
+        height: cards.count > 0 ? Math.min(plan.height, maxHeight) : unit * 4
 
         function reveal() {
             const c = currentCard;
@@ -129,23 +129,12 @@ PlasmaCore.Dialog {
             }
         }
 
-        Column {
+        PlasmaComponents.Label {
             anchors.centerIn: parent
             visible: cards.count === 0
-            spacing: Kirigami.Units.largeSpacing
-            Kirigami.Icon {
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: Kirigami.Units.iconSizes.large; height: width
-                source: "edit-none"
-                color: Theme.glassText
-                opacity: 0.6
-            }
-            PlasmaComponents.Label {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: i18ndc(view.x11 ? "kwin_x11" : "kwin", "@info:placeholder no entries in the task switcher", "No open windows")
-                textFormat: Text.PlainText
-                color: Theme.glassText
-            }
+            text: i18ndc(view.x11 ? "kwin_x11" : "kwin", "@info:placeholder no entries in the task switcher", "No open windows")
+            textFormat: Text.PlainText
+            color: Theme.glassText
         }
 
         Timer {     // the first frame shows the selection in place, without a glide
