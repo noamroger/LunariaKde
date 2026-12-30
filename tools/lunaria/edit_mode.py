@@ -27,6 +27,7 @@ s/\\(radius: [a-zA-Z.]*open ? \\)Kirigami\\.Units\\.cornerRadius : 0/\\1{RADIUS[
 """)
 
     # The explorer floats like the popups of the bar, with a gap around it.
+    # All four places change together, or none does (Plasma 6.0-6.2, 6.8).
     gap = SPACING["float_gap"]
     write("shell/contents/views/Desktop.qml.sed", HEAD + f"""\
 :all
@@ -36,10 +37,14 @@ b all
 }}
 /height: containment ? sidePanel\\.referenceRect\\.height - /{{
 /y: desktop\\.y + (containment ? referenceRect\\.y : 0)/{{
+/result += rect\\.x;/{{
+/sidePanel\\.width, screenRect\\.y, screenRect\\.width - sidePanel\\.width/{{
 s/height: containment ? sidePanel\\.referenceRect\\.height - /&{2 * gap} - /
 s/y: desktop\\.y + (containment ? referenceRect\\.y : 0)/& + {gap}/
 s/result += rect\\.x;/result += rect.x + (sideBarOnRightEdge ? -{gap} : {gap});/
 s/sidePanel\\.width, screenRect\\.y, screenRect\\.width - sidePanel\\.width/sidePanel.width + {gap}, screenRect.y, screenRect.width - sidePanel.width - {gap}/
+}}
+}}
 }}
 }}
 """)
