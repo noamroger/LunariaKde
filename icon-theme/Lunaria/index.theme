@@ -1,7 +1,7 @@
 [Icon Theme]
 Name=Lunaria
-Comment=Icons for Lunaria: glossy free-form app icons, blue folders, white pages
-Inherits=WhiteSur,Papirus-Light,breeze,hicolor
+Comment=Icons for Lunaria: monochrome symbols, glossy app icons, blue folders, white pages
+Inherits=breeze,hicolor
 Example=folder
 DisplayDepth=32
 FollowsColorScheme=true
@@ -12,7 +12,22 @@ SmallDefault=16
 PanelDefault=48
 DialogDefault=32
 
-Directories=apps/scalable,places/scalable,mimetypes/scalable,devices/scalable,status/scalable
+Directories=symbols/small,symbols/scalable,apps/scalable,places/scalable,mimetypes/scalable,devices/scalable,status/scalable,tiles/scalable
+ScaledDirectories=symbols/small@2x,symbols/small@3x
+
+[symbols/small]
+Size=22
+MinSize=8
+MaxSize=31
+Context=Actions
+Type=Scalable
+
+[symbols/scalable]
+Size=22
+MinSize=8
+MaxSize=512
+Context=Actions
+Type=Scalable
 
 [apps/scalable]
 Size=64
@@ -47,4 +62,27 @@ Size=64
 MinSize=16
 MaxSize=512
 Context=Status
+Type=Scalable
+
+[tiles/scalable]
+Size=64
+MinSize=16
+MaxSize=512
+Context=Applications
+Type=Scalable
+
+[symbols/small@2x]
+Size=22
+MinSize=8
+MaxSize=31
+Scale=2
+Context=Actions
+Type=Scalable
+
+[symbols/small@3x]
+Size=22
+MinSize=8
+MaxSize=31
+Scale=3
+Context=Actions
 Type=Scalable

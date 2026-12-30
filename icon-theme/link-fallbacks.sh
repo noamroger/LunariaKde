@@ -82,10 +82,12 @@ picks="$(list_icons "$@" | awk -F'\t' -v ours="$OURS" '
 
 [ -n "$picks" ] || exit 0
 
-# links, one sub folder per fallback theme folder
-printf '%s\n' "$picks" | while IFS=$'\t' read -r t root d f; do
+# links, one sub folder per fallback theme folder (one "ln" for each folder:
+# there are thousands of icons)
+printf '%s\n' "$picks" | awk -F'\t' '!seen[$1 FS $3]++ { print $1 "\t" $3 }' | while IFS=$'\t' read -r t d; do
   mkdir -p "$OUT/$t/$d"
-  [ -e "$OUT/$t/$d/$f" ] || ln -s "$root/$d/$f" "$OUT/$t/$d/$f"
+  printf '%s\n' "$picks" | awk -F'\t' -v t="$t" -v d="$d" \
+    '$1 == t && $3 == d && !seen[$4]++ { print $2 "/" $3 "/" $4 }' | xargs -d '\n' ln -s -t "$OUT/$t/$d"
 done
 
 # declare those folders in index.theme with the settings of the original ones
