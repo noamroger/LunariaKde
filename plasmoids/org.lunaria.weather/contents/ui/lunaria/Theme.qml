@@ -28,6 +28,9 @@ QtObject {
     readonly property int radiusPlasma_button: 7
     readonly property int popupRim: 7   // glass visible around a popup's card
 
+    // Lunaria Settings writes here: -0.3 clear, 0 standard, 1 solid
+    readonly property real glassLevel: 0
+
     // set-motion.sh writes true here: fades stay, movements go
     readonly property bool reducedMotion: false
     // 1 = KDE's normal animation speed; Plasma updates it live

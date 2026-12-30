@@ -27,6 +27,9 @@ QtObject {
     readonly property int radiusPlasma_button: 7
     readonly property int popupRim: 7   // glass visible around a popup's card
 
+    // Lunaria Settings writes here: -0.3 clear, 0 standard, 1 solid
+    readonly property real glassLevel: 0
+
     readonly property int durationPress: 120
     readonly property int durationHover: 150
     readonly property int durationResize: 260

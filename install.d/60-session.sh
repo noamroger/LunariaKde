@@ -9,6 +9,7 @@ SESSION_WALLPAPER=LunariaArcNight
 CLOCK_STYLE=bold
 config_files ksplashrc kscreenlockerrc
 add_flag --no-sddm SDDM 0 "keep your login screen (the Lunaria one needs sudo)"
+remember SDDM
 
 session_files() {
   # clock style chosen with set-clock-style.sh, kept across reinstalls
@@ -52,7 +53,8 @@ install_sddm_theme() {
   done || true
   files="$(cd "$tmp/lunaria" && find fonts -type f \( -iname '*.ttf' -o -iname '*.otf' \) | sort | paste -sd ';' -)"
   sed -i -e "s/^font=.*/font=$UI_FONT/" -e "s|^fontFiles=.*|fontFiles=$files|" \
-    -e "s/^clockStyle=.*/clockStyle=$CLOCK_STYLE/" "$tmp/lunaria/theme.conf"
+    -e "s/^clockStyle=.*/clockStyle=$CLOCK_STYLE/" \
+    -e "s/^accent=.*/accent=$(look_accent_now)/" "$tmp/lunaria/theme.conf"
   prev="$(kread --file "$SDDM_CONF" --group Theme --key Current)"
   if sudo sh -c "mkdir -p '$SDDM_THEMES' && rm -rf '$SDDM_THEMES/lunaria' && cp -R '$tmp/lunaria' '$SDDM_THEMES/lunaria' \
        && chmod -R a+rX '$SDDM_THEMES/lunaria' && mkdir -p /etc/sddm.conf.d" \

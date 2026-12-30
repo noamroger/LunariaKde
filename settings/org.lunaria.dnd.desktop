@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Do Not Disturb (Lunaria)
+Comment=Turns the notifications off, or on again
+Exec=sh "@DATA@/lunaria/toggle-dnd.sh"
+Icon=notifications-disabled
+NoDisplay=true
+StartupNotify=false
+X-KDE-StartupNotify=false
+X-KDE-Shortcuts=Meta+N

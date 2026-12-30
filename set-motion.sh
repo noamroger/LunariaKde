@@ -25,7 +25,7 @@ if [ "$mode" = reduced ]; then reduced=true; full=false; else reduced=false; ful
 
 # widgets, lock screen, volume pill: a line of their Theme.qml. The shell
 # package is rebuilt from lunaria-shell at each login.
-for dir in "$DATA/plasma" "$DATA/lunaria-shell" "$DATA"/kwin*; do
+for dir in "$DATA/plasma" "$DATA/lunaria-shell" "$DATA/lunaria-qml" "$DATA/lunaria-krunner" "$DATA"/kwin*; do
   [ -d "$dir" ] || continue
   find "$dir" -path '*/lunaria/Theme.qml' -exec \
     sed -i "s|^\( *readonly property bool reducedMotion:\).*|\1 $reduced|" {} +

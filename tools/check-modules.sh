@@ -13,7 +13,7 @@ for f in "$HERE"/install.d/[0-9][0-9]-*.sh; do
   name="${f##*/}"; m="${name#??-}"; m="${m%.sh}"; m="${m//-/_}"
   declare -F "${m}_remove" >/dev/null || error "$name: ${m}_remove is missing"
   for fn in $(grep -oE "^${m}_[a-z]+\(\)" "$f" | tr -d '()'); do
-    case "$fn" in *_fetch|*_files|*_apply|*_finish|*_remove) ;; *) error "$name: $fn is not a hook" ;; esac
+    case "$fn" in *_recall|*_fetch|*_files|*_apply|*_finish|*_remove) ;; *) error "$name: $fn is not a hook" ;; esac
   done
   last="$(awk '/^}/ { print prev } { prev = $0 }' "$f" | grep -E '^  (\[|\[\[|test|have|has_).* && ' | grep -vE '\|\| ' || true)"
   [ -z "$last" ] || error "$name: a function ends with a test: $last"

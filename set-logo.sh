@@ -5,6 +5,7 @@
 #   ./set-logo.sh ~/Pictures/my-logo.svg               your own SVG or PNG
 #
 # After a one-line install this script is in ~/.local/share/lunaria-kde/.
+# Your choice is kept when you reinstall.
 # Plasma is restarted so the new logo shows right away (add --no-reload to skip).
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,15 +16,21 @@ LOGO="${1:-}"
 RELOAD=1
 [ "${2:-}" = --no-reload ] && RELOAD=0
 if [ -z "$LOGO" ] || [ "$LOGO" = -h ] || [ "$LOGO" = --help ]; then
-  sed -n '2,8p' "$0"
+  sed -n '2,9p' "$0"
   printf 'Built-in logos: %s\n' "$(cd "$HERE/icons/logos" && ls ./*.svg | sed 's|^\./||; s|\.svg$||' | tr '\n' ' ')"
   exit 0
 fi
 
 if [ -f "$HERE/icons/logos/$LOGO.svg" ]; then
   SRC="$HERE/icons/logos/$LOGO.svg"
+  SAVED="$LOGO"
 elif [ -f "$LOGO" ]; then
-  SRC="$LOGO"
+  case "$LOGO" in *.svg|*.SVG|*.png|*.PNG) ;; *) echo "The logo must be an .svg or .png file." >&2; exit 1 ;; esac
+  # a copy of your file: it may move, and an update needs it again
+  mkdir -p "$DATA/lunaria"
+  SAVED="$DATA/lunaria/logo.${LOGO##*.}"
+  [ "$LOGO" -ef "$SAVED" ] || cp -f "$LOGO" "$SAVED"
+  SRC="$SAVED"
 else
   echo "Unknown logo: $LOGO (use a built-in name or an existing .svg/.png file)" >&2
   exit 1
@@ -33,10 +40,10 @@ rm -f "$ICONS/scalable/apps/lunaria-start.svg" "$ICONS/256x256/apps/lunaria-star
 case "$SRC" in
   *.svg|*.SVG) mkdir -p "$ICONS/scalable/apps"; cp -f "$SRC" "$ICONS/scalable/apps/lunaria-start.svg" ;;
   *.png|*.PNG) mkdir -p "$ICONS/256x256/apps"; cp -f "$SRC" "$ICONS/256x256/apps/lunaria-start.png" ;;
-  *) echo "The logo must be an .svg or .png file." >&2; exit 1 ;;
 esac
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -f -t "$ICONS" 2>/dev/null || true
-echo "Launcher logo set to: $SRC"
+kwriteconfig6 --file lunariarc --group Look --key Logo "$SAVED"
+echo "Launcher logo set to: $LOGO"
 
 if [ "$RELOAD" = 1 ] && pgrep -x plasmashell >/dev/null; then
   echo "Restarting Plasma to show it…"

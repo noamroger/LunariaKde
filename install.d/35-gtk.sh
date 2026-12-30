@@ -12,6 +12,7 @@ packages zypper kde-gtk-config6 xdg-desktop-portal-gtk
 config_files gtk-3.0 gtk-4.0
 add_flag --no-gtk GTK_THEME_FILES 0 "leave the GTK apps as they are"
 add_flag --no-flatpak GTK_FLATPAK 0 "do not let Flatpak apps read the GTK theme"
+remember GTK_THEME_FILES GTK_FLATPAK
 
 GTK_IMPORT="@import 'lunaria/lunaria.css';"
 GTK_COLORS="@import 'colors.css';"
@@ -81,10 +82,10 @@ gtk_flatpak_forget() {
 }
 
 gtk_files() {
-  if [ "$GTK_THEME_FILES" = 0 ]; then return 0; fi
+  if [ "$GTK_THEME_FILES" = 0 ]; then gtk_remove; return 0; fi   # does nothing without our theme
   copy_dirs "$HERE/gtk/themes" "$GTK_THEMES"
   gtk_libadwaita_files
-  if [ "$GTK_FLATPAK" = 1 ]; then gtk_flatpak_allow; fi
+  if [ "$GTK_FLATPAK" = 1 ]; then gtk_flatpak_allow; else gtk_flatpak_forget; fi
 }
 
 gtk_apply() {

@@ -12,6 +12,7 @@ optional except `_remove`.
 
 | Function | When | For |
 |---|---|---|
+| `x_recall` | before the options are read | set your remembered variables from what is installed (rarely needed) |
 | `x_fetch` | before the backup | downloads (check `can_download` first) |
 | `x_files` | after the backup | copy files to the user's folders |
 | `x_apply` | after the global theme is applied | settings |
@@ -24,13 +25,23 @@ At the top of the file, outside the functions, declare what the module needs:
 packages apt some-package            # also: dnf, pacman, zypper
 config_files gtk-3.0 gtk-4.0         # in ~/.config: backed up, then restored
 add_flag --no-thing THING 0 "help"   # sets THING=0 (set THING=1 above it)
+remember THING                       # the next updates keep it; also adds --thing
 add_option --size SIZE 10 PIXELS "help"   # --size 12 or --size=12
 ```
 
 `lib.sh` has the helpers: `by_variant LIGHT DARK`, `k` (kwriteconfig6), `kread`,
 `copy_dirs`, `plasma_script`, `shell_overlay`, `in_backup`, `say`, `warn`.
-Shared variables: `HERE`, `DATA`, `CONF`, `TMP`, `VARIANT`, `UPGRADE`, `BACKUP`,
+Shared variables: `HERE`, `DATA`, `CONF`, `TMP`, `VARIANT`, `UPGRADE`, `KEEP`, `BACKUP`,
 and from the modules `LNF`, `UI_FONT`, `CURSOR`, `ICONS`, `CLOCK_STYLE`.
+
+## Choices of the user
+
+An update must not undo them. `remember VARIABLE` is enough for an on/off option.
+Other choices go in `~/.config/lunariarc` (group `Look`), written by
+`settings/lunaria-settings.sh` and read back by your module. For a setting that
+System Settings can change as well, look at the current value before the global
+theme is applied (it resets it): see `41-switcher.sh` and `48-widgets.sh`.
+`KEEP` is 0 when `--defaults` asks for a fresh start.
 
 ## Rules
 

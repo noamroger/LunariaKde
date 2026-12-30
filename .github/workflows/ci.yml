@@ -20,7 +20,7 @@ jobs:
 
       - name: Shell scripts
         run: |
-          scripts="$(ls ./*.sh install.d/*.sh tools/*.sh tools/testenv/*.sh icon-theme/*.sh)"
+          scripts="$(ls ./*.sh install.d/*.sh tools/*.sh tools/testenv/*.sh icon-theme/*.sh settings/*.sh)"
           for f in $scripts; do bash -n "$f"; done
           # SC2034: the modules set variables that other files read
           shellcheck -S warning -e SC2034 $scripts
@@ -84,6 +84,9 @@ jobs:
             test -f "$d/contents/logout/Logout.qml"
             for f in preview.png fullscreenpreview.jpg splash.png lockscreen.png; do test -f "$d/contents/previews/$f"; done
             for f in background.jpg orb.png crescent.png star.png; do test -f "$d/contents/splash/images/$f"; done
+          done
+          for f in lunaria-settings.sh look.sh toggle-dnd.sh org.lunaria.settings.desktop org.lunaria.dnd.desktop org.lunaria.settings/{metadata.json,contents/ui/main.qml}; do
+            test -f "settings/$f"
           done
           test -f icon-theme/Lunaria/index.theme
           for f in apps/scalable/system-file-manager.svg places/scalable/folder.svg mimetypes/scalable/text-x-generic.svg; do

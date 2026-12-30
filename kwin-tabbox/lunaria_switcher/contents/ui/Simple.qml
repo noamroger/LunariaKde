@@ -7,6 +7,7 @@ Window {
     id: view
     required property QtObject switcher
 
+    readonly property color accent: "#4781FF"   // rewritten by Lunaria Settings
     readonly property int rowHeight: 40
     readonly property rect area: switcher.screenGeometry
     flags: Qt.ToolTip | Qt.FramelessWindowHint | Qt.X11BypassWindowManagerHint
@@ -27,7 +28,7 @@ Window {
         currentIndex: view.switcher.currentIndex
         highlightMoveDuration: 0
         highlightResizeDuration: 0
-        highlight: Rectangle { radius: 10; color: "#4781FF" }
+        highlight: Rectangle { radius: 10; color: view.accent }
         delegate: Text {
             required property int index
             required property var model
