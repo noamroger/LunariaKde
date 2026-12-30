@@ -18,11 +18,15 @@ Usage: python3 tools/splash.py && tools/render-splash.sh
 import math
 import os
 
+from lunaria.tokens import PALETTES
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "tools", "splash-src")
 PACKAGES = {"light": "org.lunaria.desktop", "dark": "org.lunaria.desktop.dark"}
 
 W, H = 2560, 1440
+# progress pill: the accent, a little lighter on the dark sky
+ACCENT = {"light": PALETTES["light"]["accent"], "dark": PALETTES["dark"]["hover"]}
 
 
 def write(path, text):
@@ -123,7 +127,7 @@ Rectangle {
     // ksplash sets "stage" from 1 to 6 as the session starts
     property int stage
     readonly property bool dark: __DARK__
-    readonly property color accent: dark ? "#5AA3FF" : "#4781FF"
+    readonly property color accent: "__ACCENT__"
     // 1 at 1080p, scales with the screen
     readonly property real u: Math.max(0.5, Math.min(width / 1920, height / 1080))
 
@@ -255,7 +259,7 @@ def main():
     for variant, pkg in PACKAGES.items():
         dark = variant == "dark"
         write(os.path.join(ROOT, "look-and-feel", pkg, "contents", "splash", "Splash.qml"),
-              QML.replace("__DARK__", "true" if dark else "false"))
+              QML.replace("__DARK__", "true" if dark else "false").replace("__ACCENT__", ACCENT[variant]))
         write(os.path.join(SRC, variant, "background.svg"), background(dark))
         write(os.path.join(SRC, variant, "orb.svg"), orb(dark))
         write(os.path.join(SRC, variant, "crescent.svg"), crescent())

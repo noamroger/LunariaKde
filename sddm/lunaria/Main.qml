@@ -11,12 +11,13 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Shapes
+import "lunaria"
 
 Rectangle {
     id: root
 
     readonly property string fontFamily: config.font || "DM Sans"
-    readonly property color accent: config.accent || "#4781FF"
+    readonly property color accent: config.accent || Theme.accent
     // 1 at 1080p
     readonly property real unit: Math.max(0.6, Math.min(width / 1920, height / 1080))
     property string message: ""

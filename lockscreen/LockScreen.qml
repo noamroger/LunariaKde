@@ -4,7 +4,7 @@
  * colours, and, when you touch the mouse or keyboard, the user (picture and
  * name side by side) above a wide glass password field with an eye button.
  *
- * Plasma 6 reads the lock screen from the shell package, so lunaria-lockscreen.sh
+ * Plasma 6 reads the lock screen from the shell package, so lunaria-shell.sh
  * places this file over the stock one at each login. The screen locker draws
  * the wallpaper behind this item. set-clock-style.sh edits the clockStyle line.
  */
@@ -13,6 +13,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Shapes
+import "lunaria"
 
 Item {
     id: root
@@ -30,7 +31,7 @@ Item {
 
     property string clockStyle: "bold"
     readonly property string fontFamily: "DM Sans"
-    readonly property color accent: "#4781FF"
+    readonly property color accent: Theme.accent
     // 1 at 1080p
     readonly property real unit: Math.max(0.6, Math.min(width / 1920, height / 1080))
     property string message: ""

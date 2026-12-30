@@ -12,7 +12,7 @@ Rectangle {
     // ksplash sets "stage" from 1 to 6 as the session starts
     property int stage
     readonly property bool dark: false
-    readonly property color accent: dark ? "#5AA3FF" : "#4781FF"
+    readonly property color accent: "#4781FF"
     // 1 at 1080p, scales with the screen
     readonly property real u: Math.max(0.5, Math.min(width / 1920, height / 1080))
 

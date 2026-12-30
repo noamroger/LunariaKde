@@ -11,6 +11,7 @@ import QtQuick.Effects
 import QtQuick.Shapes
 import org.kde.plasma.private.mpris as Mpris
 import org.kde.kirigami as Kirigami
+import "lunaria"
 
 Item {
     id: card
@@ -51,7 +52,7 @@ Item {
     }
     Kirigami.ImageColors { id: colors; source: cover }
     // album colour, darkened for the glass (LunariaOS: a deep tinted card)
-    readonly property color tint: artUrl !== "" && colors.dominant.a > 0 ? colors.dominant : "#4781FF"
+    readonly property color tint: artUrl !== "" && colors.dominant.a > 0 ? colors.dominant : Theme.accent
 
     Column {
         id: column

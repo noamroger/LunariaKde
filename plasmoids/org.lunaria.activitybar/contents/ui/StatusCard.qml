@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCMUtils
+import "lunaria"
 
 GlassCard {
     id: card
@@ -13,7 +14,7 @@ GlassCard {
     property string batteryIcon
     property int batteryPercent
     property bool charging
-    tint: "#0E1923"
+    tint: Theme.glass
     tintStrength: 0.35
 
     component Row2: RowLayout {
@@ -26,7 +27,7 @@ GlassCard {
             Layout.preferredWidth: Kirigami.Units.gridUnit * 2.2
             Layout.preferredHeight: Layout.preferredWidth
             radius: width / 2
-            color: "#4781FF"
+            color: Theme.accent
             Kirigami.Icon { id: ic; anchors.centerIn: parent; width: Kirigami.Units.iconSizes.smallMedium; height: width; color: "white"; isMask: true }
         }
         ColumnLayout {

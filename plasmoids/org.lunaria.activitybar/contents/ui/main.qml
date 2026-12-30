@@ -10,6 +10,7 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.private.mpris as Mpris
 import org.kde.kirigami as Kirigami
+import "lunaria"
 
 PlasmoidItem {
     id: root
@@ -39,7 +40,7 @@ PlasmoidItem {
     }
     // album colour, or the Lunaria blue without a cover
     readonly property color albumColor: artUrl !== "" && albumColors.dominant.a > 0
-        ? albumColors.dominant : "#4781FF"
+        ? albumColors.dominant : Theme.accent
 
     // --------------------------------------------------------------- status
     P5Support.DataSource {
@@ -164,7 +165,7 @@ PlasmoidItem {
                         anchors.centerIn: parent
                         width: parent.width * 0.55; height: Math.max(2, Math.round(parent.width * 0.16))
                         radius: height / 2
-                        color: "#0E1923"
+                        color: Theme.glass
                     }
                 }
                 BarLabel { text: i18n("Do not disturb") }

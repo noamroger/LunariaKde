@@ -2,6 +2,7 @@
 import QtQuick
 import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
+import "lunaria"
 
 Rectangle {
     id: pill
@@ -28,7 +29,7 @@ Rectangle {
         id: label
         anchors.centerIn: parent
         font: Kirigami.Theme.smallFont
-        color: pill.selected ? "#15191F" : Kirigami.Theme.textColor
+        color: pill.selected ? Theme.ink : Kirigami.Theme.textColor
     }
 
     MouseArea {

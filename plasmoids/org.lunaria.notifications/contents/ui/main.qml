@@ -9,6 +9,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 import org.kde.notificationmanager as NotificationManager
+import "lunaria"
 
 PlasmoidItem {
     id: root
@@ -131,9 +132,9 @@ PlasmoidItem {
             implicitWidth: spRow.implicitWidth + Kirigami.Units.largeSpacing * 1.6
             implicitHeight: Kirigami.Units.gridUnit * 1.5
             radius: height / 2
-            color: checked ? "#4781FF" : Qt.rgba(1, 1, 1, spMouse.containsMouse ? 0.14 : 0.05)
+            color: checked ? Theme.accent : Qt.rgba(1, 1, 1, spMouse.containsMouse ? 0.14 : 0.05)
             border.width: 1
-            border.color: checked ? "#4781FF" : Qt.rgba(1, 1, 1, 0.24)
+            border.color: checked ? Theme.accent : Qt.rgba(1, 1, 1, 0.24)
             Row {
                 id: spRow
                 anchors.centerIn: parent

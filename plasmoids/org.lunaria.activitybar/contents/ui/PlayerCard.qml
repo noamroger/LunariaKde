@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.private.mpris as Mpris
 import org.kde.kirigami as Kirigami
+import "lunaria"
 
 GlassCard {
     id: card
@@ -15,7 +16,7 @@ GlassCard {
     property string artist
     property string artUrl
     property bool playing
-    property color accent: "#4781FF"
+    property color accent: Theme.accent
     tint: accent
     tintStrength: 0.62
 
