@@ -2,7 +2,7 @@
  * Lunaria Index: the LunariaOS launcher for Plasma 6.
  * - In the taskbar: the Lunaria logo. A click, or the Meta key (Plasma's
  *   "Activate Application Launcher"), opens the full launcher ("Search
- *   anything", category pills, app grid, user bar).
+ *   anything", category pills, favorites, recent apps, app grid, user bar).
  * - Alt+Space is left to KRunner.
  */
 import QtQuick
@@ -10,7 +10,7 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.private.kicker as Kicker
+import "lunaria"
 
 PlasmoidItem {
     id: root
@@ -21,22 +21,11 @@ PlasmoidItem {
     switchHeight: Kirigami.Units.gridUnit * 10
     preferredRepresentation: compactRepresentation
 
-    // Categories and apps for the popup
-    Kicker.RootModel {
-        id: rootModel
-        appletInterface: root
-        flat: false
-        sorted: true
-        showSeparators: false
-        showTopLevelItems: false
-        showAllApps: true
-        showAllAppsCategorized: false
-        showRecentApps: false
-        showRecentDocs: false
-        showPowerSession: false
-        showFavoritesPlaceholder: false
-        appNameFormat: 0
-        Component.onCompleted: refresh()
+    readonly property alias library: library
+    // Apps, categories, favorites: kept ready between two openings
+    Library {
+        id: library
+        plasmoidItem: root
     }
 
     compactRepresentation: MouseArea {
@@ -53,7 +42,7 @@ PlasmoidItem {
             source: Plasmoid.icon
             active: compact.containsMouse || root.expanded
             scale: compact.pressed ? 0.9 : 1
-            Behavior on scale { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+            Behavior on scale { NumberAnimation { duration: Theme.durationPress; easing.type: Easing.OutCubic } }
         }
     }
 
@@ -63,7 +52,7 @@ PlasmoidItem {
         Layout.preferredHeight: implicitHeight
         Layout.minimumWidth: implicitWidth
         Layout.minimumHeight: implicitHeight
-        appsModel: rootModel
+        library: root.library
         plasmoidItem: root
         onCloseRequested: root.expanded = false
         Connections {
