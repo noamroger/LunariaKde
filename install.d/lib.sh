@@ -146,9 +146,14 @@ plasma_script() {
 }
 
 shell_running() { pgrep -u "$(id -u)" -x plasmashell >/dev/null; }
-restart_shell() {
+# stop_shell: returns once plasmashell is gone. It writes its settings while it
+# quits: a file changed before that would be overwritten.
+stop_shell() {
   if have kquitapp6; then kquitapp6 plasmashell >/dev/null 2>&1 || true; else pkill -u "$(id -u)" -x plasmashell || true; fi
   for _ in $(seq 20); do shell_running || break; sleep 0.5; done
+}
+restart_shell() {
+  stop_shell
   if have kstart; then kstart plasmashell >/dev/null 2>&1 || true; else (setsid plasmashell >/dev/null 2>&1 &); fi
   for _ in $(seq 40); do
     busctl --user status org.kde.plasmashell >/dev/null 2>&1 && break

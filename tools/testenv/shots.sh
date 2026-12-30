@@ -20,8 +20,9 @@ shell_shots() {
   xdotool keydown alt; xdotool key Tab; sleep 1.5; s alttab; xdotool keyup alt; sleep .5
   xdotool mousemove 166 $bar; sleep 1.8; s thumb; xdotool click 3; sleep 1.2; s ctxtask; esc
   pkill -x dolphin; pkill -x kcalc; sleep .5
-  click $((W - 60)) $bar; sleep 2.2; s clock; esc
-  click $((W - 170)) $bar; sleep 2; s status; esc
+  click $((W - 150)) $bar; sleep 2.2; s clock; esc
+  click $((W - 225)) $bar; sleep 2; s status; esc
+  click $((W - 46)) $bar; sleep 2; s notifications; esc
   click 300 $((H * 5 / 9)) 3; sleep 1.2; s ctxdesk; esc
   click 700 $bar 3; sleep 1.2; s ctxpanel; esc
 }
@@ -37,6 +38,13 @@ app_shots() {
   app gwenview gwenview "$HOME/Pictures/shot.png"
   app konsole konsole
   app settings systemsettings kcm_lookandfeel
+  app sysmon plasma-systemmonitor
+  app discover plasma-discover
+  app okular okular
+  app filedialog kdialog --getopenfilename "$HOME"
+  app msgbox kdialog --warningyesno "Delete this file?"
+  app kcalc kcalc
+  (krunner >/dev/null 2>&1 &); sleep 1; accel krunner _launch; sleep 1.5; xdotool type dol; sleep 2; s krunner; esc; pkill -x krunner
 }
 
 gtk_shots() {

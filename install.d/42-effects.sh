@@ -46,18 +46,20 @@ effects_finish() {
 
 effects_remove() {
   local name
-  # the Lunaria effects off, the default ones back on
-  k --file kwinrc --group Plugins --key lunaria_openEnabled false
-  k --file kwinrc --group Plugins --key lunaria_minimizeEnabled false
-  k --file kwinrc --group Plugins --key scaleEnabled true
-  k --file kwinrc --group Plugins --key magiclampEnabled true
+  for name in lunaria_open lunaria_minimize lunaria_popups lunaria_resize; do
+    k --file kwinrc --group Plugins --key "${name}Enabled" --delete
+    if [ -n "$QDBUS" ]; then "$QDBUS" org.kde.KWin /Effects unloadEffect "$name" >/dev/null 2>&1 || true; fi
+  done
+  # KWin's own choices, unless the backup had some
   if ! in_backup kwinrc; then
-    for name in lunaria_popups lunaria_resize fadingpopups maximize fullscreen slidingnotifications \
-                slidingpopups slide fadedesktop; do
+    for name in scale glide squash magiclamp fadingpopups maximize fullscreen slidingnotifications \
+                slidingpopups slide fadedesktop blur contrast dimscreen overview; do
       k --file kwinrc --group Plugins --key "${name}Enabled" --delete
     done
-    k --file kwinrc --group Effect-slidingpopups --key SlideInTime --delete
-    k --file kwinrc --group Effect-slidingpopups --key SlideOutTime --delete
+    for name in blur:BlurStrength blur:NoiseStrength slide:HorizontalGap slide:SlideBackground \
+                slidingpopups:SlideInTime slidingpopups:SlideOutTime; do
+      k --file kwinrc --group "Effect-${name%:*}" --key "${name#*:}" --delete
+    done
   fi
   rm -rf "$DATA"/kwin*/effects/lunaria_*
 }

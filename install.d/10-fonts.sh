@@ -43,5 +43,12 @@ fonts_apply() {
 fonts_remove() {
   # DM Sans stays installed (other themes can use it). To remove it too:
   #   rm -rf ~/.local/share/fonts/DMSans*.ttf
-  :
+  local key
+  in_backup kdeglobals && return 0
+  # the user had no settings of their own: Plasma's default fonts
+  for key in font menuFont toolBarFont smallestReadableFont fixed; do
+    case "$(kread --file kdeglobals --group General --key "$key")" in
+      "DM Sans"*|Inter*|"JetBrains Mono"*) k --file kdeglobals --group General --key "$key" --delete ;;
+    esac
+  done
 }
