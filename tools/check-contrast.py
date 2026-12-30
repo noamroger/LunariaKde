@@ -4,13 +4,15 @@
 For each section of a .kvconfig, the middle of the drawing used in the normal,
 focused, pressed and toggled states is rendered with rsvg-convert on the window
 colour, then compared with the text colour of that state (WCAG contrast).
-Without argument, the text colours of the color schemes are checked as well.
+Without argument, the text colours of the color schemes and of the editor themes
+are checked as well.
 
     tools/check-contrast.py [theme folder ...]     (default: kvantum/*)
 """
 import configparser
 import glob
 import io
+import json
 import os
 import re
 import subprocess
@@ -103,10 +105,30 @@ def check_scheme(path):
     return bad
 
 
+def check_editor(path):
+    with open(path, encoding="utf-8") as f:
+        theme = json.load(f)
+    editor, bad = theme["editor-colors"], 0
+    styles = dict(theme["text-styles"])
+    for custom in theme["custom-styles"].values():
+        styles.update(custom)
+    for name, style in styles.items():
+        own = style.get("background-color")
+        backs = [own] if own else [editor["BackgroundColor"], editor["CurrentLine"]]
+        pairs = [(style["text-color"], b) for b in backs] + [(style["selected-text-color"], editor["TextSelection"])]
+        for text, back in pairs:
+            ratio = contrast(rgb(text), rgb(back))
+            if ratio < MINIMUM:
+                bad += 1
+                print(f"{os.path.basename(path)}: {name} {text} on {back}: {ratio:.2f}")
+    return bad
+
+
 if __name__ == "__main__":
     folders = sys.argv[1:] or sorted(glob.glob(f"{ROOT}/kvantum/Kv*/"))
     problems = sum(check(f) for f in folders)
     if not sys.argv[1:]:
         problems += sum(check_scheme(f) for f in sorted(glob.glob(f"{ROOT}/color-schemes/*.colors")))
+        problems += sum(check_editor(f) for f in sorted(glob.glob(f"{ROOT}/apps/editor-themes/*.theme")))
     print("ok" if not problems else f"{problems} unreadable text colours (contrast under {MINIMUM})")
     sys.exit(bool(problems))
