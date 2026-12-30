@@ -5,7 +5,7 @@ config_files plasma-org.kde.plasma.desktop-appletsrc plasmashellrc
 widgets_fetch() {
   local url
   # Plasmusic Toolbar: the music pill when the Lunaria one cannot be used
-  if can_download && have kpackagetool6 && ! kpackagetool6 -t Plasma/Applet -s plasmusic-toolbar >/dev/null 2>&1; then
+  if [ ! -d "$HERE/plasmoids/org.lunaria.activitybar" ] && can_download && have kpackagetool6 && ! kpackagetool6 -t Plasma/Applet -s plasmusic-toolbar >/dev/null 2>&1; then
     say "Plasmusic Toolbar music widget…"
     url="$(curl -fsSL https://api.github.com/repos/ccatterina/plasmusic-toolbar/releases/latest 2>/dev/null \
           | grep -o '"browser_download_url": *"[^"]*\.plasmoid"' | head -1 | cut -d'"' -f4 || true)"

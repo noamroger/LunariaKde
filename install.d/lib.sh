@@ -149,7 +149,7 @@ shell_running() { pgrep -u "$(id -u)" -x plasmashell >/dev/null; }
 restart_shell() {
   if have kquitapp6; then kquitapp6 plasmashell >/dev/null 2>&1 || true; else pkill -u "$(id -u)" -x plasmashell || true; fi
   for _ in $(seq 20); do shell_running || break; sleep 0.5; done
-  if have kstart; then kstart plasmashell >/dev/null 2>&1; else (setsid plasmashell >/dev/null 2>&1 &); fi
+  if have kstart; then kstart plasmashell >/dev/null 2>&1 || true; else (setsid plasmashell >/dev/null 2>&1 &); fi
   for _ in $(seq 40); do
     busctl --user status org.kde.plasmashell >/dev/null 2>&1 && break
     qdbus6 org.kde.plasmashell /PlasmaShell >/dev/null 2>&1 && break
