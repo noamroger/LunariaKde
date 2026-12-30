@@ -5,10 +5,11 @@ loads, KSplash) inside both global themes:
   look-and-feel/org.lunaria.desktop/contents/splash/        light
   look-and-feel/org.lunaria.desktop.dark/contents/splash/   dark
 
-The look follows the LunariaOS start animation: a pale blue sky (deep navy in
-dark mode) with thin light arcs, a glowing blue orb in the middle that
-carries the Lunaria mark (crescent + four-point star), and a thin progress
-pill under it. Original drawings.
+The look follows the LunariaOS start animation: a soft flat disc, cyan to blue,
+that carries the Lunaria mark (crescent + four-point star), and a thin progress
+pill under it. The sky is the Lunaria wallpaper of the variant, heavily blurred,
+so the desktop that follows has the same colours. It opens from the dark colour
+the login screen closes with (tools/qml/session/Iris.qml). Original drawings.
 
 This script writes Splash.qml and the SVG sources of the pictures
 (tools/splash-src/); tools/render-splash.sh turns them into PNG files.
@@ -17,6 +18,7 @@ Usage: python3 tools/splash.py && tools/render-splash.sh
 """
 import math
 import os
+import re
 
 from lunaria.tokens import PALETTES
 
@@ -36,53 +38,36 @@ def write(path, text):
 
 
 def background(dark):
-    if dark:
-        base = "#02050C"
-        blobs = [(1280, 680, 760, "#0B2C8F", 0.75, 200), (1280, 1750, 1000, "#0A3BD0", 0.45, 200),
-                 (2600, -100, 700, "#0B2C7A", 0.45, 180), (-50, 1500, 700, "#0B2C7A", 0.4, 180),
-                 (1280, 690, 300, "#2F7BFF", 0.25, 140)]
-        line = "#8EC5FF"
-        line_op = (0.28, 0.18, 0.12)
-    else:
-        base = "#EAF4FF"
-        blobs = [(0, 0, 900, "#D3E8FE", 0.9, 180), (2560, 0, 900, "#C4E0FD", 0.95, 180),
-                 (0, 1440, 900, "#BBDAFB", 0.9, 180), (2560, 1440, 900, "#B3D6FB", 0.9, 180),
-                 (1280, 690, 820, "#FFFFFF", 0.9, 200)]
-        line = "#FFFFFF"
-        line_op = (0.95, 0.8, 0.6)
-    body = [f'<rect width="{W}" height="{H}" fill="{base}"/>']
-    for x, y, r, c, op, b in blobs:
-        body.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{op}" filter="url(#b{b})"/>')
-    # thin arcs crossing the screen, as on the LunariaOS start animation
-    body.append(f'<path d="M-100 1010 C 600 860, 1500 760, 2700 330" fill="none" stroke="{line}" stroke-opacity="{line_op[0]}" stroke-width="3" filter="url(#b2)"/>')
-    body.append(f'<path d="M1650 1550 C 1800 1000, 2150 520, 2700 150" fill="none" stroke="{line}" stroke-opacity="{line_op[1]}" stroke-width="2.5" filter="url(#b2)"/>')
-    body.append(f'<path d="M-100 380 C 500 300, 900 330, 1200 420" fill="none" stroke="{line}" stroke-opacity="{line_op[2]}" stroke-width="2" filter="url(#b2)"/>')
-    filters = "".join(f'<filter id="b{b}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{b}"/></filter>'
-                      for b in (2, 140, 180, 200))
+    name = "ArcNight" if dark else "Arc"
+    with open(os.path.join(ROOT, "tools", "wallpaper-src", name + ".svg")) as f:
+        picture = re.sub(r"<\?xml[^>]*\?>\s*", "", f.read()).strip()
+    size = re.match(r'<svg[^>]*?width="(\d+)" height="(\d+)"', picture)
+    k = W / int(size.group(1))
+    # a light in the middle, behind the disc
+    glow = ("#2F6BFF", 0.45) if dark else ("#FFFFFF", 0.75)
+    veil = 0.62 if dark else 0          # the night wallpaper is as bright as the disc
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-            f'<defs>{filters}</defs>\n' + "\n".join(body) + "\n</svg>\n")
+            f'<defs><filter id="melt" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="90"/></filter>'
+            f'<filter id="halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="120"/></filter></defs>\n'
+            # drawn a little larger, so the blur does not fade at the edges
+            f'<g filter="url(#melt)" transform="translate({W / 2} {H / 2}) scale(1.2) translate({-W / 2} {-H / 2})">'
+            f'<g transform="scale({k:.6f})">{picture}</g></g>\n'
+            f'<rect width="{W}" height="{H}" fill="#030812" opacity="{veil}"/>\n'
+            f'<circle cx="{W / 2}" cy="{H / 2 - 40}" r="420" fill="{glow[0]}" opacity="{glow[1]}" filter="url(#halo)"/>\n</svg>\n')
 
 
 def orb(dark):
-    """The blue orb, 640 px with room for its glow."""
-    glow_op = 0.55 if dark else 0.45
+    """The disc, 640 px with room for its glow."""
+    glow_op = 0.6 if dark else 0.4
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
 <defs>
-<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
-<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-<radialGradient id="disc" cx="0.36" cy="0.28" r="0.85">
-<stop offset="0" stop-color="#9BE0FF"/><stop offset="0.35" stop-color="#3FA0FF"/><stop offset="0.75" stop-color="#1F6BFF"/><stop offset="1" stop-color="#1243C9"/></radialGradient>
-<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
-<clipPath id="in"><circle cx="320" cy="320" r="170"/></clipPath>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="44"/></filter>
+<filter id="edge" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<linearGradient id="disc" x1="0.35" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#35C0FF"/><stop offset="0.55" stop-color="#2F86FF"/><stop offset="1" stop-color="#1F5CFF"/></linearGradient>
 </defs>
-<circle cx="320" cy="335" r="185" fill="#1F6BFF" opacity="{glow_op}" filter="url(#glow)"/>
-<circle cx="320" cy="320" r="170" fill="url(#disc)"/>
-<g clip-path="url(#in)">
-<path d="M520 90 L560 90 L200 600 L120 600 Z" fill="url(#beam)" opacity="0.22" filter="url(#soft)"/>
-<path d="M120 360 C 220 300, 380 230, 560 120" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5"/>
-<path d="M250 520 C 300 420, 380 330, 520 230" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
-</g>
-<circle cx="320" cy="320" r="168.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3"/>
+<circle cx="320" cy="338" r="172" fill="#1F6BFF" opacity="{glow_op}" filter="url(#glow)"/>
+<circle cx="320" cy="320" r="168" fill="url(#disc)" filter="url(#edge)"/>
 </svg>
 '''
 
@@ -131,7 +116,8 @@ Rectangle {
     // 1 at 1080p, scales with the screen
     readonly property real u: Math.max(0.5, Math.min(width / 1920, height / 1080))
 
-    color: dark ? "#030812" : "#EAF4FF"
+    // where the login screen ends
+    color: "#05080D"
 
     onStageChanged: {
         if (stage >= 6) {
@@ -145,6 +131,8 @@ Rectangle {
         source: "images/background.jpg"
         fillMode: Image.PreserveAspectCrop
         smooth: true
+        opacity: 0
+        NumberAnimation on opacity { from: 0; to: 1; duration: 1100; easing.type: Easing.OutCubic }
     }
 
     Item {
@@ -158,9 +146,9 @@ Rectangle {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: -30 * root.u
             opacity: 0
-            scale: 0.6
+            scale: 0.4
 
-            // the orb picture is 640 px for a 340 px disc: keep that ratio
+            // the picture is 640 px for a 340 px disc: keep that ratio
             Image {
                 id: orb
                 anchors.centerIn: parent
@@ -213,7 +201,7 @@ Rectangle {
             }
         }
 
-        // thin progress pill under the orb
+        // thin progress pill under the disc
         Rectangle {
             id: track
             width: 180 * root.u
@@ -234,18 +222,18 @@ Rectangle {
         }
     }
 
-    // the orb rises and grows in, then the progress pill fades in
+    // the disc rises and grows in, then the progress pill fades in
     SequentialAnimation {
         running: true
         ParallelAnimation {
             NumberAnimation { target: hero; property: "opacity"; from: 0; to: 1; duration: 700; easing.type: Easing.OutCubic }
-            NumberAnimation { target: hero; property: "scale"; from: 0.6; to: 1; duration: 1100; easing.type: Easing.OutBack; easing.overshoot: 1.6 }
+            NumberAnimation { target: hero; property: "scale"; from: 0.4; to: 1; duration: 1100; easing.type: Easing.OutCubic }
             NumberAnimation { target: hero; property: "anchors.verticalCenterOffset"; from: 30 * root.u; to: -30 * root.u; duration: 1100; easing.type: Easing.OutCubic }
         }
         NumberAnimation { target: track; property: "opacity"; from: 0; to: 1; duration: 500; easing.type: Easing.OutCubic }
     }
 
-    // the desktop is ready: the orb swells and everything fades into it
+    // the desktop is ready: the disc swells and everything fades into it
     ParallelAnimation {
         id: outro
         NumberAnimation { target: hero; property: "scale"; to: 1.35; duration: 600; easing.type: Easing.InCubic }
