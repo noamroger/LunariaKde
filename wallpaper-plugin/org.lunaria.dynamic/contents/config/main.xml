@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="Set" type="String"><label>A name of sets.js</label><default>Arc</default></entry>
+    <entry name="Moment" type="String"><label>auto, day, evening or night</label><default>auto</default></entry>
+    <entry name="Version" type="String"><label>auto (as the colour scheme), light or dark</label><default>auto</default></entry>
+    <entry name="FixedHours" type="Bool"><label>Use Sunrise and Sunset instead of the real sun</label><default>false</default></entry>
+    <entry name="Sunrise" type="Int"><label>Minutes after midnight</label><default>450</default></entry>
+    <entry name="Sunset" type="Int"><label>Minutes after midnight</label><default>1170</default></entry>
+    <entry name="RoundCorners" type="Bool"><label>Black rounded corners on the screen</label><default>false</default></entry>
+    <entry name="CornerRadius" type="Int"><default>18</default></entry>
+  </group>
+</kcfg>

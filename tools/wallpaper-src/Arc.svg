@@ -19,7 +19,7 @@
 <path d="M2650 -100 L2664 -100 L1164 1500 L1150 1500 Z" fill="url(#beam)" opacity="0.33" filter="url(#b8)"/>
 <circle cx="2350" cy="3050" r="2280" fill="none" stroke="#FFFFFF" stroke-width="90" opacity="0.35" filter="url(#b60)"/>
 <circle cx="2350" cy="3050" r="2250" fill="url(#disc)"/>
-<g clip-path="url(#inDisc)"><path d="M3300 600 L3650 600 L1900 2300 L1450 2300 Z" fill="url(#beam)" opacity="0.45" filter="url(#b60)"/><path d="M2600 700 L2700 700 L1100 2300 L980 2300 Z" fill="#FFFFFF" opacity="0.18" filter="url(#b30)"/><circle cx="2350" cy="3050" r="2224" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.35" filter="url(#b8)"/></g>
+<g clip-path="url(#inDisc)" opacity="1"><path d="M3300 600 L3650 600 L1900 2300 L1450 2300 Z" fill="url(#beam)" opacity="0.45" filter="url(#b60)"/><path d="M2600 700 L2700 700 L1100 2300 L980 2300 Z" fill="#FFFFFF" opacity="0.18" filter="url(#b30)"/><circle cx="2350" cy="3050" r="2224" fill="none" stroke="#FFFFFF" stroke-width="10" opacity="0.35" filter="url(#b8)"/></g>
 <circle cx="2350" cy="3050" r="2250" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.95" filter="url(#b2)"/>
 <path d="M -100 1500 C 500 1350, 1100 1500, 1500 1900" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="3" filter="url(#b2)"/>
 </svg>
