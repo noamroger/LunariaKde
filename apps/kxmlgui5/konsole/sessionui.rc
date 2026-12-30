@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<gui name="session" version="1">
+  <ToolBar name="sessionToolbar" noMerge="1" iconText="icononly" hidden="true">
+    <text>Session Toolbar</text>
+    <Spacer/>
+    <Action name="edit_copy"/>
+    <Action name="edit_paste"/>
+    <Action name="edit_find"/>
+    <Action name="hamburger_menu"/>
+  </ToolBar>
+</gui>

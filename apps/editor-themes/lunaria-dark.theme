@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "name": "Lunaria Dark",
+    "revision": 1,
+    "license": "SPDX-License-Identifier: MIT",
+    "copyright": [
+      "Lunaria"
+    ]
+  },
+  "text-styles": {
+    "Normal": {
+      "text-color": "#F2F4F7",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Keyword": {
+      "text-color": "#C4A7FF",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Function": {
+      "text-color": "#7DB4FF",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Variable": {
+      "text-color": "#F2F4F7",
+      "selected-text-color": "#FFFFFF"
+    },
+    "ControlFlow": {
+      "text-color": "#C4A7FF",
+      "selected-text-color": "#FFFFFF",
+      "bold": true
+    },
+    "Operator": {
+      "text-color": "#969CA5",
+      "selected-text-color": "#FFFFFF"
+    },
+    "BuiltIn": {
+      "text-color": "#67D8EF",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Extension": {
+      "text-color": "#7DB4FF",
+      "selected-text-color": "#FFFFFF",
+      "bold": true
+    },
+    "Preprocessor": {
+      "text-color": "#FF8FB3",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Attribute": {
+      "text-color": "#67D8EF",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Char": {
+      "text-color": "#7EE0A8",
+      "selected-text-color": "#FFFFFF"
+    },
+    "SpecialChar": {
+      "text-color": "#FF8FB3",
+      "selected-text-color": "#FFFFFF"
+    },
+    "String": {
+      "text-color": "#7EE0A8",
+      "selected-text-color": "#FFFFFF"
+    },
+    "VerbatimString": {
+      "text-color": "#7EE0A8",
+      "selected-text-color": "#FFFFFF"
+    },
+    "SpecialString": {
+      "text-color": "#FF8FB3",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Import": {
+      "text-color": "#C4A7FF",
+      "selected-text-color": "#FFFFFF"
+    },
+    "DataType": {
+      "text-color": "#67D8EF",
+      "selected-text-color": "#FFFFFF"
+    },
+    "DecVal": {
+      "text-color": "#F5B340",
+      "selected-text-color": "#FFFFFF"
+    },
+    "BaseN": {
+      "text-color": "#F5B340",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Float": {
+      "text-color": "#F5B340",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Constant": {
+      "text-color": "#F5B340",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Comment": {
+      "text-color": "#969CA5",
+      "selected-text-color": "#FFFFFF",
+      "italic": true
+    },
+    "Documentation": {
+      "text-color": "#969CA5",
+      "selected-text-color": "#FFFFFF",
+      "italic": true
+    },
+    "Annotation": {
+      "text-color": "#FF8FB3",
+      "selected-text-color": "#FFFFFF"
+    },
+    "CommentVar": {
+      "text-color": "#67D8EF",
+      "selected-text-color": "#FFFFFF",
+      "italic": true
+    },
+    "RegionMarker": {
+      "text-color": "#F2F4F7",
+      "selected-text-color": "#FFFFFF",
+      "background-color": "#1A293D"
+    },
+    "Information": {
+      "text-color": "#5AA3FF",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Warning": {
+      "text-color": "#F5B340",
+      "selected-text-color": "#FFFFFF"
+    },
+    "Alert": {
+      "text-color": "#F2F4F7",
+      "selected-text-color": "#FFFFFF",
+      "bold": true,
+      "background-color": "#362F22"
+    },
+    "Error": {
+      "text-color": "#F7777B",
+      "selected-text-color": "#FFFFFF",
+      "underline": true
+    },
+    "Others": {
+      "text-color": "#7EE0A8",
+      "selected-text-color": "#FFFFFF"
+    }
+  },
+  "editor-colors": {
+    "BackgroundColor": "#17191D",
+    "CodeFolding": "#1A293D",
+    "BracketMatching": "#1E395C",
+    "CurrentLine": "#1B1E22",
+    "IconBorder": "#17191D",
+    "IndentationLine": "#33383F",
+    "LineNumbers": "#969CA5",
+    "CurrentLineNumber": "#F2F4F7",
+    "MarkBookmark": "#2F8CFF",
+    "MarkBreakpointActive": "#F2555A",
+    "MarkBreakpointReached": "#F5B340",
+    "MarkBreakpointDisabled": "#A68CFA",
+    "MarkExecution": "#33383F",
+    "MarkWarning": "#F5B340",
+    "MarkError": "#F2555A",
+    "ModifiedLines": "#F5B340",
+    "ReplaceHighlight": "#245B44",
+    "SavedLines": "#3DD68C",
+    "SearchHighlight": "#70572B",
+    "TextSelection": "#1A68D6",
+    "Separator": "#17191D",
+    "SpellChecking": "#F2555A",
+    "TabMarker": "#33383F",
+    "TemplateBackground": "#121418",
+    "TemplatePlaceholder": "#1A293D",
+    "TemplateFocusedPlaceholder": "#1E395C",
+    "TemplateReadOnlyPlaceholder": "#362126",
+    "WordWrapMarker": "#33383F"
+  }
+}

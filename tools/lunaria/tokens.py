@@ -91,6 +91,15 @@ SHELL = {
     "visited_text": "#A68CFA", "row": "#1A2733",
 }
 
+# Colours of code in the text editors (KDE's syntax highlighting). Each one is
+# read as text on "view": keep them at 4.5:1 or more.
+SYNTAX = {
+    "light": {"keyword": "#7C3AED", "string": "#1B7A4B", "number": "#A05E00", "function": "#2F66E0",
+              "type": "#0B7285", "special": "#C2255C", "comment": "#5F6874"},
+    "dark": {"keyword": "#C4A7FF", "string": "#7EE0A8", "number": "#F5B340", "function": "#7DB4FF",
+             "type": "#67D8EF", "special": "#FF8FB3", "comment": "#969CA5"},
+}
+
 # ---------------------------------------------------------------- opacity
 PANEL_OPACITY = 0.80     # taskbar glass
 DIALOG_OPACITY = 0.62    # popups, launcher, notifications: lighter glass
