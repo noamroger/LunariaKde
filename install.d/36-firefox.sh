@@ -3,6 +3,7 @@
 # interface, an update of Firefox can break part of the look.
 FIREFOX_THEME=0
 add_flag --firefox FIREFOX_THEME 1 "also theme Firefox (all its profiles)"
+remember FIREFOX_THEME
 
 FIREFOX_PREF='user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true); // Lunaria'
 
@@ -24,11 +25,18 @@ firefox_drop_line() {
   if [ -n "$rest" ]; then printf '%s\n' "$rest" > "$2"; else rm -f "$2"; fi
 }
 
+# installed by a version that did not remember --firefox
+firefox_recall() {
+  local profile
+  while IFS= read -r profile; do
+    if [ -d "$profile/chrome/lunaria" ]; then FIREFOX_THEME=1; fi
+  done < <(firefox_profile_dirs)
+}
+
 firefox_files() {
   local profile file line found=0
-  # an update keeps the theme where it was asked for
+  if [ "$FIREFOX_THEME" = 0 ]; then firefox_remove; return 0; fi
   while IFS= read -r profile; do
-    if [ "$FIREFOX_THEME" = 0 ] && [ ! -d "$profile/chrome/lunaria" ]; then continue; fi
     found=1
     mkdir -p "$profile/chrome"
     rm -rf "$profile/chrome/lunaria"; cp -R "$HERE/firefox" "$profile/chrome/lunaria"
@@ -45,10 +53,8 @@ firefox_files() {
     firefox_drop_line "$FIREFOX_PREF" "$profile/user.js"
     printf '%s\n' "$FIREFOX_PREF" >> "$profile/user.js"
   done < <(firefox_profile_dirs)
-  if [ "$FIREFOX_THEME" = 1 ]; then
-    if [ "$found" = 1 ]; then say "Firefox theme installed: restart Firefox to see it."
-    else warn "No Firefox profile found: start Firefox once, then run install.sh --firefox again."; fi
-  fi
+  if [ "$found" = 1 ]; then say "Firefox theme installed: restart Firefox to see it."
+  else warn "No Firefox profile found: start Firefox once, then run install.sh --firefox again."; fi
 }
 
 firefox_remove() {

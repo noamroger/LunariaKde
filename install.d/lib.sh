@@ -22,6 +22,8 @@ declare -A PKGS=()          # package manager -> packages
 CONFIG_FILES=()             # files and folders of ~/.config to back up
 FLAGS=()                    # "option|variable|value|help"
 OPTIONS=()                  # "option|variable|placeholder|help"
+REMEMBERED=()               # variables kept from one installation to the next
+declare -A DEFAULTS=()      # their values before any option
 
 packages() { local pm="$1"; shift; PKGS[$pm]="${PKGS[$pm]:-} $*"; }
 config_files() { CONFIG_FILES+=("$@"); }
@@ -29,6 +31,9 @@ config_files() { CONFIG_FILES+=("$@"); }
 add_flag() { FLAGS+=("$1|$2|$3|$4"); }
 # add_option --thing VARIABLE DEFAULT PLACEHOLDER "help": the option takes a value
 add_option() { printf -v "$2" '%s' "$3"; OPTIONS+=("$1|$2|$4|$5"); }
+# remember VARIABLE...: an update keeps the value (0 or 1) chosen for these. Each
+# of their options also gets its opposite: --no-gtk and --gtk, --union and --no-union
+remember() { REMEMBERED+=("$@"); }
 
 # parse_option ARG [NEXT]: 1 = unknown; OPTION_SHIFT = arguments used
 parse_option() {
@@ -36,6 +41,13 @@ parse_option() {
   for entry in "${FLAGS[@]}"; do
     IFS='|' read -r opt var value _ <<< "$entry"
     if [ "$1" = "$opt" ]; then printf -v "$var" '%s' "$value"; OPTION_SHIFT=1; return 0; fi
+  done
+  for entry in "${FLAGS[@]}"; do
+    IFS='|' read -r opt var _ _ <<< "$entry"
+    case "$opt" in --no-*) opt="--${opt#--no-}" ;; *) opt="--no-${opt#--}" ;; esac
+    if [ "$1" = "$opt" ] && [ -n "${DEFAULTS[$var]:-}" ]; then
+      printf -v "$var" '%s' "${DEFAULTS[$var]}"; OPTION_SHIFT=1; return 0
+    fi
   done
   for entry in "${OPTIONS[@]}"; do
     IFS='|' read -r opt var value _ <<< "$entry"
@@ -66,6 +78,36 @@ load_modules() {
     # shellcheck disable=SC1090
     . "$f"
     MODULES+=("${name//-/_}")
+  done
+  for name in "${REMEMBERED[@]}"; do DEFAULTS[$name]="${!name}"; done
+}
+
+# ------------------------------------------------------------ choices
+# What the user chose is kept in ~/.config/lunariarc: [Install] has the options
+# of install.sh, [Look] what settings/lunaria-settings.sh changes.
+LUNARIA_RC=lunariarc
+recall_options() {
+  local var value
+  for var in "${REMEMBERED[@]}"; do
+    value="$(kread --file "$LUNARIA_RC" --group Install --key "$var")"
+    case "$value" in 0|1) printf -v "$var" '%s' "$value" ;; esac
+  done
+}
+# kept_options: the options that give the remembered choices, on one line
+kept_options() {
+  local entry opt var value out=""
+  for entry in "${FLAGS[@]}"; do
+    IFS='|' read -r opt var value _ <<< "$entry"
+    if [ -n "${DEFAULTS[$var]:-}" ] && [ "${!var}" = "$value" ]; then out="$out $opt"; fi
+  done
+  printf '%s' "${out# }"
+}
+# save_options: before a module turns one off because this computer lacks something
+save_options() {
+  local var
+  for var in "${REMEMBERED[@]}"; do
+    if [ "${!var}" = "${DEFAULTS[$var]}" ]; then k --file "$LUNARIA_RC" --group Install --key "$var" --delete
+    else k --file "$LUNARIA_RC" --group Install --key "$var" "${!var}"; fi
   done
 }
 # run_hook HOOK: calls <module>_HOOK for every module that defines it

@@ -5,7 +5,8 @@ ICONS_DARK=breeze-dark
 ICONS="$ICONS_LIGHT"
 LUNARIA_ICONS=1
 add_flag --no-icons LUNARIA_ICONS 0 "WhiteSur (or Papirus) icons, not the Lunaria icon set"
-add_option --logo LOGO sparkle NAME "launcher logo: sparkle (default), orbit, crescent, halo, classic, or a .svg/.png file"
+remember LUNARIA_ICONS
+add_option --logo LOGO "" NAME "launcher logo: sparkle (default), orbit, crescent, halo, classic, or a .svg/.png file"
 
 icons_theme_installed() { # icons_theme_installed <folder name>
   [ -d "$DATA/icons/$1" ] || [ -d "/usr/share/icons/$1" ]
@@ -60,8 +61,9 @@ icons_files() {
   fi
   ICONS="$(by_variant "$ICONS_LIGHT" "$ICONS_DARK")"
 
-  # Launcher logo: a built-in name or the user's own file
-  "$HERE/set-logo.sh" "$LOGO" --no-reload || warn "Logo '$LOGO' not found: using the default one."
+  # Launcher logo: a built-in name or the user's own file, or the last choice
+  if [ -z "$LOGO" ]; then LOGO="$(kread --file "$LUNARIA_RC" --group Look --key Logo)"; fi
+  "$HERE/set-logo.sh" "${LOGO:-sparkle}" --no-reload || warn "Logo '$LOGO' not found: using the default one."
   if [ ! -e "$apps/lunaria-start.svg" ] && [ ! -e "$DATA/icons/hicolor/256x256/apps/lunaria-start.png" ]; then
     cp -f "$HERE/icons/lunaria-start.svg" "$apps/"
   fi

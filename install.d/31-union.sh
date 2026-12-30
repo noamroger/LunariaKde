@@ -4,11 +4,17 @@
 # default and Union is only used with --union.
 UNION=0
 add_flag --union UNION 1 "experimental, Plasma 6.8+: Union app style instead of Kvantum"
+remember UNION
 
 # union-styletool comes with Union. It draws nothing: no screen needed.
 _union_tool() { QT_QPA_PLATFORM=offscreen union-styletool "$@" </dev/null >/dev/null 2>&1; }
 
 _union_installed() { [ -f "$DATA/union/styles/lunaria/metadata.json" ]; }
+
+# installed by a version that did not remember --union
+union_recall() {
+  if _union_installed; then UNION=1; fi
+}
 
 union_files() {
   if [ "$UNION" = 0 ]; then return; fi
@@ -34,7 +40,7 @@ union_apply() {
     k --file kdeglobals --group KDE --key widgetStyle Union
     k --file kdeglobals --group KDE --key unionStyle lunaria
   else
-    _union_clear   # installed again without --union: back to Kvantum
+    _union_clear   # --no-union: back to Kvantum
   fi
 }
 
