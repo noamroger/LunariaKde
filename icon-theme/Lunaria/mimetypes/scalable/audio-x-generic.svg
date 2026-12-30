@@ -6,5 +6,5 @@
 <path d="M78 8 V27 Q78 34 85 34 H104 Z" fill="url(#g2)"/>
 <rect x="39" y="54" width="50" height="50" rx="14" fill="url(#g4)"/>
 <rect x="40" y="55" width="48" height="48" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
-<g transform="translate(49.00 64.00) scale(1.2500)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"><circle cx="8.5" cy="17" r="3"/><path d="M11.5 17 V4.5 L18.5 6.5"/><path d="M11.5 9 L18.5 11"/><path d="M18.5 6.5 V11"/></g>
+<path transform="translate(45.00 60.00) scale(0.1484)" fill="#FFFFFF" fill-opacity="1.0" d="M212.92,17.71a7.89,7.89,0,0,0-6.86-1.46l-128,32A8,8,0,0,0,72,56V166.1A36,36,0,1,0,88,196V102.25l112-28V134.1A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.71Z"/>
 </svg>
