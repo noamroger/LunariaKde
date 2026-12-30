@@ -23,7 +23,7 @@ apply() { # apply light|dark
   check $package ksplashrc KSplash Theme
   check KvLunaria Kvantum/kvantum.kvconfig General theme
   # "kvantum-dark" looks for these names
-  for f in KvLunaria KvLunariaFiles; do
+  for f in KvLunaria KvLunariaFiles KvLunariaKirigami; do
     [ -f ~/.config/Kvantum/${f}Dark/${f}Dark.kvconfig ] || { echo "  BAD no ${f}Dark"; bad=$((bad + 1)); }
   done
 }

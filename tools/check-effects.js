@@ -71,7 +71,7 @@ class Session {
             }
         });
         this.effects = strict("effects", {
-            windowAdded: signal(), windowClosed: signal(), windowDataChanged: signal(),
+            windowAdded: signal(), windowClosed: signal(), windowDeleted: signal(), windowDataChanged: signal(),
             stackingOrder: this.windows, hasActiveFullScreenEffect: false, addRepaintFull: () => {}, cursorPos: { x: 100, y: 100 },
             isEffectLoaded: n => loaded.includes(n)
         });
@@ -208,8 +208,16 @@ const scenarios = {
         const w = s.window({ popupWindow: true });
         s.grabs.get(w) && (s.grabs.get(w)[1] = "other");
         s.effects.windowDataChanged.emit(w, 1);
-        expect(s.running.length === 0 && !w.data[5], "taken over by another effect");
+        expect(s.running.every(a => a.from === a.to) && !w.data[5], "taken over by another effect");
         s.take();
+        if (s.speed === 0) { return all; }
+        // ... and leaves pieces on the screen: it is drawn again after both slides
+        let sweeps = 0;
+        s.effects.addRepaintFull = () => { sweeps++; };
+        s.finish();
+        expect(sweeps === 1, "the screen is not drawn again after the slide");
+        s.effects.windowDeleted.emit(w);
+        expect(sweeps === 2, "the screen is not drawn again once the popup is gone");
         return all;
     },
     lunaria_resize(s) {

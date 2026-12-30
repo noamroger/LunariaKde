@@ -48,9 +48,10 @@ function styleOf(window) {
 class LunariaPopupsEffect {
     constructor() {
         effect.configChanged.connect(this.loadConfig.bind(this));
-        effect.animationEnded.connect(window => window.setData(Effect.WindowForceBlurRole, null));
+        effect.animationEnded.connect(this.onEnded.bind(this));
         effects.windowAdded.connect(this.onAdded.bind(this));
         effects.windowClosed.connect(this.onClosed.bind(this));
+        effects.windowDeleted.connect(this.onDeleted.bind(this));
         effects.windowDataChanged.connect(this.onDataChanged.bind(this));
         this.loadConfig();
     }
@@ -77,7 +78,11 @@ class LunariaPopupsEffect {
             return;
         }
         const style = styleOf(window);
-        if (!style || !effect.grab(window, Effect.WindowAddedGrabRole)) {
+        if (!style) {
+            return;
+        }
+        if (!effect.grab(window, Effect.WindowAddedGrabRole)) {
+            this.sweepLater(window);
             return;
         }
         const animations = [{ type: Effect.Opacity, from: 0, to: 1 }];
@@ -102,6 +107,29 @@ class LunariaPopupsEffect {
                                            animations: [{ type: Effect.Opacity, from: 1, to: 0 }] });
     }
 
+    // "Sliding Popups" leaves a strip of the popup in the gap between it and the
+    // floating bar: draw the screen again once the popup is in place, and once
+    // it is gone. The animation from 1 to 1 only waits.
+    sweepLater(window) {
+        window.lunariaSlides = true;
+        window.lunariaSweep = animate({ window: window, duration: animationTime(DURATION.reveal), curve: CURVE,
+                                        animations: [{ type: Effect.Opacity, from: 1, to: 1 }] });
+    }
+
+    onEnded(window) {
+        window.setData(Effect.WindowForceBlurRole, null);
+        if (window.lunariaSweep) {
+            delete window.lunariaSweep;
+            effects.addRepaintFull();
+        }
+    }
+
+    onDeleted(window) {
+        if (window.lunariaSlides) {
+            effects.addRepaintFull();
+        }
+    }
+
     // another effect takes the window over
     onDataChanged(window, role) {
         const name = role == Effect.WindowAddedGrabRole ? "lunariaPopupIn"
@@ -110,6 +138,9 @@ class LunariaPopupsEffect {
             cancel(window[name]);
             delete window[name];
             window.setData(Effect.WindowForceBlurRole, null);
+            if (role == Effect.WindowAddedGrabRole) {
+                this.sweepLater(window);
+            }
         }
     }
 }

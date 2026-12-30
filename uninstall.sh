@@ -14,6 +14,7 @@ for dir in "$CONF"/lunaria-backup-*/; do   # oldest first
   [ -d "$dir" ] || continue
   grep -qsx 'name=lunaria' "$dir/plasmarc" && continue
   grep -qs '^plugin=org\.lunaria\.' "$dir/plasma-org.kde.plasma.desktop-appletsrc" && continue
+  [ -d "$dir/Kvantum/KvLunaria" ] && continue   # made after an install that was interrupted
   BACKUP="${dir%/}"
 done
 
@@ -21,12 +22,15 @@ done
 PINS="$(read_launchers)"
 [ -n "$PINS" ] && printf '%s\n' "$PINS" > "$CONF/lunaria-launchers"
 
-plasma-apply-lookandfeel -a org.kde.breeze.desktop >/dev/null 2>&1 || true
+# without a backup, the bar must not stay full of widgets that are gone
+BREEZE=(-a org.kde.breeze.desktop)
+[ -n "$BACKUP" ] || BREEZE+=(--resetLayout)
+plasma-apply-lookandfeel "${BREEZE[@]}" >/dev/null 2>&1 || true
 
 if [ -n "$BACKUP" ]; then
   echo "Restoring $BACKUP"
   # plasmashell rewrites its config when it quits: stop it during the copy
-  if have kquitapp6; then kquitapp6 plasmashell >/dev/null 2>&1 || true; fi
+  stop_shell
   cp -a "$BACKUP"/. "$CONF/"
   if have kstart; then (kstart plasmashell >/dev/null 2>&1 &) || true; fi
 else
