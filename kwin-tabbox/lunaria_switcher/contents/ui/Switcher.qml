@@ -146,6 +146,8 @@ PlasmaCore.Dialog {
 
     component Glide: NumberAnimation { duration: Theme.durationHover; easing.type: Easing.OutCubic }
 
-    // stock switcher, 6.8: without it a graphics reset would stop KWin
-    onSceneGraphError: () => {}
+    // as the stock switcher of 6.8: without a listener a graphics reset would
+    // stop KWin. Connected here because an onSceneGraphError handler does not
+    // compile on Plasma 6.0, where the signal is not offered to QML.
+    Component.onCompleted: view.sceneGraphError?.connect(() => {})
 }
