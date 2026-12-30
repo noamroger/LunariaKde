@@ -75,3 +75,13 @@ s/color: Qt\\.tint(Kirigami\\.Theme\\.backgroundColor, Qt\\.rgba(1, 1, 1, 0\\.3)
 s/border\\.color: Kirigami\\.Theme\\.highlightColor/border.color: Qt.alpha(Kirigami.Theme.textColor, 0.22)/
 s/radius: Kirigami\\.Units\\.cornerRadius/radius: {RADIUS["plasma_button"]}/
 """)
+
+    # The shortcut button is drawn by the app style, on a light background in
+    # light mode, but takes its text colour from the Plasma theme, made for dark glass.
+    write("shell/contents/configuration/PanelConfiguration.qml.sed", HEAD + """\
+/^        KeySequenceItem {$/a\\
+            SystemPalette { id: appColors }\\
+            Component.onCompleted: Array.from(children).forEach(child => {\\
+                child.Kirigami.Theme.textColor = Qt.binding(() => appColors.buttonText);\\
+            })
+""")
