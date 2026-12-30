@@ -1,6 +1,8 @@
 [Desktop Entry]
 Name=Lunaria Dark
+Name[fr]=Lunaria sombre
 Comment=Lunaria window decoration
+Comment[fr]=Décoration de fenêtres Lunaria
 X-KDE-PluginInfo-Author=Noam
 X-KDE-PluginInfo-Name=LunariaDark
 X-KDE-PluginInfo-Version=3.0

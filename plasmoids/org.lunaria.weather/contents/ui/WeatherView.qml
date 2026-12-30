@@ -189,7 +189,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     spacing: view.gu * 0.4
                     QQC2.Label {
-                        text: view.d ? W.label(view.d.code, view.d.isDay) : ""
+                        text: view.d ? i18n(W.label(view.d.code, view.d.isDay)) : ""
                         color: "white"
                         font.pixelSize: view.gu * 1.05
                     }
@@ -233,11 +233,41 @@ Item {
                     color: "white"
                     font.pixelSize: view.gu * 1.05
                 }
-                QQC2.Button {
+                // Its own colours: Plasma's text is white here, on a button
+                // that is white too in light mode
+                QQC2.AbstractButton {
+                    id: retry
                     Layout.alignment: Qt.AlignHCenter
                     visible: parent.failed
                     text: i18n("Try again")
-                    icon.name: "view-refresh"
+                    hoverEnabled: true
+                    leftPadding: view.gu * 0.8
+                    rightPadding: view.gu
+                    topPadding: view.gu * 0.4
+                    bottomPadding: topPadding
+                    background: Rectangle {
+                        radius: height / 2
+                        color: Qt.rgba(1, 1, 1, 0.92)
+                        border.width: retry.visualFocus ? 2 : 0
+                        border.color: Theme.accent
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: parent.radius
+                            color: Theme.ink
+                            opacity: retry.pressed ? 0.12 : retry.hovered ? 0.06 : 0
+                        }
+                    }
+                    contentItem: RowLayout {
+                        spacing: view.gu * 0.35
+                        Kirigami.Icon {
+                            Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                            Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                            source: "view-refresh"
+                            isMask: true
+                            color: Theme.ink
+                        }
+                        QQC2.Label { text: retry.text; color: Theme.ink }
+                    }
                     onClicked: view.w.refresh()
                 }
             }

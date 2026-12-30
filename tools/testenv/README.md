@@ -20,6 +20,9 @@ the brightness, power profile or phone services is written to
 `/tmp/mock-networkmanager.log` and `/tmp/mock-bluez5.log`. It proves that a
 button calls the right service, not that a real device obeys.
 
+`start NAME --lang fr` runs the session in French (or de, es, it, pt), KDE's own
+texts included.
+
 Behind a proxy with its own certificate: `CA_BUNDLE=/path/ca.crt ./testenv.sh build`.
 
 Before and after:

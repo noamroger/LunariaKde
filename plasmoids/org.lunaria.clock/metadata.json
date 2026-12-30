@@ -3,10 +3,12 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Date and Time",
+        "Description[fr]": "Horloge Lunaria : la date et l’heure dans la barre, et un panneau en verre avec le calendrier et ses évènements, la météo, un minuteur et des horloges mondiales",
         "Description": "Lunaria Clock: date and time in the bar, and a glass panel with the calendar and its events, the weather, a timer and world clocks",
         "Icon": "preferences-system-time",
         "Id": "org.lunaria.clock",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Horloge Lunaria",
         "Name": "Lunaria Clock",
         "Version": "1.0"
     },

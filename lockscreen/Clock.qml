@@ -12,6 +12,7 @@
  *   bold      a huge, heavy time and nothing else (LunariaOS 2026 lock screen)
  */
 import QtQuick
+import "lunaria/words.js" as Words
 
 Item {
     id: clock
@@ -33,29 +34,12 @@ Item {
         onTriggered: clock.now = new Date()
     }
 
-    readonly property var smallWords: ["twelve", "one", "two", "three", "four", "five",
-        "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
-        "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
-    readonly property var tens: ["", "", "twenty", "thirty", "forty", "fifty"]
-
-    function minuteWords(m) {
-        if (m === 0) {
-            return "o'clock";
-        }
-        if (m < 10) {
-            return "oh " + smallWords[m];
-        }
-        if (m < 20) {
-            return smallWords[m];
-        }
-        return tens[Math.floor(m / 10)] + (m % 10 ? "-" + smallWords[m % 10] : "");
-    }
-
     readonly property string hours: Qt.formatTime(now, "HH")
     readonly property string minutes: Qt.formatTime(now, "mm")
     readonly property string time: hours + ":" + minutes
-    readonly property string longDate: now.toLocaleDateString(Qt.locale(), /^(en|C)/.test(Qt.locale().name) ? "dddd, MMMM d" : "dddd d MMMM")
-    readonly property string shortDate: Qt.formatDate(now, "MM/dd")
+    readonly property bool english: /^(en|C)/.test(Qt.locale().name)
+    readonly property string longDate: now.toLocaleDateString(Qt.locale(), english ? "dddd, MMMM d" : "dddd d MMMM")
+    readonly property string shortDate: Qt.formatDate(now, english ? "MM/dd" : "dd/MM")
 
     Column {
         id: column
@@ -105,9 +89,11 @@ Item {
         // the time in words
         Line {
             visible: clock.style === "text"
-            text: clock.smallWords[clock.now.getHours() % 12] + "\n"
-                  + clock.minuteWords(clock.now.getMinutes())
-            font.pixelSize: Math.round(clock.size * 0.62)
+            readonly property var words: Words.time(clock.now, Qt.locale().name)
+            // smaller for the longest French hours ("vingt et une heures")
+            readonly property int letters: Math.max(15, words[0].length, words[1].length)
+            text: words.join("\n")
+            font.pixelSize: Math.round(clock.size * 0.62 * 15 / letters)
             font.weight: Font.DemiBold
         }
         // date below (inverted, text)

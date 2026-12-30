@@ -86,7 +86,8 @@ Row {
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: (row.battery ? row.battery.percent : 0) + "%"
+            readonly property int percent: row.battery ? row.battery.percent : 0
+            text: typeof i18nd === "function" ? i18nd("lunaria", "%1%", percent) : percent + "%"   // no i18nd() at login
             color: row.color
             font.family: row.fontFamily
             font.pixelSize: Math.round(22 * row.unit)

@@ -3,10 +3,12 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Windows and Tasks",
+        "Description[fr]": "Espace invisible qui garde le premier et le dernier élément de la barre des tâches à la même distance de son bord, que la barre flotte ou touche les bords de l’écran",
         "Description": "Invisible spacer that keeps the first and last taskbar items at the same distance from the bar's edge, whether the bar floats or touches the screen edges",
         "Icon": "distribute-horizontal-x",
         "Id": "org.lunaria.edgespacer",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Espace de bord Lunaria",
         "Name": "Lunaria Edge Spacer",
         "Version": "1.0"
     },

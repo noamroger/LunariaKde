@@ -316,7 +316,7 @@ Item {
                 }
                 PlasmaComponents.Label {
                     visible: track.known
-                    text: card.n.percentage + "%"
+                    text: i18n("%1%", card.n.percentage)
                     color: Qt.rgba(1, 1, 1, 0.8)
                     font.features: ({ "tnum": 1 })
                 }

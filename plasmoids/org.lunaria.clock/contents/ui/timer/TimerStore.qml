@@ -72,15 +72,23 @@ Item {
     Timer { id: ticker; onTriggered: if (store.phase === "running") store.tick() }
 
     function finish() {
-        const late = Date.now() - end > 60000;
         phase = "done";
         save();
-        // no i18n() here: a singleton is outside the context of the widgets
-        const length = Format.duration(duration);
-        const body = late ? "Your " + length + " timer ended at "
-                            + Qt.formatTime(new Date(end), Qt.locale().timeFormat(Locale.ShortFormat)) + "."
-                          : "Your " + length + " timer has ended.";
-        if (notification.item) notification.item.send("Time's up", body);
+        announce();
+    }
+    // no i18n() here: a singleton is outside the context of the widgets. They
+    // give the words (TimerWords.qml), maybe after a timer that ended while
+    // Plasma was away: it is announced then.
+    property var words: null
+    property bool announced: true
+    onWordsChanged: if (!announced) announce()
+    function announce() {
+        announced = words !== null;
+        if (!announced || !notification.item) return;
+        const late = Date.now() - end > 60000;
+        const time = Qt.formatTime(new Date(end), Qt.locale().timeFormat(Locale.ShortFormat));
+        notification.item.send(words.title, (late ? words.endedAt : words.ended)
+            .replace("%1", Format.duration(duration)).replace("%2", time));
     }
     // the pill says "0:00" for a minute, or until it is clicked
     Timer {
@@ -91,7 +99,10 @@ Item {
             store.stop();
         }
     }
-    function dismiss() { if (phase === "done" && notification.item) notification.item.dismiss(); }
+    function dismiss() {
+        announced = true;
+        if (phase === "done" && notification.item) notification.item.dismiss();
+    }
     Loader {
         id: notification
         source: "TimerNotification.qml"

@@ -197,7 +197,7 @@ Section {
                 }
                 PlasmaComponents.Label {
                     Layout.fillWidth: true
-                    text: card.data_ ? W.label(card.data_.code, card.data_.isDay) + " · " + W.deg(card.data_.high) + " / " + W.deg(card.data_.low) : ""
+                    text: card.data_ ? i18n(W.label(card.data_.code, card.data_.isDay)) + " · " + W.deg(card.data_.high) + " / " + W.deg(card.data_.low) : ""
                     color: Theme.glassText
                     opacity: 0.7
                     elide: Text.ElideRight

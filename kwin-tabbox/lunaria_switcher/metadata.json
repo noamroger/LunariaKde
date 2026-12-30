@@ -6,6 +6,7 @@
                 "Name": "Noam"
             }
         ],
+        "Description[fr]": "De grandes vignettes sur du verre, à la forme de chaque fenêtre",
         "Description": "Large thumbnails on glass, sized to the shape of each window",
         "Icon": "preferences-system-windows-switcher-thumbnail-grid",
         "Id": "lunaria_switcher",

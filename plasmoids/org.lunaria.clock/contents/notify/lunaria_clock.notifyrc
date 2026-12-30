@@ -1,9 +1,12 @@
 [Global]
 IconName=chronometer
 Name=Lunaria Clock
+Name[fr]=Horloge Lunaria
 
 [Event/timerFinished]
 Name=Timer finished
+Name[fr]=Minuteur terminé
 Comment=The timer of the bar has reached zero
+Comment[fr]=Le minuteur de la barre est arrivé à zéro
 Action=Sound|Popup
 Sound=alarm-clock-elapsed

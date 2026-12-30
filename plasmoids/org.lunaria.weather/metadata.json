@@ -3,10 +3,12 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Environment and Weather",
+        "Description[fr]": "Météo Lunaria : les villes avec leur heure locale, le temps actuel sur un ciel animé, les prévisions par jour et par heure, le lever et le coucher du soleil. Données d’Open-Meteo (gratuit, sans clé)",
         "Description": "Lunaria Weather: cities with their local time, current conditions on a live sky, daily and hourly forecast, sunrise and sunset. Data from Open-Meteo (free, no key)",
         "Icon": "weather-few-clouds",
         "Id": "org.lunaria.weather",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Météo Lunaria",
         "Name": "Lunaria Weather",
         "Version": "1.0"
     },

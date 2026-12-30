@@ -3,11 +3,13 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Window Open/Close Animation",
+        "Description[fr]": "Ouverture et fermeture des fenêtres à la Lunaria : zoom à travers du verre dépoli, glissement et fondu",
         "Description": "Lunaria-style window open and close: zoom through frosted glass, slide and fade",
         "EnabledByDefault": false,
         "Icon": "preferences-system-windows-effect-scale",
         "Id": "lunaria_open",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Ouverture et fermeture des fenêtres Lunaria",
         "Name": "Lunaria window open/close"
     },
     "X-KDE-Ordering": 60,

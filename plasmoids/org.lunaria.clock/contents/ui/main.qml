@@ -31,6 +31,8 @@ PlasmoidItem {
     }
     function removeZone(zone) { conf.timeZones = zones.filter((z) => z !== zone); }
 
+    TimerWords { }
+
     // the pill of the timer opens the clock of its own screen
     property string screenName: ""
     Component.onCompleted: TimerStore.addClock(root)

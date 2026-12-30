@@ -3,7 +3,6 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.kcmutils as KCM
 import org.kde.kirigami as Kirigami
-import "strings.js" as Strings
 
 KCM.SimpleKCM {
     id: page
@@ -12,25 +11,23 @@ KCM.SimpleKCM {
     property alias cfg_listView: list.checked
     property var cfg_hiddenApplications: []
 
-    function tr(text) { return Strings.tr(text, Qt.locale().name); }
-
     Kirigami.FormLayout {
         QQC2.CheckBox {
             id: favorites
-            Kirigami.FormData.label: page.tr("All apps") + ":"
-            text: page.tr("Show favorites")
+            Kirigami.FormData.label: i18n("All apps:")
+            text: i18n("Show favorites")
         }
         QQC2.CheckBox {
             id: recent
-            text: page.tr("Show recently used apps")
+            text: i18n("Show recently used apps")
         }
         QQC2.CheckBox {
             id: list
-            text: page.tr("Show as list")
+            text: i18n("Show as list")
         }
         QQC2.Button {
-            Kirigami.FormData.label: page.tr("Hidden apps") + ":"
-            text: page.tr("Show them again")
+            Kirigami.FormData.label: i18n("Hidden apps:")
+            text: i18n("Show them again")
             icon.name: "view-visible"
             enabled: page.cfg_hiddenApplications.length > 0
             onClicked: page.cfg_hiddenApplications = []

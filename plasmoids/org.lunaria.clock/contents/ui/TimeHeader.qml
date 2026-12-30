@@ -4,8 +4,8 @@ import QtQuick
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasma5support as P5Support
-import "format.js" as Format
 import "lunaria"
+import "lunaria/words.js" as Words
 
 Item {
     id: header
@@ -16,6 +16,12 @@ Item {
     readonly property string date: Qt.locale().toString(clock.now, style === "one"
         ? "ddd " + Qt.locale().dateFormat(Locale.ShortFormat).replace(/[\/. -]*y+[\/. -]*/i, "")
         : Qt.locale().dateFormat(Locale.LongFormat))
+
+    // on two lines in the languages that need more room
+    readonly property string words: {
+        const w = Words.time(clock.now, Qt.locale().name);
+        return w.join(w.join(" ").length > 22 ? "\n" : " ");
+    }
 
     P5Support.DataSource {
         id: reader
@@ -41,7 +47,7 @@ Item {
         PlasmaComponents.Label {
             readonly property string time: header.clock.timeText(header.clock.now)
             width: parent.width
-            text: header.style === "text" ? Format.words(header.clock.now)
+            text: header.style === "text" ? header.words
                 : header.style === "stacked" ? time.replace(/[:.h]/, "\n") : time
             color: Theme.glassText
             font.pixelSize: header.gu * (header.style === "bold" ? 3.6 : header.style === "stacked" ? 2.1

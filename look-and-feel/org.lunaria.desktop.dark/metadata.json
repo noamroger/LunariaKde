@@ -2,7 +2,9 @@
   "KPackageStructure": "Plasma/LookAndFeel",
   "KPlugin": {
     "Id": "org.lunaria.desktop.dark",
+    "Name[fr]": "Lunaria sombre",
     "Name": "Lunaria Dark",
+    "Description[fr]": "Variante sombre de Lunaria",
     "Description": "Dark variant of Lunaria",
     "Authors": [
       {

@@ -6,10 +6,12 @@
                 "Name": "Noam"
             }
         ],
+        "Description[fr]": "Une petite pilule au-dessus de la barre, avec le nom du bureau virtuel que vous rejoignez",
         "Description": "A small pill above the bar that names the virtual desktop you switch to",
         "Icon": "preferences-desktop-virtual",
         "Id": "lunaria_desktop_osd",
         "License": "GPL",
+        "Name[fr]": "Indicateur de bureau Lunaria",
         "Name": "Lunaria Desktop Indicator"
     },
     "X-Plasma-API": "declarativescript"
