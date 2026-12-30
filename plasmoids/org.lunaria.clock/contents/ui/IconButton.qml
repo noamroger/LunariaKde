@@ -21,7 +21,7 @@ Rectangle {
     border.color: filled ? Theme.glassText : Theme.accentHover
     scale: area.pressed ? 0.92 : 1
     activeFocusOnTab: true
-    Behavior on scale { NumberAnimation { duration: Theme.durationPress } }
+    Behavior on scale { NumberAnimation { duration: Theme.durationPress; easing.type: Easing.OutCubic } }
     Behavior on color { ColorAnimation { duration: Theme.durationHover } }
 
     Accessible.role: Accessible.Button

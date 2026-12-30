@@ -47,7 +47,7 @@ Section {
         id: slide
         property int direction: 1
         NumberAnimation { target: shift; property: "x"; from: slide.direction * card.gu * 1.5; to: 0; duration: Theme.durationResize; easing.type: Easing.OutCubic }
-        NumberAnimation { target: days; property: "opacity"; from: 0; to: 1; duration: Theme.durationResize }
+        NumberAnimation { target: days; property: "opacity"; from: 0; to: 1; duration: Theme.durationResize; easing.type: Easing.OutCubic }
     }
     Connections {
         target: card.clock

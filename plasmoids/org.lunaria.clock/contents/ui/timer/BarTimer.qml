@@ -52,8 +52,8 @@ Item {
             running: bar.done
             loops: Animation.Infinite
             onRunningChanged: if (!running) pill.opacity = 1
-            NumberAnimation { to: 0.45; duration: 600; easing.type: Easing.InOutQuad }
-            NumberAnimation { to: 1; duration: 600; easing.type: Easing.InOutQuad }
+            NumberAnimation { to: 0.45; duration: 600; easing.type: Easing.OutCubic }
+            NumberAnimation { to: 1; duration: 600; easing.type: Easing.OutCubic }
         }
     }
 }
