@@ -31,7 +31,7 @@ esac
 line="    property string clockStyle: \"$STYLE\""
 done_any=0
 # the lock screen files, and the shell package copy the screen locker reads
-for f in "$DATA/lunaria-lockscreen/LockScreen.qml" \
+for f in "$DATA/lunaria-shell/contents/lockscreen/LockScreen.qml" \
          "$DATA/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreen.qml"; do
   if [ -f "$f" ] && grep -q '^    property string clockStyle:' "$f"; then
     sed -i "s|^    property string clockStyle:.*|$line|" "$f"
