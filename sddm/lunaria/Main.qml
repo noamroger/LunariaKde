@@ -1,16 +1,14 @@
 /*
  * Lunaria login screen for SDDM (Qt 6, SDDM 0.21+), matching the Lunaria
- * lock screen: a huge clock at the top of the wallpaper, the user (picture
- * and name side by side) above a wide glass password field with an eye
- * button, round buttons in the corners (session and user on the left,
- * restart and shut down on the right).
+ * lock screen: a huge clock at the top of the wallpaper, battery in the
+ * corner, the user (picture and name side by side) above a wide frosted
+ * password field, the user, session and keyboard menu on the left and the
+ * power menu on the right.
  */
 import QtQml
 import QtQuick
-import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Effects
-import QtQuick.Shapes
 import "lunaria"
 
 Rectangle {
@@ -28,6 +26,11 @@ Rectangle {
     width: 1920
     height: 1080
 
+    // SDDM's own words, in the language of the computer; without its library,
+    // the English ones below are used
+    Loader { id: textLoader; source: "Texts.qml" }
+    readonly property var texts: textLoader.item || ({})
+
     Instantiator {
         model: (config.fontFiles || "").split(";").filter(f => f.length > 0)
         delegate: FontLoader {
@@ -41,6 +44,9 @@ Rectangle {
     property string userName: ""
     property string realName: ""
     property string userIcon: ""
+    // the lists as the menu shows them, kept up to date by the delegates
+    property var users: []
+    property var sessions: []
     Repeater {
         model: userModel
         delegate: Item {
@@ -48,7 +54,11 @@ Rectangle {
             required property string name
             required property string realName
             required property string icon
-            Component.onCompleted: update()
+            Component.onCompleted: {
+                root.users[index] = realName || name;
+                root.usersChanged();
+                update();
+            }
             function update() {
                 if (index === root.userIndex) {
                     root.userName = name;
@@ -62,21 +72,14 @@ Rectangle {
             }
         }
     }
-    property string sessionName: ""
     Repeater {
         model: sessionModel
         delegate: Item {
             required property int index
             required property string name
-            Component.onCompleted: update()
-            function update() {
-                if (index === root.sessionIndex) {
-                    root.sessionName = name;
-                }
-            }
-            Connections {
-                target: root
-                function onSessionIndexChanged() { update(); }
+            Component.onCompleted: {
+                root.sessions[index] = name;
+                root.sessionsChanged();
             }
         }
     }
@@ -85,13 +88,15 @@ Rectangle {
         target: sddm
         function onLoginFailed() {
             root.waiting = false;
-            root.message = "Wrong password";
-            password.text = "";
-            shake.restart();
+            root.message = root.texts.loginFailed || "Login failed";
+            password.reject();
             password.forceActiveFocus();
         }
+        function onInformationMessage(message) { root.message = message; }
         function onLoginSucceeded() {
+            watchdog.stop();
             root.message = "";
+            iris.start();
         }
     }
 
@@ -101,20 +106,34 @@ Rectangle {
         onTriggered: root.message = ""
     }
 
+    // If SDDM never answers, the field opens again
+    Timer { id: watchdog; interval: 20000; onTriggered: { root.waiting = false; password.forceActiveFocus(); } }
+
     function login() {
         if (root.waiting) {
             return;
         }
         root.waiting = true;
+        watchdog.restart();
         root.message = "";
         sddm.login(root.userName, password.text, root.sessionIndex);
     }
 
     Image {
+        id: wallpaper
         anchors.fill: parent
         source: config.background || "background.png"
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onPressed: {
+            options.close();
+            power.close();
+            password.forceActiveFocus();
+        }
     }
 
     // soft shade so the text reads on any wallpaper
@@ -145,209 +164,118 @@ Rectangle {
     }
 
     ColumnLayout {
+        id: login
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Math.round(root.height * 0.05)
         spacing: Math.round(22 * root.unit)
 
-        // user: round picture (or initial) and name, side by side
-        Row {
+        UserBadge {
             Layout.alignment: Qt.AlignHCenter
-            spacing: Math.round(16 * root.unit)
-
-            Rectangle {
-                id: avatar
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.round(64 * root.unit)
-                height: width
-                radius: width / 2
-                color: root.accent
-                border.width: Math.max(2, Math.round(3 * root.unit))
-                border.color: "#FFFFFF"
-                Text {
-                    anchors.centerIn: parent
-                    visible: face.status !== Image.Ready
-                    text: (root.realName || root.userName || "?").charAt(0).toUpperCase()
-                    color: "#FFFFFF"
-                    font.family: root.fontFamily
-                    font.pixelSize: Math.round(avatar.width * 0.45)
-                    font.weight: Font.DemiBold
-                }
-                Image {
-                    id: face
-                    anchors.fill: parent
-                    anchors.margins: avatar.border.width
-                    source: root.userIcon
-                    fillMode: Image.PreserveAspectCrop
-                    sourceSize: Qt.size(168, 168)
-                    visible: false
-                }
-                Rectangle {
-                    id: faceMask
-                    anchors.fill: face
-                    radius: width / 2
-                    visible: false
-                    layer.enabled: true
-                }
-                MultiEffect {
-                    anchors.fill: face
-                    source: face
-                    maskEnabled: true
-                    maskSource: faceMask
-                    visible: face.status === Image.Ready
-                }
-            }
-
-            Text {
-                anchors.verticalCenter: parent.verticalCenter
-                text: root.realName || root.userName
-                color: "#FFFFFF"
-                font.family: root.fontFamily
-                font.pixelSize: Math.round(44 * root.unit)
-                font.weight: Font.Medium
-            }
+            unit: root.unit
+            fontFamily: root.fontFamily
+            name: root.realName || root.userName
+            // SDDM's stand-in picture is replaced by the initial
+            picture: root.userIcon.endsWith("/faces/.face.icon") ? "" : root.userIcon
         }
 
-        Item {
+        PasswordField {
+            id: password
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: Math.round(Math.min(root.width * 0.86, 720 * root.unit))
             Layout.preferredHeight: Math.round(64 * root.unit)
-
-            QQC2.TextField {
-                id: password
-                width: parent.width
-                height: parent.height
-                echoMode: reveal.on ? TextInput.Normal : TextInput.Password
-                passwordCharacter: "●"
-                placeholderText: "Password"
-                placeholderTextColor: Qt.rgba(1, 1, 1, 0.6)
-                color: "#FFFFFF"
-                selectionColor: root.accent
-                font.family: root.fontFamily
-                font.pixelSize: Math.round(22 * root.unit)
-                leftPadding: Math.round(30 * root.unit)
-                rightPadding: Math.round(72 * root.unit)
-                verticalAlignment: TextInput.AlignVCenter
-                focus: true
-                enabled: !root.waiting
-                background: Rectangle {
-                    radius: height / 2
-                    gradient: Gradient {
-                        orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.20 : 0.16) }
-                        GradientStop { position: 1; color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.14 : 0.10) }
-                    }
-                    border.width: Math.max(1, Math.round(2 * root.unit))
-                    border.color: Qt.rgba(1, 1, 1, password.activeFocus ? 0.45 : 0.28)
-                }
-                Keys.onReturnPressed: root.login()
-                Keys.onEnterPressed: root.login()
-                Component.onCompleted: forceActiveFocus()
-            }
-
-            // eye: show or hide the password
-            Item {
-                id: reveal
-                property bool on: false
-                anchors.right: parent.right
-                anchors.rightMargin: Math.round(22 * root.unit)
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.round(40 * root.unit)
-                height: width
-                opacity: eyeMouse.pressed ? 0.6 : 1
-                Shape {
-                    anchors.centerIn: parent
-                    width: 24; height: 24
-                    scale: reveal.width / 24
-                    preferredRendererType: Shape.CurveRenderer
-                    ShapePath {
-                        fillColor: "#FFFFFF"
-                        strokeColor: "transparent"
-                        fillRule: ShapePath.OddEvenFill
-                        PathSvg { path: "M12 5.5 C6.8 5.5 3.2 9.4 2 12 C3.2 14.6 6.8 18.5 12 18.5 C17.2 18.5 20.8 14.6 22 12 C20.8 9.4 17.2 5.5 12 5.5 Z M12 8.6 A3.4 3.4 0 1 1 11.99 8.6 Z" }
-                    }
-                    ShapePath {
-                        strokeColor: reveal.on ? "#FFFFFF" : "transparent"
-                        strokeWidth: 2.2
-                        fillColor: "transparent"
-                        capStyle: ShapePath.RoundCap
-                        PathSvg { path: "M4 20 L20 4" }
-                    }
-                }
-                MouseArea {
-                    id: eyeMouse
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: { reveal.on = !reveal.on; password.forceActiveFocus(); }
-                }
-            }
-
-            SequentialAnimation {
-                id: shake
-                NumberAnimation { target: password; property: "x"; to: -10; duration: 50 }
-                NumberAnimation { target: password; property: "x"; to: 10; duration: 80 }
-                NumberAnimation { target: password; property: "x"; to: -6; duration: 70 }
-                NumberAnimation { target: password; property: "x"; to: 0; duration: 60 }
-            }
+            unit: root.unit
+            fontFamily: root.fontFamily
+            picture: wallpaper
+            track: [root.width, root.height, login.y, wallpaper.status]
+            placeholder: root.texts.password || "Password"
+            busy: root.waiting
+            focus: true
+            onAccepted: root.login()
+            Component.onCompleted: forceActiveFocus()
         }
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            Layout.preferredHeight: 20
-            text: root.message || (keyboard.capsLock ? "Caps Lock is on" : "")
+            Layout.preferredHeight: Math.round(20 * root.unit)
+            text: root.message || (keyboard.capsLock ? root.texts.capslockWarning || "Caps Lock is on" : "")
+            textFormat: Text.PlainText
             color: "#FFFFFF"
             opacity: text.length > 0 ? 0.9 : 0
             font.family: root.fontFamily
-            font.pixelSize: 14
-            Behavior on opacity { NumberAnimation { duration: 200 } }
+            font.pixelSize: Math.round(16 * root.unit)
+            Behavior on opacity { NumberAnimation { duration: Theme.durationLeave } }
         }
     }
 
-    // bottom left: session and user
-    Row {
+    // Only a bonus: in a Loader, so that the password never depends on it
+    Loader {
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.margins: Math.round(34 * root.unit)
+        asynchronous: true
+        source: "lunaria/StatusRow.qml"
+        onLoaded: {
+            item.unit = Qt.binding(() => root.unit);
+            item.fontFamily = Qt.binding(() => root.fontFamily);
+        }
+    }
+
+    // who logs in, to which desktop, with which keyboard
+    readonly property string check: "M5 12.5 L10 17 L19 7"
+    readonly property string userGlyph: "M12 11.5 A4 4 0 1 0 11.99 11.5 M4.5 20 C4.5 14 19.5 14 19.5 20"
+    readonly property string screenGlyph: "M3.5 5 H20.5 V16 H3.5 Z M9 20 H15 M12 16 V20"
+    readonly property string keyboardGlyph: "M3 7 H21 V17 H3 Z M7 10.5 H7.01 M10.4 10.5 H10.41 M13.7 10.5 H13.71 M17 10.5 H17.01 M8 14 H16"
+    function choices(names, current, glyph, pick) {
+        return names.length < 2 ? [] : names.map((name, i) => ({
+            text: name, glyph: i === current ? check : glyph, checked: i === current, run: () => pick(i)
+        }));
+    }
+    readonly property var layoutNames: {
+        const names = [];
+        const layouts = keyboard.layouts || [];
+        for (let i = 0; i < layouts.length; i++) {
+            names.push(layouts[i].longName);
+        }
+        return names;
+    }
+
+    CornerMenu {
+        id: options
         anchors.left: parent.left
         anchors.bottom: parent.bottom
-        anchors.margins: 28
-        spacing: 12
-
-        RoundButton {
-            id: sessionButton
-            visible: sessionModel.rowCount() > 1
-            glyph: "M4 5 H20 V15 H4 Z M9 19 H15 M12 15 V19"
-            onClicked: root.sessionIndex = (root.sessionIndex + 1) % sessionModel.rowCount()
-        }
-        RoundButton {
-            visible: userModel.rowCount() > 1
-            glyph: "M12 12 a4 4 0 1 0 0.01 0 M5 20 C5 15.5 19 15.5 19 20"
-            onClicked: root.userIndex = (root.userIndex + 1) % userModel.rowCount()
-        }
-        Text {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: sessionButton.visible
-            text: root.sessionName
-            color: "#FFFFFF"
-            opacity: 0.85
-            font.family: root.fontFamily
-            font.pixelSize: 14
-        }
+        anchors.margins: Math.round(34 * root.unit)
+        unit: root.unit
+        fontFamily: root.fontFamily
+        picture: wallpaper
+        label: root.texts.session || "Session"
+        glyph: "M4 8 H11 M17 8 H20 M14 5.2 A2.8 2.8 0 1 0 14.01 5.2 M4 16 H7 M13 16 H20 M10 13.2 A2.8 2.8 0 1 0 10.01 13.2"
+        entries: root.choices(root.users, root.userIndex, root.userGlyph, i => root.userIndex = i)
+            .concat(root.choices(root.sessions, root.sessionIndex, root.screenGlyph, i => root.sessionIndex = i))
+            .concat(root.choices(root.layoutNames, keyboard.currentLayout, root.keyboardGlyph, i => keyboard.currentLayout = i))
+        onClosed: password.forceActiveFocus()
     }
-
-    // bottom right: restart and shut down
-    Row {
+    CornerMenu {
+        id: power
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.margins: 28
-        spacing: 12
-
-        RoundButton {
-            visible: sddm.canReboot
-            glyph: "M19 12 A7 7 0 1 1 16.5 6.6 M17 3 V7 H13"
-            onClicked: sddm.reboot()
-        }
-        RoundButton {
-            visible: sddm.canPowerOff
-            glyph: "M12 3 V11 M7.5 6.5 A7 7 0 1 0 16.5 6.5"
-            onClicked: sddm.powerOff()
-        }
+        anchors.margins: Math.round(34 * root.unit)
+        alignRight: true
+        unit: root.unit
+        fontFamily: root.fontFamily
+        picture: wallpaper
+        label: root.texts.shutdown || "Shut down"
+        glyph: "M12 3 V11 M7.5 6.5 A7.5 7.5 0 1 0 16.5 6.5"
+        entries: [
+            { on: sddm.canSuspend, text: root.texts.suspend || "Sleep",
+              glyph: "M19.5 14.5 A8 8 0 1 1 10 4.5 A6.3 6.3 0 0 0 19.5 14.5 Z", run: () => sddm.suspend() },
+            { on: sddm.canReboot, text: root.texts.reboot || "Restart",
+              glyph: "M19 12 A7 7 0 1 1 16.5 6.6 M17 3 V7 H13", run: () => sddm.reboot() },
+            { on: sddm.canPowerOff, text: root.texts.shutdown || "Shut down",
+              glyph: "M12 3 V11 M7.5 6.5 A7.5 7.5 0 1 0 16.5 6.5", run: () => sddm.powerOff() }
+        ].filter(e => e.on)
+        onClosed: password.forceActiveFocus()
     }
+
+    Iris { id: iris; anchors.fill: parent }
 }

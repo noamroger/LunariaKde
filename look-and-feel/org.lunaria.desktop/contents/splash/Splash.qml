@@ -16,7 +16,8 @@ Rectangle {
     // 1 at 1080p, scales with the screen
     readonly property real u: Math.max(0.5, Math.min(width / 1920, height / 1080))
 
-    color: dark ? "#030812" : "#EAF4FF"
+    // where the login screen ends
+    color: "#05080D"
 
     onStageChanged: {
         if (stage >= 6) {
@@ -30,6 +31,8 @@ Rectangle {
         source: "images/background.jpg"
         fillMode: Image.PreserveAspectCrop
         smooth: true
+        opacity: 0
+        NumberAnimation on opacity { from: 0; to: 1; duration: 1100; easing.type: Easing.OutCubic }
     }
 
     Item {
@@ -43,9 +46,9 @@ Rectangle {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: -30 * root.u
             opacity: 0
-            scale: 0.6
+            scale: 0.4
 
-            // the orb picture is 640 px for a 340 px disc: keep that ratio
+            // the picture is 640 px for a 340 px disc: keep that ratio
             Image {
                 id: orb
                 anchors.centerIn: parent
@@ -98,7 +101,7 @@ Rectangle {
             }
         }
 
-        // thin progress pill under the orb
+        // thin progress pill under the disc
         Rectangle {
             id: track
             width: 180 * root.u
@@ -119,18 +122,18 @@ Rectangle {
         }
     }
 
-    // the orb rises and grows in, then the progress pill fades in
+    // the disc rises and grows in, then the progress pill fades in
     SequentialAnimation {
         running: true
         ParallelAnimation {
             NumberAnimation { target: hero; property: "opacity"; from: 0; to: 1; duration: 700; easing.type: Easing.OutCubic }
-            NumberAnimation { target: hero; property: "scale"; from: 0.6; to: 1; duration: 1100; easing.type: Easing.OutBack; easing.overshoot: 1.6 }
+            NumberAnimation { target: hero; property: "scale"; from: 0.4; to: 1; duration: 1100; easing.type: Easing.OutCubic }
             NumberAnimation { target: hero; property: "anchors.verticalCenterOffset"; from: 30 * root.u; to: -30 * root.u; duration: 1100; easing.type: Easing.OutCubic }
         }
         NumberAnimation { target: track; property: "opacity"; from: 0; to: 1; duration: 500; easing.type: Easing.OutCubic }
     }
 
-    // the desktop is ready: the orb swells and everything fades into it
+    // the desktop is ready: the disc swells and everything fades into it
     ParallelAnimation {
         id: outro
         NumberAnimation { target: hero; property: "scale"; to: 1.35; duration: 600; easing.type: Easing.InCubic }
