@@ -42,7 +42,7 @@ Status: **Done** (shipped), **New** (added in this release),
 |---|---|---|---|
 | 12 | Light and dark windows, very rounded, soft large shadows | Lunaria / Lunaria Dark color schemes, Aurorae decorations, KvLunaria app style | Done |
 | 13 | Title bar buttons: dash, filled rounded square, cross | Aurorae Lunaria buttons | Done |
-| 14 | You can make out what is behind windows (light translucency, blurred) | Apps 93 % and title bars 97 % opaque with KWin blur behind (Kvantum translucent windows + Aurorae). Video players, image and document viewers, editors and creative apps stay opaque | New |
+| 14 | You can make out what is behind windows (light translucency, blurred) | Apps and title bars 93 % opaque with KWin blur behind (Kvantum translucent windows + Aurorae). Video players, image and document viewers, editors and creative apps stay opaque | New |
 | 15 | Rounded text fields, pill buttons, rounded selections in lists and grids | Plasma style `lineedit` and `viewitem`, Kvantum widgets | New |
 | 16 | Desktop icons with rounded glass selection squares | Plasma style `viewitem` (used by the desktop folder view) | New |
 | 17 | Window open: frosted glass pane that rises and clears; minimize into the taskbar icon | `lunaria_open`, `lunaria_minimize` KWin effects with the glass shader | Done |
@@ -56,7 +56,7 @@ Status: **Done** (shipped), **New** (added in this release),
 |---|---|---|---|
 | 20 | Wallpapers: blue abstract disc, clouds day/night, glass | Original Halo, Halo Night, Clouds, Clouds Night, Glass | Done |
 | 21 | Automatic light / dark switching | Lunaria by day, Lunaria Dark by night (Plasma 6.5+) | Done |
-| 22 | Colorful glossy icons, white rounded cursor, geometric font | Lunaria icon theme (`icon-theme/Lunaria`, original drawings, falls back to WhiteSur), Bibata Modern Ice, DM Sans | Done |
+| 22 | Colorful glossy icons, white rounded cursor, geometric font | Lunaria icon theme (`icon-theme/Lunaria`: original drawings for apps, folders and files, monochrome symbols from Phosphor Icons for toolbars, sidebars, settings and states, Breeze for the rare rest), Bibata Modern Ice, DM Sans | Done |
 | 23 | Notifications stacked in dark glass at the bottom right | Own cards (`org.lunaria.notifications`): actions, reply, progress, counter; Plasma's popups are turned off | Done |
 | 24 | One-key multitasking | `Super` alone opens the Index launcher; the Overview is on `Meta+W` | Changed |
 
@@ -69,7 +69,7 @@ Files, lock screen, terminal, clipboard). Status **New** = added in 1.7.
 |---|---|---|---|
 | 25 | Taskbar: an almost black navy glass, crescent-and-star logo, a short light line, app icons without tiles, a short white bar under the app in use and a dot under the other open apps | Darker `lunaria` Plasma style, `sparkle` logo (default, original drawing), `org.lunaria.separator`, `widgets/tasks.svg` indicators, a faint rounded tile on hover and behind an open popup | New |
 | 26 | Right side: outlined pills for the music, "Do not disturb" and status (wifi, Bluetooth, volume, battery %), a plain "Sat 21 22:57" clock and a ring with the number of notifications | Activity Bar pills (DND and status reworked), clock with a fixed medium font, `org.lunaria.notifications` ring and glass notification center (Do not disturb, Clear all) | New |
-| 27 | Window buttons grouped in one pill (white on light windows, dark grey on dark ones); restore drawn as two overlapping squares | Aurorae: each button draws its part of the pill | New |
+| 27 | Window frame: 4 px translucent rim, 24 px corners, title in the middle; buttons grouped in one pill (white on light windows, dark grey on dark ones); maximize and restore drawn as two overlapping squares | Aurorae: each button draws its part of the pill | New |
 | 28 | Very rounded windows with a light rim; dark mode in near-black with `#17191D` cards | 18 px radius, 2 px rim, new Lunaria Dark palette, Kvantum recoloured | New |
 | 29 | Sidebar selection filled with the blue accent, white text, rounded | KvLunaria item views (`#4781FF`, 7 px radius) | New |
 | 30 | Launcher: selected category pill white with dark text | Index category pills | New |
