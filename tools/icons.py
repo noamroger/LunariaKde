@@ -5,6 +5,10 @@ Original drawings in the spirit of the LunariaOS screenshots: free-form,
 glossy, softly lit objects (no common tile behind them), blue folders,
 white document pages with a coloured emblem.
 
+The monochrome symbols (toolbars, menus, sidebars, settings, states) come from
+tools/lunaria/symbols.py. Settings, devices and applications without a drawing
+of their own share one shape above 31 px: a white tile with a coloured symbol.
+
 Only plain SVG features are used (paths, linear/radial gradients, opacity),
 no filters, masks or text, so Qt's SVG renderer draws them exactly.
 
@@ -16,9 +20,12 @@ Usage: python3 tools/icons.py
 import math
 import os
 import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "icon-theme", "Lunaria")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from lunaria import symbols  # noqa: E402
 
 CONTEXTS = {
     "apps": "Applications",
@@ -26,6 +33,7 @@ CONTEXTS = {
     "mimetypes": "MimeTypes",
     "devices": "Devices",
     "status": "Status",
+    "tiles": "Applications",
 }
 
 ICONS = {}   # (context, name) -> svg text
@@ -79,81 +87,57 @@ def rrect(x, y, w, h, r, fill, extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"{extra}/>'
 
 
-def glyph(paths, cx, cy, size, color, width=2.2, opacity=1.0, fill="none"):
-    """Draws 24x24 stroke glyph paths centred on (cx, cy), `size` px wide."""
-    s = size / 24
-    return (f'<g transform="translate({cx - size / 2:.2f} {cy - size / 2:.2f}) scale({s:.4f})" '
-            f'fill="{fill}" stroke="{color}" stroke-width="{width}" stroke-linecap="round" '
-            f'stroke-linejoin="round" opacity="{opacity}">{paths}</g>')
-
-
 def add(context, name, text, *aliases):
     ICONS[(context, name)] = text
     ALIASES[(context, name)] = list(aliases)
 
 
-# 24x24 line glyphs (used on folders, pages and a few apps)
-GL = {
-    "home": '<path d="M4 11 L12 4 L20 11"/><path d="M6.5 9.5 V19 H17.5 V9.5"/><path d="M10 19 V14 H14 V19"/>',
-    "desktop": '<rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M9 20 H15"/><path d="M12 16 V20"/>',
-    "documents": '<path d="M7 3.5 H14 L18.5 8 V20.5 H7 Z"/><path d="M14 3.5 V8 H18.5"/><path d="M9.5 12.5 H16"/><path d="M9.5 16 H16"/>',
-    "download": '<path d="M12 4 V15"/><path d="M7.5 10.5 L12 15 L16.5 10.5"/><path d="M5 19.5 H19"/>',
-    "music": '<circle cx="8.5" cy="17" r="3"/><path d="M11.5 17 V4.5 L18.5 6.5"/><path d="M11.5 9 L18.5 11"/><path d="M18.5 6.5 V11"/>',
-    "pictures": '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.7"/><path d="M4 17.5 L9.5 12.5 L13.5 16 L16 13.5 L20 17"/>',
-    "videos": '<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9 L15 12 L10 15 Z"/>',
-    "templates": '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
-    "public": '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19 C4 15 6 13.5 9 13.5 C12 13.5 14 15 14.5 19"/><circle cx="16.5" cy="9" r="2.4"/><path d="M15.5 13.6 C18.5 13.4 20.2 15 20.5 18.5"/>',
-    "network": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12 H20.5"/><path d="M12 3.5 C9 7 9 17 12 20.5"/><path d="M12 3.5 C15 7 15 17 12 20.5"/>',
-    "code": '<path d="M8.5 7.5 L4 12 L8.5 16.5"/><path d="M15.5 7.5 L20 12 L15.5 16.5"/><path d="M13.5 5 L10.5 19"/>',
-    "recent": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5 V12 L15 14"/>',
-    "cloud": '<path d="M7 18.5 H17 A4 4 0 0 0 17.5 10.5 A5.5 5.5 0 0 0 7 9.5 A4.5 4.5 0 0 0 7 18.5 Z"/>',
-    "games": '<path d="M7 8 H17 C19.5 8 21 10.5 20.5 14 C20 17.5 17.5 18 16 16 L15 15 H9 L8 16 C6.5 18 4 17.5 3.5 14 C3 10.5 4.5 8 7 8 Z"/><path d="M8 11 V14"/><path d="M6.5 12.5 H9.5"/><path d="M15.5 12 H15.6"/><path d="M17.5 13.5 H17.6"/>',
-    "lines": '<path d="M5 6.5 H19"/><path d="M5 10.5 H19"/><path d="M5 14.5 H19"/><path d="M5 18.5 H13"/>',
-    "play": '<path d="M8.5 6 L18 12 L8.5 18 Z"/>',
-    "note": '<circle cx="8.5" cy="17" r="3.2"/><path d="M11.7 17 V4.5 C14 6 16 6.5 18.5 7"/>',
-    "box": '<path d="M12 3.5 L20 7.5 V16.5 L12 20.5 L4 16.5 V7.5 Z"/><path d="M4 7.5 L12 11.5 L20 7.5"/><path d="M12 11.5 V20.5"/>',
-    "grid": '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5 H20"/><path d="M4 14.8 H20"/><path d="M10 4 V20"/>',
-    "slides": '<rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M12 16.5 V20"/><path d="M8.5 20 H15.5"/><path d="M7.5 12.5 L10.5 9.5 L13 11.5 L16.5 8"/>',
-    "text": '<path d="M5 7 H19"/><path d="M5 11 H19"/><path d="M5 15 H15"/>',
-    "font": '<path d="M4 19 L9.5 5 L15 19"/><path d="M6 14 H13"/><path d="M17.5 19 V12.5"/><circle cx="17.5" cy="15.8" r="2.7"/>',
-    "disc": '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/>',
-    "star": '<path d="M12 4 L14.3 9.2 L20 9.7 L15.7 13.4 L17 19 L12 16 L7 19 L8.3 13.4 L4 9.7 L9.7 9.2 Z"/>',
-    "git": '<circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8 V16"/><path d="M17 11 C17 14 13 14 8.5 16.5"/>',
-}
-
-
 # ------------------------------------------------------------ folders
 FOLDER_COLORS = {
-    # back top, back bottom, front top, front bottom, glyph
-    "blue": ("#3C93FF", "#1C63E0", "#79C3FF", "#2F86FF", "#1D5FD1"),
+    # back top, back bottom, front top, front bottom (blue: measured on the
+    # LunariaOS screenshots)
+    "blue": ("#0179D4", "#0166C2", "#00D0FF", "#0066FF"),
+    "red": ("#D92D3A", "#B3202C", "#FF8A7A", "#F0324B"),
+    "orange": ("#E07A00", "#BF6200", "#FFC163", "#FF7A00"),
+    "yellow": ("#E0A800", "#BD8A00", "#FFE66B", "#FFB800"),
+    "green": ("#1B9A57", "#137A44", "#6BEBA0", "#12B35F"),
+    "cyan": ("#0A93A8", "#077688", "#6CF0F2", "#0AAFC9"),
+    "violet": ("#6D45D9", "#5531B3", "#BFA0FF", "#7A4DF5"),
+    "magenta": ("#C92D84", "#A1206A", "#FF96CC", "#EB3A98"),
+    "brown": ("#8A5A34", "#6E4526", "#DDAE80", "#A86E40"),
+    "grey": ("#6B7787", "#535D6B", "#C3CCD8", "#8290A3"),
+    "black": ("#2B313B", "#1C2028", "#6A7484", "#363D49"),
 }
+
+
+def emblem(name, cx, cy, size, color, opacity=1.0):
+    """A solid glyph (256x256) centred on (cx, cy)."""
+    s = size / 256
+    return (f'<path transform="translate({cx - size / 2:.2f} {cy - size / 2:.2f}) scale({s:.4f})" fill="{color}" '
+            f'fill-opacity="{opacity}" d="{symbols.emblem(name)}"/>')
 
 
 def folder(glyph_name=None, open_=False, color="blue"):
-    bt, bb, ft, fb, gc = FOLDER_COLORS[color]
+    bt, bb, ft, fb = FOLDER_COLORS[color]
     g = G()
     back = g.lin((0, bt), (1, bb))
-    front = g.lin((0, ft), (0.55, "#4FA2FF"), (1, fb))
-    paper = g.lin((0, "#FFFFFF"), (1, "#E3ECF8"))
-    rim = g.lin((0, "#FFFFFF", 0.75), (0.25, "#FFFFFF", 0.0))
-    body = [shadow(g, cy=112, rx=50, ry=6, op=0.30)]
-    body.append(f'<path d="M12 30 Q12 21 21 21 H49 Q53 21 56 24 L61 29 H107 Q116 29 116 38 V98 Q116 106 108 106 H20 Q12 106 12 98 Z" fill="{back}"/>')
-    body.append(rrect(19, 35, 90, 52, 5, paper))
+    front = g.lin((0, ft), (1, fb))
+    rim = g.lin((0, "#FFFFFF", 0.8), (0.12, "#FFFFFF", 0.0))
+    body = [shadow(g, cy=113, rx=52, ry=5, op=0.16)]
+    body.append(f'<path d="M12 27 Q12 17 22 17 H51 Q57 17 60 22 L62 26 Q65 30 70 30 H106 Q116 30 116 40 V80 H12 Z" fill="{back}"/>')
     if open_:
-        body.append(f'<path d="M14 52 Q15 46 21 46 H112 Q119 46 117.5 53 L110 99 Q109 106 102 106 H22 Q15 106 14.5 99 Z" fill="{front}"/>')
-        body.append(f'<path d="M14 52 Q15 46 21 46 H112 Q119 46 117.5 53" fill="none" stroke="{rim}" stroke-width="2"/>')
+        d = "M6 62 Q5 52 15 52 H113 Q123 52 122 62 L117 103 Q116 112 106 112 H22 Q12 112 11 103 Z"
     else:
-        body.append(rrect(10, 45, 108, 61, 9, front))
-        body.append(f'<rect x="11" y="46" width="106" height="59" rx="8" fill="none" stroke="{rim}" stroke-width="2"/>')
-        body.append(f'<path d="M19 105 H109" stroke="#174FB8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>')
+        d = "M12 48 Q12 38 22 38 H106 Q116 38 116 48 V102 Q116 112 106 112 H22 Q12 112 12 102 Z"
+    body.append(f'<path d="{d}" fill="{front}"/>')
+    body.append(f'<path d="{d}" fill="none" stroke="{rim}" stroke-width="2"/>')
     if glyph_name:
-        body.append(glyph(GL[glyph_name], 64, 78.5, 36, "#FFFFFF", width=2.6, opacity=0.35))
-        body.append(glyph(GL[glyph_name], 64, 77, 36, gc, width=2.6, opacity=0.9))
+        body.append(emblem(glyph_name, 64, 76, 46, "#FFFFFF", 0.92))
     return svg(g, "\n".join(body))
 
 
 # ------------------------------------------------------------ document pages
-def page(emblem=None, color="#4781FF", color2=None, lines=False, art=None):
+def page(glyph_name=None, color="#4781FF", color2=None, lines=False, art=None):
     g = G()
     paper = g.lin((0, "#FFFFFF"), (1, "#EDF1F6"))
     fold = g.lin((0, "#E9EEF5"), (1, "#C9D3DF"), x1=0, y1=1, x2=1, y2=0)
@@ -167,13 +151,13 @@ def page(emblem=None, color="#4781FF", color2=None, lines=False, art=None):
             b.append(f'<path d="M36 {y} H{36 + w}" stroke="#AEB8C6" stroke-width="4" stroke-linecap="round"/>')
     if art:
         b.append(art(g))
-    if emblem:
+    if glyph_name:
         c1 = color
         c2 = color2 or color
         fill = g.lin((0, c1), (1, c2))
         b.append(rrect(39, 54, 50, 50, 14, fill))
         b.append(f'<rect x="40" y="55" width="48" height="48" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>')
-        b.append(glyph(GL[emblem], 64, 79, 30, "#FFFFFF", width=2.4))
+        b.append(emblem(glyph_name, 64, 79, 38, "#FFFFFF"))
     return svg(g, "\n".join(b))
 
 
@@ -639,62 +623,99 @@ def computer():
 
 
 
+# ------------------------------------------------------------ common tile
+TILE_COLORS = {
+    "blue": ("#3BA4FF", "#1F5FF0"),
+    "violet": ("#A285FF", "#6B45EE"),
+    "red": ("#FF6F91", "#E4174F"),
+    "orange": ("#FFB13D", "#F5700A"),
+    "green": ("#3EDB90", "#0E9F57"),
+    "slate": ("#66738A", "#2A3342"),
+}
+
+
+def tile(glyph_name, weight, color):
+    c1, c2 = TILE_COLORS[color]
+    g = G()
+    face = g.lin((0, "#FFFFFF"), (1, "#E2EAF5"))
+    rim = g.lin((0, "#FFFFFF"), (1, "#B9C6D8"))
+    ink = g.lin((0, c1), (1, c2))
+    s = 72 / 256
+    return svg(g, "\n".join((
+        shadow(g, cy=118, op=0.18),
+        rrect(12, 12, 104, 104, 28, rim),
+        rrect(13.5, 13.5, 101, 101, 26.5, face),
+        f'<path transform="translate(28 28) scale({s})" fill="{ink}" d="{symbols.path(glyph_name, weight)}"/>')))
+
+
+# ------------------------------------------------------------ message boxes
+def dialog(kind):
+    g = G()
+    c1, c2 = {"information": ("#62BBFF", "#1F63E8"), "question": ("#A892FF", "#6B45EE"),
+              "warning": ("#FFCB57", "#FF9500"), "error": ("#FF7D84", "#E3343A")}[kind]
+    fill = g.lin((0, c1), (1, c2))
+    rim = 'fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"'
+    b = [shadow(g, cy=118, rx=42)]
+    if kind == "warning":
+        b.append(f'<path d="M64 22 L108 98 H20 Z" fill="{fill}" stroke="{fill}" stroke-width="22" stroke-linejoin="round"/>')
+        b.append('<path d="M64 46 V70" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>')
+        b.append('<circle cx="64" cy="90" r="6.5" fill="#FFFFFF"/>')
+        return svg(g, "\n".join(b))
+    b.append(f'<circle cx="64" cy="62" r="52" fill="{fill}"/><circle cx="64" cy="62" r="50.5" {rim}/>')
+    line = 'fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"'
+    if kind == "error":
+        b.append(f'<path d="M46 44 L82 80 M82 44 L46 80" {line}/>')
+    elif kind == "question":
+        b.append(f'<path d="M48 48 A16.5 16.5 0 1 1 68 63 Q64 65 64 72" {line}/>')
+        b.append('<circle cx="64" cy="90" r="6.5" fill="#FFFFFF"/>')
+    else:
+        b.append('<circle cx="64" cy="38" r="7" fill="#FFFFFF"/>')
+        b.append(f'<path d="M64 58 V86" {line}/>')
+    return svg(g, "\n".join(b))
+
+
 # ------------------------------------------------------------ status icons
-# Small monochrome icons (bar, volume / brightness popups). They follow the
-# color scheme like Breeze's: KDE recolours everything drawn with the
-# ColorScheme-Text class.
+# Volume, microphone and brightness (bar and on-screen popups), on the 24x24
+# grid. Filled shapes only, like every symbol (see symbols.symbol).
 def mono(body):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">\n'
-            '<style id="current-color-scheme" type="text/css">.ColorScheme-Text { color:#232629; }</style>\n'
-            f'<g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round">{body}</g>\n</svg>\n')
+    return symbols.symbol(body, box="0 0 24 24")
 
 
-SPEAKER = ('<path d="M3.8 9.3 H6.6 L10.6 5.6 Q11.4 5 11.4 6 V18 Q11.4 19 10.6 18.4 L6.6 14.7 H3.8 '
-           'Q3 14.7 3 13.9 V10.1 Q3 9.3 3.8 9.3 Z" fill="currentColor"/>')
-WAVES = ('<path d="M14.6 9.6 Q15.9 12 14.6 14.4"/>',
-         '<path d="M16.9 7.6 Q19.4 12 16.9 16.4"/>',
-         '<path d="M19.2 5.6 Q22.9 12 19.2 18.4"/>')
+SPEAKER = ('<path d="M3.8 8.6 H6.4 L10.4 5 Q11.6 4 11.6 5.6 V18.4 Q11.6 20 10.4 19 L6.4 15.4 H3.8 '
+           'Q2.4 15.4 2.4 14 V10 Q2.4 8.6 3.8 8.6 Z"/>')
+
+
+def wave(r, cx=9.2, cy=12, spread=35, width=2.1, opacity=1):
+    """A sound wave: a thick arc with round ends."""
+    a, h = math.radians(spread), width / 2
+    x, y = math.cos(a), math.sin(a)
+    o, i = r + h, r - h
+    return (f'<path d="M{cx + o * x:.2f} {cy - o * y:.2f} A{o:.2f} {o:.2f} 0 0 1 {cx + o * x:.2f} {cy + o * y:.2f} '
+            f'A{h} {h} 0 0 1 {cx + i * x:.2f} {cy + i * y:.2f} A{i:.2f} {i:.2f} 0 0 0 {cx + i * x:.2f} {cy - i * y:.2f} '
+            f'A{h} {h} 0 0 1 {cx + o * x:.2f} {cy - o * y:.2f} Z"' + (f' fill-opacity="{opacity}"/>' if opacity != 1 else "/>"))
 
 
 def volume(level):
     """level: 0 (zero), 1 low, 2 medium, 3 high, -1 muted."""
-    b = SPEAKER
     if level < 0:
-        b += '<path d="M15.5 9.5 L20.5 14.5"/><path d="M20.5 9.5 L15.5 14.5"/>'
-    else:
-        for i, w in enumerate(WAVES):
-            if i < level:
-                b += w
-            else:
-                b += w.replace('/>', ' stroke-opacity="0.3"/>')
-    return mono(b)
+        bar = f'<path d="{symbols.round_rect(14, 10.95, 8.6, 2.1, 1.05)}" transform="rotate({{}} 18.3 12)"/>'
+        return mono(SPEAKER + bar.format(45) + bar.format(-45))
+    return mono(SPEAKER + "".join(wave(r, opacity=1 if i < level else 0.3) for i, r in enumerate((5.6, 9.2, 12.8))))
 
 
 def microphone(level):
     """level: 1 low, 2 medium, 3 high, -1 muted."""
-    b = '<rect x="8.6" y="2.8" width="6.8" height="11.4" rx="3.4"/>'
-    if level > 0:
-        h = {1: 3.2, 2: 5.6, 3: 8.4}[level]
-        b += f'<rect x="10.3" y="{12.5 - h:.1f}" width="3.4" height="{h:.1f}" rx="1.7" fill="currentColor" stroke="none"/>'
-    b += '<path d="M5.8 11 Q5.8 17.2 12 17.2 Q18.2 17.2 18.2 11"/><path d="M12 17.2 V20.8"/><path d="M9 20.8 H15"/>'
     if level < 0:
-        b += '<path d="M4.5 3.5 L19.5 20.5"/>'
-    return mono(b)
+        return symbols.symbol(symbols.shape("microphone-slash", "bold"))
+    h = {1: 28, 2: 52, 3: 76}[level]
+    bar = f'<path d="{symbols.round_rect(112, 164 - h, 32, h, 16)}"/>'
+    return symbols.symbol(symbols.shape("microphone", "bold") + bar)
 
 
 def brightness(level):
     """level: 0 off, 1 low, 2 medium, 3 high."""
-    core = '<circle cx="12" cy="12" r="3.8"' + (' fill="currentColor"/>' if level >= 2 else '/>')
-    b = core
-    if level > 0:
-        r1, r2 = 6.6, {1: 7.4, 2: 8.6, 3: 9.9}[level]
-        for i in range(8):
-            a = i * math.pi / 4
-            x1, y1 = 12 + r1 * math.cos(a), 12 + r1 * math.sin(a)
-            x2, y2 = 12 + r2 * math.cos(a), 12 + r2 * math.sin(a)
-            b += f'<path d="M{x1:.2f} {y1:.2f} L{x2:.2f} {y2:.2f}"/>'
-    return mono(b)
+    return symbols.symbol(symbols.shape(*{0: ("sun-dim", "bold"), 1: ("sun-dim", "fill"), 2: ("sun", "fill"),
+                                          3: ("sun", "fill")}[level]))
 
 
 def add_status(name, text, *aliases):
@@ -751,8 +772,7 @@ def build():
         "ksysguard", "gnome-system-monitor", "org.gnome.SystemMonitor", "htop", "btop",
         "io.missioncenter.MissionCenter", "org.xfce.taskmanager", "xfce4-taskmanager")
     add("apps", "accessories-document-viewer", app_docviewer(), "org.kde.okular", "okular", "evince",
-        "org.gnome.Evince", "org.gnome.Papers", "atril", "zathura", "org.pwmt.zathura",
-        "accessories-dictionary")
+        "org.gnome.Evince", "org.gnome.Papers", "atril", "zathura", "org.pwmt.zathura")
     add("apps", "applets-screenshooter", app_screenshot(), "org.kde.spectacle", "spectacle", "gnome-screenshot",
         "org.gnome.Screenshot", "accessories-screenshot", "flameshot", "org.flameshot.Flameshot",
         "screengrab", "ksnip", "xfce4-screenshooter", "org.xfce.screenshooter")
@@ -764,7 +784,7 @@ def build():
         "org.gnome.Snapshot", "webcamoid")
     add("apps", "x-office-address-book", app_contacts(), "org.kde.kaddressbook", "kaddressbook", "org.gnome.Contacts",
         "gnome-contacts", "office-address-book")
-    add("apps", "help-browser", app_help(), "org.kde.khelpcenter", "khelpcenter", "help-contents", "yelp",
+    add("apps", "help-browser", app_help(), "org.kde.khelpcenter", "khelpcenter", "yelp",
         "org.gnome.Yelp")
     add("apps", "hwinfo", app_info(), "org.kde.kinfocenter", "kinfocenter",
         "preferences-system-details", "hardinfo")
@@ -790,7 +810,11 @@ def build():
         ("folder-videos", "videos", ("folder-video", "folder-movies", "folder-blue-videos")),
         ("folder-templates", "templates", ("folder-blue-templates",)),
         ("folder-publicshare", "public", ("folder-public", "folder-blue-public")),
-        ("folder-remote", "network", ("folder-network", "network-workgroup", "folder-html", "folder-www")),
+        ("folder-remote", "share", ("folder-network", "network-workgroup")),
+        ("folder-html", "network", ("folder-www",)),
+        ("folder-mail", "mail", ()),
+        ("folder-print", "print", ()),
+        ("folder-tar", "box", ("folder-temp",)),
         ("folder-development", "code", ("folder-code", "folder-script", "folder-projects")),
         ("folder-recent", "recent", ("document-open-recent-folder",)),
         ("folder-cloud", "cloud", ("folder-onedrive", "folder-dropbox", "folder-nextcloud", "folder-gdrive")),
@@ -799,9 +823,20 @@ def build():
         ("folder-favorites", "star", ("folder-bookmark", "folder-important")),
     ):
         add("places", name, folder(gl), *aliases)
+    for color in FOLDER_COLORS:
+        if color != "blue":
+            add("places", f"folder-{color}", folder(color=color))
     add("places", "folder-open", folder(open_=True), "folder-drag-accept", "folder-visiting", "inode-directory-open")
     add("places", "user-trash", trash(), "trashcan_empty", "user-trash-empty", "emptytrash")
     add("places", "user-trash-full", trash(full=True), "trashcan_full")
+
+    # message boxes
+    for kind in ("information", "question", "warning", "error"):
+        add("status", f"dialog-{kind}", dialog(kind))
+
+    # devices, settings and tools of the system: one shape for all
+    for color, glyph_name, weight, _, _, names in symbols.TABLES["tiles"]:
+        add("tiles", names[0], tile(glyph_name, weight, color), *names[1:])
 
     # devices
     add("devices", "drive-harddisk", drive(), "drive-harddisk-solidstate", "drive-harddisk-system",
@@ -809,11 +844,11 @@ def build():
     add("devices", "drive-removable-media", drive("usb"), "drive-removable-media-usb", "drive-removable-media-usb-pendrive",
         "media-flash", "media-removable")
     add("devices", "computer", computer(), "computer-laptop", "computer-desktop", "video-display",
-        "preferences-desktop-display")
+        "preferences-desktop-display", "preferences-desktop-display-randr")
 
     # status: volume, microphone and brightness (bar and on-screen popups)
     add_status("audio-volume-high", volume(3), "audio-volume-high-danger", "player-volume", "audio-on",
-               "audio-ready", "audio-speakers", "audio-volume-overamplified")
+               "audio-ready", "audio-volume-overamplified")
     add_status("audio-volume-medium", volume(2))
     add_status("audio-volume-low", volume(1), "audio-volume-low-danger")
     add_status("audio-volume-zero", volume(0), "audio-volume-off")
@@ -897,10 +932,42 @@ def build():
         "application-x-bittorrent", "application-x-cue", "application-x-vmdk", "application-x-virtualbox-vdi")
 
 
+def build_symbols():
+    """{name: svg}, {name: [aliases]} for every size; [names] small only."""
+    every, aliases, small = {}, {}, []
+
+    def put(name, text, others):
+        assert name not in every, name
+        every[name] = text
+        aliases[name] = others
+
+    for table in ("actions", "states"):
+        for _, glyph_name, weight, mirrored, semantic, names in symbols.TABLES[table]:
+            put(names[0], symbols.symbol(symbols.shape(glyph_name, weight, mirrored), semantic), names[1:])
+    for name, text, others in symbols.drawn():
+        put(name, text, others)
+    # "-symbolic" is the name GNOME apps, and some of KDE, use for them
+    for name in list(every):
+        both = [name, *aliases[name]]
+        known = set(both)
+        aliases[name] += [f"{n}-symbolic" for n in both if not n.endswith("-symbolic") and f"{n}-symbolic" not in known]
+    for table in ("small", "tiles"):
+        for _, glyph_name, weight, mirrored, semantic, names in symbols.TABLES[table]:
+            names = [n for n in names if not n.endswith("-symbolic")]
+            put(names[0] + "-symbolic", symbols.symbol(symbols.shape(glyph_name, weight, mirrored), semantic),
+                [f"{n}-symbolic" for n in names[1:]])
+            small.extend(names)
+    for kind, glyph_name, semantic in (("information", "info", "highlight"), ("question", "question", "highlight"),
+                                       ("warning", "warning", "neutral"), ("error", "x-circle", "negative")):
+        put(f"dialog-{kind}-symbolic", symbols.symbol(symbols.shape(glyph_name, "fill"), semantic), [])
+        small.append(f"dialog-{kind}")
+    return every, aliases, small
+
+
 INDEX = """[Icon Theme]
 Name=Lunaria
-Comment=Icons for Lunaria: glossy free-form app icons, blue folders, white pages
-Inherits=WhiteSur,Papirus-Light,breeze,hicolor
+Comment=Icons for Lunaria: monochrome symbols, glossy app icons, blue folders, white pages
+Inherits=breeze,hicolor
 Example=folder
 DisplayDepth=32
 FollowsColorScheme=true
@@ -912,36 +979,60 @@ PanelDefault=48
 DialogDefault=32
 
 Directories={dirs}
+ScaledDirectories={scaled}
 """
+
+# The small symbols come first: up to 31 px they win over the coloured drawing
+# of the same name. Scaled screens ask for "22 px at 2x", which needs folders of
+# its own (links), or KDE would look for 44 px and find the coloured drawing.
+SMALL_MAX = 31
+SCALES = (2, 3)
+
+
+def write(folder_name, drawings, aliases, seen):
+    path = os.path.join(OUT, folder_name)
+    os.makedirs(path)
+    links = 0
+    for name, text in sorted(drawings.items()):
+        assert name not in seen, name
+        seen.add(name)
+        with open(os.path.join(path, name + ".svg"), "w") as f:
+            f.write(text)
+        for alias in aliases[name]:
+            assert alias not in seen, alias
+            seen.add(alias)
+            os.symlink(name + ".svg", os.path.join(path, alias + ".svg"))
+            links += 1
+    return links
 
 
 def write_theme():
     shutil.rmtree(OUT, ignore_errors=True)
-    dirs = []
+    every, every_aliases, small = build_symbols()
+    seen = set()
+    links = write("symbols/scalable", every, every_aliases, seen)
+    os.makedirs(os.path.join(OUT, "symbols", "small"))
+    for name in small:
+        os.symlink(f"../scalable/{name}-symbolic.svg", os.path.join(OUT, "symbols", "small", name + ".svg"))
+    for scale in SCALES:
+        os.symlink("small", os.path.join(OUT, "symbols", f"small@{scale}x"))
+    sections = [("symbols/small", 22, 8, SMALL_MAX, 1, "Actions"), ("symbols/scalable", 22, 8, 512, 1, "Actions")]
     for ctx, label in CONTEXTS.items():
-        d = f"{ctx}/scalable"
-        dirs.append(d)
-        os.makedirs(os.path.join(OUT, d), exist_ok=True)
-    text = INDEX.format(dirs=",".join(dirs))
-    for ctx, label in CONTEXTS.items():
-        text += f"\n[{ctx}/scalable]\nSize=64\nMinSize=16\nMaxSize=512\nContext={label}\nType=Scalable\n"
+        drawings = {n: t for (c, n), t in ICONS.items() if c == ctx}
+        links += write(f"{ctx}/scalable", drawings, {n: ALIASES[(ctx, n)] for n in drawings}, seen)
+        sections.append((f"{ctx}/scalable", 64, 16, 512, 1, label))
+    # a small symbol without its large drawing would leave KDE without an icon there
+    assert set(small) <= seen, sorted(set(small) - seen)
+    scaled = [(f"symbols/small@{s}x", 22, 8, SMALL_MAX, s, "Actions") for s in SCALES]
+    text = INDEX.format(dirs=",".join(s[0] for s in sections), scaled=",".join(s[0] for s in scaled))
+    for name, size, low, high, scale, label in sections + scaled:
+        text += f"\n[{name}]\nSize={size}\nMinSize={low}\nMaxSize={high}\n"
+        text += f"Scale={scale}\n" if scale > 1 else ""
+        text += f"Context={label}\nType=Scalable\n"
     with open(os.path.join(OUT, "index.theme"), "w") as f:
         f.write(text)
-    count = links = 0
-    seen = set()
-    for (ctx, name), text in sorted(ICONS.items()):
-        path = os.path.join(OUT, ctx, "scalable", name + ".svg")
-        assert name not in seen, name
-        seen.add(name)
-        with open(path, "w") as f:
-            f.write(text)
-        count += 1
-        for alias in ALIASES[(ctx, name)]:
-            assert alias not in seen, alias
-            seen.add(alias)
-            os.symlink(name + ".svg", os.path.join(OUT, ctx, "scalable", alias + ".svg"))
-            links += 1
-    print(f"Lunaria icons: {count} drawings, {links} aliases -> {os.path.relpath(OUT, ROOT)}")
+    shutil.copy(os.path.join(ROOT, "tools", "icon-src", "LICENSE.phosphor"), os.path.join(OUT, "LICENSE.phosphor"))
+    print(f"Lunaria icons: {len(every)} symbols, {len(ICONS)} drawings, {links} aliases -> {os.path.relpath(OUT, ROOT)}")
 
 
 if __name__ == "__main__":
