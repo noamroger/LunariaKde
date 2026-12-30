@@ -4,6 +4,7 @@
 For each section of a .kvconfig, the middle of the drawing used in the normal,
 focused, pressed and toggled states is rendered with rsvg-convert on the window
 colour, then compared with the text colour of that state (WCAG contrast).
+Without argument, the text colours of the color schemes are checked as well.
 
     tools/check-contrast.py [theme folder ...]     (default: kvantum/*)
 """
@@ -18,8 +19,10 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MINIMUM = 3.0
+MINIMUM = 4.5
 STATES = {"normal": "normal", "focus": "focused", "press": "pressed", "toggle": "toggled"}
+# drawn without any text on them
+TEXTLESS = {"Slider", "SliderCursor", "ScrollbarSlider", "ProgressbarContents"}
 NAMED = {"white": "#ffffff", "black": "#000000"}
 
 
@@ -68,7 +71,7 @@ def check(folder):
     bad = 0
     for section in conf.sections():
         element = conf.get(section, "interior.element", fallback=None)
-        if not element or get(section, "interior") == "false":
+        if not element or section in TEXTLESS or get(section, "interior") == "false":
             continue
         for key, state in STATES.items():
             text = get(section, f"text.{key}.color")
@@ -82,8 +85,28 @@ def check(folder):
     return bad
 
 
+def check_scheme(path):
+    conf = configparser.RawConfigParser(strict=False, delimiters=("=",))
+    conf.optionxform = str
+    conf.read(path, encoding="utf-8")
+    bad = 0
+    for section in conf.sections():
+        if not section.startswith("Colors:"):
+            continue
+        keys = {k: tuple(int(n) for n in v.split(",")) for k, v in conf[section].items()}
+        for back in ("BackgroundNormal", "BackgroundAlternate"):
+            for key, color in keys.items():
+                ratio = contrast(color, keys[back])
+                if key.startswith("Foreground") and ratio < MINIMUM:
+                    bad += 1
+                    print(f"{os.path.basename(path)}: [{section}] {key} on {back}: {ratio:.2f}")
+    return bad
+
+
 if __name__ == "__main__":
     folders = sys.argv[1:] or sorted(glob.glob(f"{ROOT}/kvantum/Kv*/"))
     problems = sum(check(f) for f in folders)
+    if not sys.argv[1:]:
+        problems += sum(check_scheme(f) for f in sorted(glob.glob(f"{ROOT}/color-schemes/*.colors")))
     print("ok" if not problems else f"{problems} unreadable text colours (contrast under {MINIMUM})")
     sys.exit(bool(problems))
