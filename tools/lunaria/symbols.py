@@ -278,7 +278,8 @@ calendar-dot        go-jump-today view-calendar-day
 calendar-check      view-calendar-upcoming-days view-pim-calendar view-calendar-tasks
 calendar-plus       appointment-new resource-calendar-insert
 list-checks         view-pim-tasks view-task checkbox-list
-clock               player-time chronometer view-time-schedule appointment-soon
+clock               player-time view-time-schedule appointment-soon
+timer               chronometer
 phone.fill          call-start call-incoming
 phone-disconnect.fill call-stop
 user                user-identity system-user-list-one

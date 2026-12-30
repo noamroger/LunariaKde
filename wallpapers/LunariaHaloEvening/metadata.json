@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "LunariaHaloEvening",
+    "Name": "Lunaria Halo Evening",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}

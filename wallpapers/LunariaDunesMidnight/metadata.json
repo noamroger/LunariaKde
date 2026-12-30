@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "LunariaDunesMidnight",
+    "Name": "Lunaria Dunes Midnight",
+    "Authors": [
+      {
+        "Name": "Noam"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}
