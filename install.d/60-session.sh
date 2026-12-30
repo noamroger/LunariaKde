@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# From startup to shutdown: loading screen, lock screen and login screen (SDDM).
+# From startup to shutdown: loading, lock, logout and login (SDDM) screens.
 SDDM=1
 SDDM_THEMES=/usr/share/sddm/themes
 SDDM_CONF=/etc/sddm.conf.d/kde_settings.conf
@@ -16,6 +16,9 @@ session_files() {
   case "$CLOCK_STYLE" in bold|classic|inverted|stacked|text|one) ;; *) CLOCK_STYLE=bold ;; esac
   # Plasma 6 reads the lock screen from its shell package
   shell_overlay "$HERE/lockscreen" contents/lockscreen
+  # The logout screen comes with the global theme (contents/logout); newer
+  # versions of Plasma read it from the shell package instead
+  shell_overlay "$HERE/look-and-feel/org.lunaria.desktop/contents/logout" contents/logout
   sed -i "s|^    property string clockStyle:.*|    property string clockStyle: \"$CLOCK_STYLE\"|" \
     "$SHELL_OVERLAY/contents/lockscreen/LockScreen.qml"
 }

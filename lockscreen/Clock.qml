@@ -54,7 +54,7 @@ Item {
     readonly property string hours: Qt.formatTime(now, "HH")
     readonly property string minutes: Qt.formatTime(now, "mm")
     readonly property string time: hours + ":" + minutes
-    readonly property string longDate: Qt.formatDate(now, "dddd, MMMM d")
+    readonly property string longDate: now.toLocaleDateString(Qt.locale(), /^(en|C)/.test(Qt.locale().name) ? "dddd, MMMM d" : "dddd d MMMM")
     readonly property string shortDate: Qt.formatDate(now, "MM/dd")
 
     Column {
