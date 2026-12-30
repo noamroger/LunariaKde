@@ -149,7 +149,7 @@ STATES = {"normal": 0.72, "focused": 1.0, "pressed": 1.0, "toggled": 1.0, "disab
 # ------------------------------------------------------------------ drawings
 def drawings(p):
     s = Svg()
-    fg, edge = p["fg"], p["pill_border"]
+    fg, edge = p["fg"], p["ink"]
     accent, fill, tint = p["accent"], p["accent_fill"], p["tint_op"]
     line_op, field_op = p["hairline_op"], p["field_border_op"]
     light = p["id"] == "LunariaLight"

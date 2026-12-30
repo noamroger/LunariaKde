@@ -32,6 +32,7 @@ PALETTES = {
         "negative_text": "#C9343A", "neutral_text": "#A05E00",
         "positive_text": "#1B7A4B", "visited_text": "#6A48EE",
         "field": "#FFFFFF", "card": "#FFFFFF", "row": "#F6F8FB",
+        "ink": "#000000",              # borders and hover, at the opacities below
         "hairline_op": 0.10, "field_border_op": 0.16,
         "tint_op": 0.20,               # accent behind a selected or checked item
         "hover_op": 0.05,              # "outline" colour behind a hovered item
@@ -59,6 +60,7 @@ PALETTES = {
         "negative_text": "#F7777B", "neutral_text": "#F5B340",
         "positive_text": "#3DD68C", "visited_text": "#A68CFA",
         "field": "#121418", "card": "#17191D", "row": "#1B1E22",
+        "ink": "#FFFFFF",
         "hairline_op": 0.09, "field_border_op": 0.17,
         "tint_op": 0.30,
         "hover_op": 0.07,
