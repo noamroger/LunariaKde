@@ -38,5 +38,5 @@ Limits: under Wayland, KWin has no graphics card and draws without effects
 (no blur, no window animation): check those under X11. No NetworkManager, sound card, or battery, so the
 matching cards need a real PC.
 The clock, the blinking cursor and the blur make small differences.
-The lock screen sometimes shows the light wallpaper in the test window; 1.8.5
-does it too.
+KWin leaves its scripted effects off without a graphics card; start it with
+`KWIN_EFFECTS_FORCE_ANIMATIONS=1` to see them.
