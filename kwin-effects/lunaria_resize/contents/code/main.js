@@ -29,6 +29,21 @@ function isSnapped(rect, window) {
         && touches(rect.x, rect.width, area.x, area.width) && touches(rect.y, rect.height, area.y, area.height);
 }
 
+// room the shadow takes around the window
+function shadowOf(window) {
+    const outside = window.expandedGeometry, frame = window.geometry;
+    return { width: outside.width - frame.width, height: outside.height - frame.height };
+}
+
+// A maximized window has no shadow. KWin draws the old picture, shadow included,
+// as if it had the new shadow: too small when maximizing, too big when
+// restoring. This is the size to start from for the picture to look unchanged.
+function startOf(old, oldShadow, newShadow) {
+    const width = old.width * (old.width + oldShadow.width) / (old.width + newShadow.width);
+    const height = old.height * (old.height + oldShadow.height) / (old.height + newShadow.height);
+    return { x: old.x - (width - old.width) / 2, y: old.y - (height - old.height) / 2, width: width, height: height };
+}
+
 class LunariaResizeEffect {
     constructor() {
         effect.configChanged.connect(this.loadConfig.bind(this));
@@ -104,6 +119,7 @@ class LunariaResizeEffect {
         }
         this.stop(window);
         window.lunariaFrom = copy(window.geometry);
+        window.lunariaShadow = shadowOf(window);
         this.fade(window);
     }
 
@@ -113,7 +129,7 @@ class LunariaResizeEffect {
         }
         const from = window.lunariaFrom;
         delete window.lunariaFrom;
-        this.glide(window, from);
+        this.glide(window, this.reduced ? from : startOf(from, window.lunariaShadow, shadowOf(window)));
     }
 
     // full screen, halves and quarters: only told once it is done
@@ -123,7 +139,7 @@ class LunariaResizeEffect {
         }
         const now = window.geometry;
         const target = window.lunariaTarget;
-        if (target && near(now.width, target.width) && near(now.height, target.height)) {
+        if (target && ["x", "y", "width", "height"].every(side => near(now[side], target[side]))) {
             return;
         }
         if (target) {
@@ -133,8 +149,11 @@ class LunariaResizeEffect {
         if (!this.wants(window) || window.move || window.resize) {
             return;
         }
-        const jump = Math.max(Math.abs(now.width - old.width), Math.abs(now.height - old.height));
-        if (jump < JUMP || !(isSnapped(now, window) || isSnapped(old, window))) {
+        const jump = (...sides) => sides.some(side => Math.abs(now[side] - old[side]) >= JUMP);
+        const from = isSnapped(old, window);
+        const to = isSnapped(now, window);
+        // same size, other place: only from one half of the screen to another
+        if (!(jump("width", "height") && (from || to)) && !(jump("x", "y") && from && to)) {
             return;
         }
         this.stop(window);

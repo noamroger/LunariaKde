@@ -133,6 +133,10 @@ class Session {
         w.setData = (role, value) => { w.data[role] = value; };
         Object.assign(w, props);
         // KWin lets scripts keep notes on a window: the Lunaria ones
+        Object.defineProperty(w, "expandedGeometry", { get: () => {
+            const r = w.geometry, m = r.width === 1600 ? 0 : 40;
+            return { x: r.x - m, y: r.y - m, width: r.width + 2 * m, height: r.height + 2 * m };
+        } });
         const seen = strict("window", w, key => key.startsWith("lunaria") || NEWER_FLAGS.includes(key));
         this.windows.push(seen);
         this.effects.windowAdded.emit(seen);
@@ -216,8 +220,10 @@ const scenarios = {
         s.finish();
         s.resize(w, HALF);
         const half = s.take();
+        s.finish();
         s.resize(w, { ...HALF, x: 800 });
-        s.take(); s.finish();
+        const across = s.take();
+        s.finish();
         s.resize(w, FREE);
         const free = s.take();
         s.finish();
@@ -227,7 +233,7 @@ const scenarios = {
         w.resize = true;
         s.resize(w, { ...HALF, width: 700 });
         expect(s.take().length === 0, "nothing while the user resizes");
-        return [big, back, half, free];
+        return [big, back, half, across, free];
     }
 };
 
