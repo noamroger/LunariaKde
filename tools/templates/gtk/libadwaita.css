@@ -3,12 +3,16 @@
    themselves: change variables here, and few rules.
    The accent comes from KDE (colors.css, written by Plasma). The other colours
    too with GTK before 4.20; newer versions know the mode, and Plasma up to 6.8
-   writes colors.css too late for the apps that are open during a switch. */
+   writes colors.css too late for the apps that are open during a switch.
+   GTK 4 apps without libadwaita read this file too, over the Lunaria theme. So
+   our names start with a_ here, not l_ as in the theme. @l_card and @l_fg only
+   stand in rules that reach both kinds of apps: gtk.py makes them follow
+   libadwaita's variables, or the theme when there are none. */
 
-@define-color l_window @theme_bg_color_breeze;
-@define-color l_view @theme_base_color_breeze;
-@define-color l_card @theme_button_background_normal_breeze;
-@define-color l_fg @theme_fg_color_breeze;
+@define-color a_window @theme_bg_color_breeze;
+@define-color a_view @theme_base_color_breeze;
+@define-color a_card @theme_button_background_normal_breeze;
+@define-color a_fg @theme_fg_color_breeze;
 @media (prefers-color-scheme: light) {
 @@neutrals.light@@}
 @media (prefers-color-scheme: dark) {
@@ -25,36 +29,36 @@
 @define-color success_bg_color @success_color_breeze;
 @define-color success_color @success_color_breeze;
 @define-color warning_bg_color @warning_color_breeze;
-@define-color window_bg_color @l_window;
-@define-color window_fg_color @l_fg;
-@define-color view_bg_color @l_view;
-@define-color view_fg_color @l_fg;
-@define-color headerbar_bg_color @l_window;
-@define-color headerbar_fg_color @l_fg;
-@define-color headerbar_backdrop_color @l_window;
-@define-color headerbar_border_color alpha(@l_fg, 0.10);
-@define-color headerbar_shade_color alpha(@l_fg, 0.08);
-@define-color headerbar_darker_shade_color alpha(@l_fg, 0.12);
-@define-color sidebar_bg_color mix(@l_window, @l_view, 0.5);
-@define-color sidebar_fg_color @l_fg;
-@define-color sidebar_backdrop_color mix(@l_window, @l_view, 0.5);
-@define-color sidebar_shade_color alpha(@l_fg, 0.07);
-@define-color sidebar_border_color alpha(@l_fg, 0.07);
-@define-color secondary_sidebar_bg_color @l_window;
-@define-color secondary_sidebar_fg_color @l_fg;
-@define-color secondary_sidebar_backdrop_color @l_window;
-@define-color secondary_sidebar_shade_color alpha(@l_fg, 0.07);
-@define-color secondary_sidebar_border_color alpha(@l_fg, 0.07);
-@define-color card_bg_color @l_view;
-@define-color card_fg_color @l_fg;
-@define-color card_shade_color alpha(@l_fg, 0.08);
-@define-color dialog_bg_color @l_window;
-@define-color dialog_fg_color @l_fg;
-@define-color popover_bg_color @l_card;
-@define-color popover_fg_color @l_fg;
-@define-color popover_shade_color alpha(@l_fg, 0.08);
-@define-color thumbnail_bg_color @l_view;
-@define-color thumbnail_fg_color @l_fg;
+@define-color window_bg_color @a_window;
+@define-color window_fg_color @a_fg;
+@define-color view_bg_color @a_view;
+@define-color view_fg_color @a_fg;
+@define-color headerbar_bg_color @a_window;
+@define-color headerbar_fg_color @a_fg;
+@define-color headerbar_backdrop_color @a_window;
+@define-color headerbar_border_color alpha(@a_fg, 0.10);
+@define-color headerbar_shade_color alpha(@a_fg, 0.08);
+@define-color headerbar_darker_shade_color alpha(@a_fg, 0.12);
+@define-color sidebar_bg_color mix(@a_window, @a_view, 0.5);
+@define-color sidebar_fg_color @a_fg;
+@define-color sidebar_backdrop_color mix(@a_window, @a_view, 0.5);
+@define-color sidebar_shade_color alpha(@a_fg, 0.07);
+@define-color sidebar_border_color alpha(@a_fg, 0.07);
+@define-color secondary_sidebar_bg_color @a_window;
+@define-color secondary_sidebar_fg_color @a_fg;
+@define-color secondary_sidebar_backdrop_color @a_window;
+@define-color secondary_sidebar_shade_color alpha(@a_fg, 0.07);
+@define-color secondary_sidebar_border_color alpha(@a_fg, 0.07);
+@define-color card_bg_color @a_view;
+@define-color card_fg_color @a_fg;
+@define-color card_shade_color alpha(@a_fg, 0.08);
+@define-color dialog_bg_color @a_window;
+@define-color dialog_fg_color @a_fg;
+@define-color popover_bg_color @a_card;
+@define-color popover_fg_color @a_fg;
+@define-color popover_shade_color alpha(@a_fg, 0.08);
+@define-color thumbnail_bg_color @a_view;
+@define-color thumbnail_fg_color @a_fg;
 
 /* since libadwaita 1.6 */
 :root {
@@ -82,13 +86,13 @@ headerbar .title, windowtitle .title { font-weight: 400; font-size: 12pt; }
 /* title bar buttons in white pills, plain in a sidebar */
 headerbar button.image-button.flat, headerbar menubutton.image-button > button, headerbar button.text-button.flat { border-radius: 999px; }
 .content-pane headerbar button.image-button:not(.suggested-action):not(.destructive-action):not(.opaque):not(.minimize):not(.maximize):not(.close) {
-  background-color: @l_card; box-shadow: inset 0 0 0 1px alpha(@l_fg, 0.07); }
+  background-color: @a_card; box-shadow: inset 0 0 0 1px alpha(@a_fg, 0.07); }
 
 /* settings: each row is its own card */
 list.boxed-list { background: none; box-shadow: none; }
 list.boxed-list > row {
   background-color: @card_bg_color; border: none; border-radius: @@card@@px; margin-bottom: 6px;
-  box-shadow: 0 0 0 1px alpha(@l_fg, 0.05), 0 1px 3px alpha(#000000, 0.05); }
+  box-shadow: 0 0 0 1px alpha(@a_fg, 0.05), 0 1px 3px alpha(#000000, 0.05); }
 list.boxed-list > row:last-child { margin-bottom: 0; }
 list.boxed-list > row.expander row.header { border-radius: @@card@@px; }
 list.boxed-list > row.expander:checked row.header { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }

@@ -36,9 +36,9 @@ def palette(p):
     return "".join(f"@define-color {name}_breeze {p[key].lower()};\n" for name, key in names.items())
 
 
-def neutrals(p):
+def neutrals(p, prefix="l"):
     """The same colours for our own names, for GTK 4 (see libadwaita.css)."""
-    return "".join(f"@define-color l_{name} {p[key].lower()};\n"
+    return "".join(f"@define-color {prefix}_{name} {p[key].lower()};\n"
                    for name, key in (("window", "window"), ("view", "view"), ("card", "button"), ("fg", "fg")))
 
 
@@ -71,7 +71,7 @@ def values(p, assets):
         "buttons3": window_buttons("button.titlebutton", assets),
         "buttons4": window_buttons("windowcontrols > button", assets),
         "shell_bg": SHELL["button"], "shell_fg": SHELL["fg"],
-        **{f"neutrals.{mode}": neutrals(colours) for mode, colours in PALETTES.items()},
+        **{f"neutrals.{mode}": neutrals(colours, "a") for mode, colours in PALETTES.items()},
         **{f"{mode}.{key}": colour for mode, colours in PALETTES.items() for key, colour in colours.items()},
     }
 
@@ -82,6 +82,21 @@ def template(name, p, assets="assets/"):
         text = text.replace(f"@@{key}@@", str(value))
     assert "@@" not in text, f"unknown value in {name}.css"
     return text
+
+
+def for_both(css):
+    """Rules of ~/.config/gtk-4.0/gtk.css for libadwaita and for the other apps.
+    Only libadwaita has the variables: elsewhere the theme's colour is used. The
+    plain declaration comes first for GTK before 4.16, which knows no var()."""
+    def declaration(m):
+        text = m.group(0)
+        if not re.search(r"@l_(card|fg)\b", text):
+            return text
+        both = text.replace("@l_card", "var(--popover-bg-color, @l_card)").replace("@l_fg", "var(--window-fg-color, @l_fg)")
+        return re.sub(r"@l_", "@a_", text) + both
+
+    css = re.sub(r"/\*.*?\*/\n*", "", css, flags=re.S)
+    return re.sub(r"(?<=[{;])[^{};]+;", declaration, css)
 
 
 def stronger(css):
@@ -117,7 +132,7 @@ def generate():
               f"[X-GNOME-Metatheme]\nGtkTheme={folder}\nIconTheme={folder}\n")
 
     p = PALETTES["light"]
-    write("gtk/libadwaita/lunaria.css", note + template("libadwaita", p, "") + "\n" + template("windowcontrols", p, ""))
+    write("gtk/libadwaita/lunaria.css", note + for_both(template("libadwaita", p, "") + "\n" + template("windowcontrols", p, "")))
     for key in THEMES:
         write(f"gtk/colors-{key}.css", palette(PALETTES[key]))
     folders = [f"gtk/themes/{f}/gtk-{v}/assets" for f in THEMES.values() for v in ("3.0", "4.0")] + ["gtk/libadwaita"]

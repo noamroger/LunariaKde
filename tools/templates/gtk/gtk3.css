@@ -86,8 +86,8 @@ messagedialog .dialog-action-area button, .dialog-action-area > button { border:
 messagedialog .dialog-action-area { margin: 0 10px 12px 10px; }
 messagedialog .titlebar { min-height: 12px; background: none; box-shadow: none; }
 .path-bar.linked > button, .path-bar button { border-radius: @@item@@px; border-color: transparent; background-color: transparent; margin: 0 1px; }
-.path-bar.linked > button:checked { background-color: alpha(@l_accent, 0.16); color: @l_accent; }
-.path-bar.linked > button:checked label, .path-bar.linked > button:checked image { color: @l_accent; }
+.path-bar.linked > button:checked { background-color: alpha(@l_accent, 0.16); color: @l_fg; }
+.path-bar.linked > button:checked label, .path-bar.linked > button:checked image { color: @l_fg; }
 filechooser .dialog-action-box { border-top: 1px solid @l_line; }
 filechooser actionbar > revealer > box { background-color: @l_window; }
 placessidebar row { min-height: 32px; }
@@ -95,4 +95,5 @@ placessidebar row { min-height: 32px; }
 /* libhandy */
 list.content { background-color: transparent; border: none; box-shadow: none; }
 list.content > row { background-color: @l_view; border: 1px solid @l_line; border-radius: @@card@@px; margin-bottom: 6px; }
+list.content > row:selected, list.content > row:selected:hover { background-color: @l_accent; border-color: @l_accent; }
 list.content > row:last-child { margin-bottom: 0; }

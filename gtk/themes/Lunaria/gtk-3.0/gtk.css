@@ -466,13 +466,15 @@ messagedialog .dialog-action-area:not(#_) { margin: 0 10px 12px 10px; }
 messagedialog .titlebar:not(#_) { min-height: 12px; background: none; box-shadow: none; }
 .path-bar.linked > button:not(#_),
 .path-bar button:not(#_) { border-radius: 10px; border-color: transparent; background-color: transparent; margin: 0 1px; }
-.path-bar.linked > button:checked:not(#_) { background-color: alpha(@l_accent, 0.16); color: @l_accent; }
+.path-bar.linked > button:checked:not(#_) { background-color: alpha(@l_accent, 0.16); color: @l_fg; }
 .path-bar.linked > button:checked label:not(#_),
-.path-bar.linked > button:checked image:not(#_) { color: @l_accent; }
+.path-bar.linked > button:checked image:not(#_) { color: @l_fg; }
 filechooser .dialog-action-box:not(#_) { border-top: 1px solid @l_line; }
 filechooser actionbar > revealer > box:not(#_) { background-color: @l_window; }
 placessidebar row:not(#_) { min-height: 32px; }
 
 list.content:not(#_) { background-color: transparent; border: none; box-shadow: none; }
 list.content > row:not(#_) { background-color: @l_view; border: 1px solid @l_line; border-radius: 12px; margin-bottom: 6px; }
+list.content > row:selected:not(#_),
+list.content > row:selected:hover:not(#_) { background-color: @l_accent; border-color: @l_accent; }
 list.content > row:last-child:not(#_) { margin-bottom: 0; }
