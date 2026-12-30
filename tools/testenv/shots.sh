@@ -1,5 +1,5 @@
 #!/bin/bash
-# In the container: shots.sh shell|apps|session|all, pictures /w/out/$PFX-<name>.png
+# In the container: shots.sh shell|apps|gtk|session|all, pictures /w/out/$PFX-<name>.png
 O=/w/out/$PFX
 W=${RES%x*}; H=${RES#*x}; bar=$((H - 32))
 xdotool() { DISPLAY=$SCREEN command xdotool "$@"; }
@@ -39,6 +39,14 @@ app_shots() {
   app settings systemsettings kcm_lookandfeel
 }
 
+gtk_shots() {
+  app gtk3 gtk3-widget-factory
+  app gtk4 gtk4-widget-factory
+  app adwaita adwaita-1-demo
+  app gnome-calculator gnome-calculator
+  app gnome-text-editor gnome-text-editor
+}
+
 session_shots() {
   local g l
   g=$(find /usr/lib -name ksmserver-logout-greeter | head -1); ("$g" --windowed >/tmp/logout.log 2>&1 &); sleep 4; s logout; pkill -f ksmserver-logout
@@ -47,6 +55,6 @@ session_shots() {
   pkill -f kscreenlocker_greet; sleep .5
 }
 case "$1" in
-  shell) shell_shots ;; apps) app_shots ;; session) session_shots ;;
-  *) shell_shots; app_shots; session_shots ;;
+  shell) shell_shots ;; apps) app_shots ;; gtk) gtk_shots ;; session) session_shots ;;
+  *) shell_shots; app_shots; gtk_shots; session_shots ;;
 esac

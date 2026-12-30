@@ -1,0 +1,9 @@
+/* Lunaria for Firefox's own pages (settings, add-ons, new tab): KDE's accent. */
+@-moz-document url-prefix("about:") {
+  :root {
+    --color-accent-primary: AccentColor !important;
+    --color-accent-primary-hover: color-mix(in srgb, AccentColor 88%, white) !important;
+    --color-accent-primary-active: color-mix(in srgb, AccentColor 88%, black) !important;
+    --color-accent-primary-selected: AccentColor !important;
+    --focus-outline-color: AccentColor !important; }
+}
