@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "Date and Time",
+        "Description": "Lunaria Clock: date and time in the bar, and a glass panel with the calendar and its events, the weather, a timer and world clocks",
+        "Icon": "preferences-system-time",
+        "Id": "org.lunaria.clock",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria Clock",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.time", "org.kde.plasma.date"]
+}

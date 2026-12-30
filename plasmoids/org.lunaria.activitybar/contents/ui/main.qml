@@ -171,6 +171,15 @@ PlasmoidItem {
                 BarLabel { text: i18n("Do not disturb") }
             }
 
+            // the timer pill comes from the clock widget
+            Loader {
+                id: timerPill
+                source: "../../../org.lunaria.clock/contents/ui/timer/BarTimer.qml"
+                visible: status === Loader.Ready && item.active
+                Layout.preferredHeight: compact.pillHeight
+                Layout.preferredWidth: item ? item.implicitWidth : 0
+            }
+
             Pill {
                 id: statusPill
                 Layout.preferredHeight: compact.pillHeight
