@@ -1,5 +1,6 @@
 // Lunaria Separator: the short light line after the logo in the LunariaOS
-// taskbar (about a third of the bar's height, rounded ends).
+// taskbar (about a third of the bar's height, rounded ends). Next to the task
+// manager, it also arranges the previews of the windows (WindowPreviews.qml).
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
@@ -26,5 +27,7 @@ PlasmoidItem {
             radius: 1
             color: Qt.rgba(1, 1, 1, 0.85)
         }
+        // in a loader: the line stays if a Plasma update breaks it
+        Loader { source: "WindowPreviews.qml" }
     }
 }
