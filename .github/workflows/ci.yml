@@ -45,6 +45,9 @@ jobs:
             node --check "$f"
           done
 
+      - name: KWin effects (every animation, at each speed)
+        run: node tools/check-effects.js
+
       - name: Hours of the dynamic wallpaper
         run: node tools/check-sun.js
 
@@ -66,7 +69,8 @@ jobs:
           done
           for d in kwin-effects/*/; do test -f "$d/metadata.json" && test -f "$d/contents/code/main.js"; done
           for d in plasmoids/*/; do test -f "$d/metadata.json" && test -f "$d/contents/ui/main.qml"; done
-          for d in kwin-effects/*/; do test -f "$d/contents/shaders/lunaria_glass.frag" && test -f "$d/contents/shaders/lunaria_glass_core.frag"; done
+          for d in kwin-effects/*/; do test -f "$d/contents/config/main.xml"; done
+          for d in kwin-effects/lunaria_{open,minimize}; do test -f "$d/contents/shaders/lunaria_glass.frag" && test -f "$d/contents/shaders/lunaria_glass_core.frag"; done
           for n in sparkle orbit crescent halo classic; do test -f "icons/logos/$n.svg"; done
           for d in kvantum/*/; do n="$(basename "$d")"; test -f "$d/$n.kvconfig" && test -f "$d/$n.svg"; done
           test -f desktoptheme/lunaria/metadata.json

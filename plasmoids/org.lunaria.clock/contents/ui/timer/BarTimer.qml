@@ -49,11 +49,11 @@ Item {
             font.features: ({ "tnum": 1 })
         }
         SequentialAnimation on opacity {
-            running: bar.done
+            running: bar.done && !Theme.still
             loops: Animation.Infinite
             onRunningChanged: if (!running) pill.opacity = 1
-            NumberAnimation { to: 0.45; duration: 600; easing.type: Easing.OutCubic }
-            NumberAnimation { to: 1; duration: 600; easing.type: Easing.OutCubic }
+            NumberAnimation { to: 0.45; duration: Theme.durationScene; easing.type: Easing.OutCubic }
+            NumberAnimation { to: 1; duration: Theme.durationScene; easing.type: Easing.OutCubic }
         }
     }
 }
