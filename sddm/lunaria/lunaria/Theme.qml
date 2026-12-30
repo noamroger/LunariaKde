@@ -13,7 +13,7 @@ QtObject {
     readonly property color neutral: "#F5B340"   // warnings
     readonly property color positive: "#3DD68C"   // success
 
-    readonly property int radiusWindow: 18
+    readonly property int radiusWindow: 24
     readonly property int radiusPopup: 18
     readonly property int radiusPanel: 16
     readonly property int radiusTooltip: 14
