@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Noam"
+            }
+        ],
+        "Description": "A small pill above the bar that names the virtual desktop you switch to",
+        "Icon": "preferences-desktop-virtual",
+        "Id": "lunaria_desktop_osd",
+        "License": "GPL",
+        "Name": "Lunaria Desktop Indicator"
+    },
+    "X-Plasma-API": "declarativescript"
+}

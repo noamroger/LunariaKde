@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Noam"
+            }
+        ],
+        "Description": "Large thumbnails on glass, sized to the shape of each window",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "lunaria_switcher",
+        "License": "GPL",
+        "Name": "Lunaria"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

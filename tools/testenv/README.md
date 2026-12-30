@@ -50,3 +50,7 @@ real devices need a real PC.
 The clock, the blinking cursor and the blur make small differences.
 KWin leaves its scripted effects off without a graphics card; start it with
 `KWIN_EFFECTS_FORCE_ANIMATIONS=1` to see them.
+
+Alt+Tab with `xdotool`: leave about 80 ms between the two keys (`keydown alt`,
+`keydown Tab`, `keyup Tab`). Pressed at once, KWin often switches the window
+without showing any switcher, KDE's own included.
