@@ -37,7 +37,6 @@ fonts_apply() {
   k --file kdeglobals --group General --key menuFont             "$(font_value "$UI_FONT" 10 400)"
   k --file kdeglobals --group General --key toolBarFont          "$(font_value "$UI_FONT" 10 400)"
   k --file kdeglobals --group General --key smallestReadableFont "$(font_value "$UI_FONT" 8 400)"
-  k --file kdeglobals --group WM      --key activeFont           "$(font_value "$UI_FONT" 10 600)"
   if has_font "JetBrains Mono"; then
     k --file kdeglobals --group General --key fixed "$(font_value "JetBrains Mono" 10 400)"
   fi

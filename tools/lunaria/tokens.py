@@ -19,12 +19,14 @@ PALETTES = {
         "link": "#3F78F2", "visited": "#7B5CF5",
         "negative": "#E5484D", "neutral": "#F5A524", "positive": "#30A46C",
         "sel_bg": "#4781FF", "sel_fg": "#FFFFFF",
-        "title_bg": "#F5F8FB", "title_border": "#FFFFFF", "title_border_op": 0.95,
-        "rim": 2, "outline": "#000000", "outline_op": 0.07,
-        "shadow": 0.16, "shadow_inactive": 0.09,
-        "glyph": "#111318", "glyph_inactive": "#9AA1AB",
-        "pill": "#FFFFFF", "pill_border": "#000000", "pill_border_op": 0.05,
+        "title_bg": "#F5F8FB", "outline": "#000000", "outline_op": 0.07,
+        "glyph": "#111318",
+        "pill": "#FFFFFF",
         "btn_hover": "#E8EDF4",
+        # window frame: rim, title, pill of buttons
+        "frame_rim": "#FFFFFF", "frame_rim_op": 0.80, "shadow_set": "light",
+        "title_fg": "#1C1C1C", "title_fg_inactive": "#5C626B",
+        "glyph_unfocused": "#5C626B", "pill_shadow": 0.075,
     },
     # LunariaOS dark mode: near-black neutral windows, #17191D cards
     "dark": {
@@ -37,12 +39,13 @@ PALETTES = {
         "link": "#5AA3FF", "visited": "#A68CFA",
         "negative": "#F2555A", "neutral": "#F5B340", "positive": "#3DD68C",
         "sel_bg": "#2F8CFF", "sel_fg": "#FFFFFF",
-        "title_bg": "#0C0E11", "title_border": "#C9D3E0", "title_border_op": 0.30,
-        "rim": 2, "outline": "#000000", "outline_op": 0.5,
-        "shadow": 0.45, "shadow_inactive": 0.25,
-        "glyph": "#F2F4F7", "glyph_inactive": "#6B7480",
-        "pill": "#1D2025", "pill_border": "#FFFFFF", "pill_border_op": 0.04,
+        "title_bg": "#0C0E11", "outline": "#000000", "outline_op": 0.5,
+        "glyph": "#F2F4F7",
+        "pill": "#1D2025",
         "btn_hover": "#2C3037",
+        "frame_rim": "#1C1E22", "frame_rim_op": 0.87, "shadow_set": "dark",
+        "title_fg": "#FFFFFF", "title_fg_inactive": "#A3A9B2",
+        "glyph_unfocused": "#A3A9B2", "pill_shadow": 0,
     },
 }
 
@@ -75,7 +78,7 @@ WINDOW_OPACITY = 0.93
 
 # ---------------------------------------------------------------- radii (px)
 RADIUS = {
-    "window": 18,        # window frame
+    "window": 24,        # window frame, outside of the rim (20 inside)
     "popup": 18,         # popups of the bar (Plasma dialogs)
     "panel": 16,         # the bar itself
     "tooltip": 14,
@@ -87,7 +90,17 @@ RADIUS = {
 # ---------------------------------------------------------------- spacing (px)
 SPACING = {
     "popup_rim": 7,      # glass visible around the card of a popup
-    "shadow": 28,        # width of the window shadow
+    "window_shadow": 40,  # room for the shadow around a window
+}
+
+# ---------------------------------------------------------------- window frame
+WINDOW_RIM = 4           # translucent edge around a window (px)
+# Layers that add up: (darkness at the edge, width in px, falloff). The narrow
+# one is the shadow of the LunariaOS screenshots, the wide one lifts the window
+# in use above the others.
+WINDOW_SHADOW = {
+    "light": {"active": [(0.070, 16, 1), (0.075, 40, 2)], "inactive": [(0.070, 16, 1)]},
+    "dark": {"active": [(0.12, 16, 1), (0.20, 40, 2)], "inactive": [(0.12, 16, 1)]},
 }
 
 # ---------------------------------------------------------------- motion (ms)

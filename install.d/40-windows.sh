@@ -13,12 +13,15 @@ windows_apply() {
   # monochrome buttons on the right (minimize, maximize, close)
   k --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
   k --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__$(by_variant Lunaria LunariaDark)"
-  k --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft ""
+  # the spacer (_) on the left balances the buttons on the right: it centres the title
+  k --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft "_"
   k --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX"
-  # Normal, not None: Aurorae only draws the bottom of the frame (round corners and
-  # light rim) when windows have a border. Maximized windows have none either way.
-  k --file kwinrc --group org.kde.kdecoration2 --key BorderSize Normal
+  # VeryLarge: the only size with borders of 8 px and 12 px at the bottom, which keep the
+  # square corners of the content inside the round rim. Maximized windows have no border.
+  k --file kwinrc --group org.kde.kdecoration2 --key BorderSize VeryLarge
   k --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false
+  # titles as in LunariaOS: larger than the text of the apps, and not bold
+  k --file kdeglobals --group WM --key activeFont "$(font_value "$UI_FONT" 12 400)"
   has_lib 'plugins/org.kde.kdecoration*/*aurorae' || warn "The Aurorae decoration engine is missing: windows keep Breeze buttons. Install the 'aurorae' / 'kwin-style-aurorae' package."
 }
 
