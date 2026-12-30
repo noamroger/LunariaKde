@@ -9,6 +9,7 @@ Item {
     readonly property string label: status.activeConnections
     readonly property bool connected: status.activeConnections !== "" && !icon.connecting
         && status.connectivity !== 1   // NetworkManager: no connection at all
+        && !/unavailable|disconnected|-available/.test(iconName)
 
     readonly property bool wifiAvailable: devices.wirelessDeviceAvailable
     readonly property bool airplane: PlasmaNM.Configuration.airplaneModeEnabled

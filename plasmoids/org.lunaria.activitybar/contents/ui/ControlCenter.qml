@@ -116,13 +116,15 @@ GlassCard {
             ToggleTile {
                 id: powerTile
                 Layout.columnSpan: tiles.wideTile === powerTile ? 2 : 1
-                visible: !!card.power && card.power.available
-                icon: card.power ? card.power.icon(card.power.profile) : ""
-                title: i18n("Power mode")
-                detail: card.power ? card.power.title(card.power.profile) : ""
-                on: !!card.power && card.power.profile !== "balanced"
-                hasPage: true
-                onToggled: card.power.nextProfile()
+                visible: !!card.power
+                // a computer without power profiles still has "keep awake"
+                readonly property bool profiles: !!card.power && card.power.available
+                icon: profiles ? card.power.icon(card.power.profile) : "system-suspend-inhibited-symbolic"
+                title: profiles ? i18n("Power mode") : i18n("Keep awake")
+                detail: profiles ? card.power.title(card.power.profile) : on ? i18n("On") : i18n("Off")
+                on: !!card.power && (profiles ? card.power.profile !== "balanced" : card.power.awake)
+                hasPage: profiles
+                onToggled: { if (profiles) card.power.nextProfile(); else card.power.setAwake(!on); }
                 onOpened: card.go("power")
             }
         }

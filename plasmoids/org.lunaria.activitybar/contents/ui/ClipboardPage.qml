@@ -31,8 +31,9 @@ Page {
             icon: image ? "image-x-generic-symbolic" : ""
             selected: index === 0
             onClicked: {
+                const owner = page;   // moving the entry destroys this row
                 history.moveToTop(model.uuid);
-                page.closeRequested();
+                owner.closeRequested();
             }
             IconButton {
                 icon: "edit-delete-symbolic"
