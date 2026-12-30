@@ -2,7 +2,7 @@
 ColorScheme=LunariaLight
 
 [kdeglobals][KDE]
-widgetStyle=Breeze
+widgetStyle=kvantum
 
 [kdeglobals][Icons]
 Theme=Lunaria
