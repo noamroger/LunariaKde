@@ -2,7 +2,7 @@
 ColorScheme=@SCHEME@
 
 [kdeglobals][KDE]
-widgetStyle=Breeze
+widgetStyle=@STYLE@
 
 [kdeglobals][Icons]
 Theme=@ICONS@
