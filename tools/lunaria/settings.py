@@ -15,7 +15,9 @@ def shades(p, name):
                 (p["link"], "read", p["button"])]
     # text must be read on the surface that is the closest to it
     text = (p["accent_text"], "read", p["alt"] if name == "light" else p["button"])
-    out = [(p["accent"], "accent"), (p["accent_fill"], "read", "#FFFFFF"), text,
+    # behind white words, or the slightly grey ones of the dark version
+    fill = (p["accent_fill"], "read", "#FFFFFF" if name == "light" else p["fg"])
+    out = [(p["accent"], "accent"), fill, text,
            (mix(p["button"], p["accent"], p["tint_op"]), "mix", p["button"], p["tint_op"])]
     if p["hover"] != p["accent_text"]:
         out.append((p["hover"], "lighter", 0.2))

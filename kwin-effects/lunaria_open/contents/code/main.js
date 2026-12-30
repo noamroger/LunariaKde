@@ -80,6 +80,9 @@ class LunariaOpenEffect {
     cleanup(window) {
         window.setData(Effect.WindowForceBackgroundContrastRole, null);
         window.setData(Effect.WindowForceBlurRole, null);
+        // a window that changes its size while it opens leaves pieces of its
+        // blur on the desktop around it
+        effects.addRepaintFull();
     }
 
     onAdded(window) {

@@ -56,7 +56,7 @@ ColumnLayout {
                     fill: page.own ? "#0E1923" : page.look.groove
                     text: i18n("Your own")
                     checked: page.own
-                    onClicked: settings.pick("logo")
+                    onClicked: settings.pick("logo", i18n("Launcher logo"))
                     Image { visible: page.own; anchors.centerIn: parent; width: 30; height: 30; fillMode: Image.PreserveAspectFit; cache: false; source: page.own ? "file://" + page.now.logo : "" }
                     Kirigami.Icon { visible: !page.own; anchors.centerIn: parent; width: 20; height: 20; source: "list-add-symbolic"; color: page.look.text; isMask: true }
                 }

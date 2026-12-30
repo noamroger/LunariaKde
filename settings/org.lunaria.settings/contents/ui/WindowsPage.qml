@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.kde.kcmutils as KCMUtils
 
 ColumnLayout {
     id: page
@@ -29,7 +28,7 @@ ColumnLayout {
             look: page.look
             title: i18n("Speed")
             note: i18n("Set for the whole desktop in System Settings")
-            PillButton { look: page.look; text: i18n("Open"); onClicked: KCMUtils.KCMLauncher.openSystemSettings("kcm_animations") }
+            PillButton { look: page.look; text: i18n("Open"); onClicked: settings.openPage("kcm_animations") }
         }
     }
     Card {
@@ -55,7 +54,7 @@ ColumnLayout {
             look: page.look
             title: i18n("Do not disturb")
             note: i18n("Meta+N turns it on and off. To change the keys, look for “Do Not Disturb (Lunaria)”.")
-            PillButton { look: page.look; text: i18n("Shortcuts"); onClicked: KCMUtils.KCMLauncher.openSystemSettings("kcm_keys") }
+            PillButton { look: page.look; text: i18n("Shortcuts"); onClicked: settings.openPage("kcm_keys") }
         }
     }
 }

@@ -17,6 +17,7 @@ ColumnLayout {
             look: page.look
             wide: true
             title: i18n("Clock")
+            note: page.now.lockClock === false ? i18n("Plasma 6.0 keeps its own lock screen: this clock is only for the login screen of Lunaria. Plasma 6.1 and newer show it on both.") : ""
             Grid {
                 columns: 3
                 columnSpacing: Kirigami.Units.largeSpacing * 2
@@ -35,6 +36,7 @@ ColumnLayout {
                         Kirigami.ShadowedImage {
                             anchors.fill: parent
                             radius: 12
+                            color: "transparent"   // white over the picture on Plasma 6.0 without a GPU
                             fillMode: Image.PreserveAspectCrop
                             sourceSize.width: 400
                             source: "file://" + Place.home + "/wallpapers/LunariaArcNight/contents/images/3840x2160.png"

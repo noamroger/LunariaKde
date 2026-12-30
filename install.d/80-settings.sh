@@ -41,7 +41,7 @@ settings_files() {
 settings_remove() {
   rm -rf "$DATA/plasma/plasmoids/$SETTINGS_ID"
   if grep -qs "$SETTINGS_ID" "$SETTINGS_WINDOW"; then rm -f "$SETTINGS_WINDOW"; fi
-  rm -f "$SETTINGS_ICON" "$SETTINGS_APP" "$SETTINGS_KCM" "$SETTINGS_DND" "$DATA/lunaria/toggle-dnd.sh" "$DATA/lunaria/update.sh" "$DATA"/lunaria/logo.*
+  rm -f "$SETTINGS_ICON" "$SETTINGS_APP" "$SETTINGS_KCM" "$SETTINGS_DND" "$DATA/lunaria/toggle-dnd.sh" "$DATA/lunaria/update.sh" "$DATA/lunaria/job" "$DATA"/lunaria/logo.*
   k --file kglobalshortcutsrc --group services --group org.lunaria.dnd.desktop --key _launch --delete
   rmdir "$DATA/lunaria" "${SETTINGS_KCM%/*}" 2>/dev/null || true
 }

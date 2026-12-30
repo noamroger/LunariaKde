@@ -22,6 +22,7 @@
 #   lunaria-settings.sh latest           the version of the last release (asks GitHub)
 #   lunaria-settings.sh update | apply   in a terminal window: the last version, or
 #                                        the installation again with your choices
+#   lunaria-settings.sh status           how the last one went, as JSON (dismiss forgets it)
 #
 # "set" prints "restart" when the bar has to restart to show the change.
 set -euo pipefail
@@ -37,6 +38,8 @@ SDDM_THEME_CONF="$SDDM_THEMES/lunaria/theme.conf"
 PARTS="LUNARIA_ICONS GTK_THEME_FILES GTK_FLATPAK FIREFOX_THEME NOTIF_POPUPS APP_LAYOUTS SDDM UNION RESET_LAYOUT"
 
 fail() { echo "$*" >&2; exit 1; }
+# the app says these in its own language (Backend.qml)
+fail_as() { local code="$1"; shift; echo "$*" >&2; exit "$code"; }
 is_bool() { case "$1" in true|false) ;; *) fail "Use true or false" ;; esac; }
 one_of() { # one_of VALUE CHOICE...
   local v="$1"; shift
@@ -79,6 +82,8 @@ mode_now() {
   elif [ "$(kread --file kdeglobals --group KDE --key LookAndFeelPackage)" = org.lunaria.desktop.dark ]; then echo dark
   else echo light; fi
 }
+# Plasma 6.0 does not read the lock screen from the package that Lunaria changes
+has_lock_screen() { ! plasmashell --version 2>/dev/null | grep -qE ' 6\.0(\.|$)'; }
 # the automatic mode came with Plasma 6.5, and --keep-auto with it
 has_auto_mode() { plasma-apply-lookandfeel --help 2>/dev/null | grep -q -- --keep-auto; }
 
@@ -95,13 +100,16 @@ login_state() {
 }
 
 get() {
-  local switcher v sep="" motion kvantum=false
+  local switcher v sep="" motion kvantum=false accent
+  accent="$(look_hex "$(accent_now)")"; accent="${accent:-$(look_hex blue)}"
   switcher="$(kread --file kwinrc --group TabBox --key LayoutName)"
   motion="$(cat "$CONF/lunaria-motion" 2>/dev/null || echo full)"
   case "$(kread --file kdeglobals --group KDE --key widgetStyle)" in kvantum*) kvantum=true ;; esac
   printf '{"version": %s, "mode": "%s", "hasAuto": %s, "accent": %s, "accentHex": "%s", ' \
     "$(quote "$(cat "$HERE/VERSION" 2>/dev/null || true)")" "$(mode_now)" "$(has_auto_mode && echo true || echo false)" \
-    "$(quote "$(accent_now)")" "$(look_hex "$(accent_now)")"
+    "$(quote "$(accent_now)")" "$(look_accent_now)"
+  # behind white words
+  printf '"accentFill": "%s", ' "$(look_shade "$accent" light 2)"
   printf '"kdeAccent": %s, "glass": "%s", "density": "%s", "kvantum": %s, "logo": %s, "motion": "%s", "clock": "%s", ' \
     "$(quote "$(kread --file kdeglobals --group General --key AccentColor)")" \
     "$(look_get Glass standard)" "$(look_get Density standard)" "$kvantum" "$(quote "$(look_get Logo sparkle)")" "$motion" "$(clock_now)"
@@ -109,7 +117,8 @@ get() {
     "$([ "$switcher" = "$SWITCHER" ] && echo true || echo false)" \
     "$([ "$(kread --file kwinrc --group Plugins --key "${DESKTOP_OSD}Enabled")" = false ] && echo false || echo true)" \
     "$(login_state)" "$(quote "$HERE")"
-  printf '"picker": %s, ' "$(have kdialog && echo true || echo false)"
+  printf '"picker": %s, "union": %s, "lockClock": %s, ' "$(have kdialog && echo true || echo false)" \
+    "$({ have union-styletool || [ "$UNION" = 1 ]; } && echo true || echo false)" "$(has_lock_screen && echo true || echo false)"
   printf '"parts": {'
   for v in $PARTS; do printf '%s"%s": %s' "$sep" "$v" "$(flag "${!v}")"; sep=", "; done
   printf '}, "live": %s}\n' "$(bar_state)"
@@ -142,7 +151,7 @@ look_refresh() {
 set_mode() {
   one_of "$1" light dark auto
   if [ "$1" = auto ]; then
-    has_auto_mode || fail "The automatic mode needs Plasma 6.5 or newer."
+    has_auto_mode || fail_as 10 "The automatic mode needs Plasma 6.5 or newer."
     k --notify --file kdeglobals --group KDE --key AutomaticLookAndFeel --type bool true
   else
     k --notify --file kdeglobals --group KDE --key AutomaticLookAndFeel --type bool false
@@ -166,12 +175,12 @@ set_bar() { # set_bar JAVASCRIPT: "p" is the bar, "w" its Activity Bar
     var w = p.widgets('org.lunaria.activitybar')[0];
     if (!w) return;
     w.currentConfigGroup = ['General'];
-    $1 });" || fail "Plasma did not answer."
+    $1 });" || fail_as 11 "Plasma did not answer."
 }
 set_wallpaper() { # set_wallpaper JAVASCRIPT: "d" is a desktop
   plasma_script "desktops().forEach(function (d) {
     $1
-    d.reloadConfig(); });" || fail "Plasma did not answer."
+    d.reloadConfig(); });" || fail_as 11 "Plasma did not answer."
 }
 
 set_switcher() {
@@ -242,16 +251,45 @@ login_screen() {
   sed -e "s/^accent=.*/accent=$accent/" -e "s/^clockStyle=.*/clockStyle=$(clock_now)/" "$SDDM_THEME_CONF" > "$conf"
   if [ -t 0 ] && have sudo; then sudo install -m 644 "$conf" "$SDDM_THEME_CONF"
   elif have pkexec; then pkexec install -m 644 "$conf" "$SDDM_THEME_CONF"
-  else fail "pkexec is missing: run this command in a terminal."; fi
+  else fail_as 12 "pkexec is missing: run this command in a terminal."; fi
 }
 
-in_terminal() { # in_terminal COMMAND...: a window that stays open at the end
-  rm -rf "$TMP"   # exec skips the trap
-  local line='"$@"; code=$?; echo; [ $code = 0 ] || echo "It stopped with an error ($code)."; printf "Press Enter to close this window. "; read -r _'
-  if have konsole; then exec konsole --hide-menubar -e bash -c "$line" lunaria "$@"
-  elif have x-terminal-emulator; then exec x-terminal-emulator -e bash -c "$line" lunaria "$@"
-  elif have xterm; then exec xterm -e bash -c "$line" lunaria "$@"
-  else fail "No terminal was found. Run: $*"; fi
+# The last update or installation started from the app, for "status":
+# "running PID", "ok" or "failed CODE", then its name.
+JOB="$DATA/lunaria/job"
+in_terminal() { # in_terminal NAME COMMAND...: a window that stays open at the end
+  local name="$1" line; shift
+  # closing the window stops the command: the trap runs once it has cleaned up
+  # shellcheck disable=SC2016
+  line='job="$1" name="$2"; shift 2; code=129
+    end() { if [ "$code" = 0 ]; then echo "ok $name"; else echo "failed $code $name"; fi > "$job"; }
+    trap "exit 129" HUP TERM; trap end EXIT
+    trap "" INT   # Ctrl+C stops the command, not this window
+    echo "running $$ $name" > "$job"
+    (trap - INT; exec "$@"); code=$?; end; trap - EXIT
+    echo; [ "$code" = 0 ] || echo "It stopped with an error ($code)."
+    printf "Press Enter to close this window. "; read -r _'
+  set -- bash -c "$line" lunaria "$JOB" "$name" "$@"
+  if have konsole; then set -- konsole --hide-menubar -e "$@"
+  elif have x-terminal-emulator; then set -- x-terminal-emulator -e "$@"
+  elif have xterm; then set -- xterm -e "$@"
+  else fail_as 13 "No terminal was found."; fi
+  mkdir -p "${JOB%/*}"
+  echo "starting $(date +%s) $name" > "$JOB"
+  setsid -f "$@" >/dev/null 2>&1 </dev/null
+}
+# status: {"job": update|apply|"", "state": running|ok|failed|"", "version": ...}
+status() {
+  local state="" value="" name="" rest
+  if [ -r "$JOB" ]; then read -r state value name rest < "$JOB" || true; fi
+  case "$state" in
+    running) if ! kill -0 "$value" 2>/dev/null; then state=failed; fi ;;   # the computer was turned off
+    starting) if [ $(($(date +%s) - value)) -lt 20 ]; then state=running; else state=failed; fi ;;
+    ok) name="$value" ;;
+    failed) ;;
+    *) state=""; name="" ;;
+  esac
+  printf '{"job": %s, "state": "%s", "version": %s}\n' "$(quote "$name")" "$state" "$(quote "$(cat "$HERE/VERSION" 2>/dev/null || true)")"
 }
 update() {
   local script="$DATA/lunaria/update.sh"
@@ -259,8 +297,8 @@ update() {
   # get.sh replaces the folder it is in
   cp -f "$HERE/get.sh" "$script"
   case "$(cat "$HERE/VERSION" 2>/dev/null)" in
-    dev*) in_terminal bash "$script" --install --dev ;;
-    *) in_terminal bash "$script" --install ;;
+    dev*) in_terminal update bash "$script" --install --dev ;;
+    *) in_terminal update bash "$script" --install ;;
   esac
 }
 latest() {
@@ -268,12 +306,19 @@ latest() {
     | sed -n 's/.*"tag_name": *"v\{0,1\}\([^"]*\)".*/\1/p' | head -1
 }
 
-pick() {
-  local value
+open_page() { # open_page KCM: a page of System Settings
+  # the speed of the animations moved to its own page in Plasma 6.4
+  if [ "$1" = kcm_animations ] && have kcmshell6 && ! kcmshell6 --list 2>/dev/null | grep -q '^kcm_animations '; then set -- kcm_workspace; fi
+  if have systemsettings; then setsid -f systemsettings "$1" >/dev/null 2>&1 </dev/null
+  else fail_as 14 "System Settings is not installed."; fi
+}
+
+pick() { # pick accent|logo [TITLE]
+  local value title="${2:-}"
   have kdialog || fail "kdialog is missing."
   case "$1" in
-    accent) value="$(kdialog --title "Accent colour" --getcolor --default "$(look_hex "$(accent_now)")" 2>/dev/null)" || return 0 ;;
-    logo) value="$(kdialog --title "Launcher logo" --getopenfilename "$HOME" "Pictures (*.svg *.png)" 2>/dev/null)" || return 0 ;;
+    accent) value="$(kdialog --title "${title:-Accent colour}" --getcolor --default "$(look_hex "$(accent_now)")" 2>/dev/null)" || return 0 ;;
+    logo) value="$(kdialog --title "${title:-Launcher logo}" --getopenfilename "$HOME" "*.svg *.png" 2>/dev/null)" || return 0 ;;
     *) fail "Choose accent or logo" ;;
   esac
   if [ -n "$value" ]; then set_one "$1" "$value"; fi
@@ -282,11 +327,14 @@ pick() {
 case "${1:-}" in
   get) get ;;
   set) [ $# -eq 3 ] || fail "Usage: lunaria-settings.sh set KEY VALUE"; set_one "$2" "$3" ;;
-  pick) pick "${2:-}" ;;
+  pick) pick "${2:-}" "${3:-}" ;;
   login) login_screen ;;
   restart) restart_shell ;;
   latest) latest ;;
   update) update ;;
-  apply) in_terminal "$HERE/install.sh" ;;
-  *) sed -n '2,32p' "$0" ;;
+  apply) in_terminal apply "$HERE/install.sh" ;;
+  status) status ;;
+  dismiss) rm -f "$JOB" ;;
+  open) open_page "${2:-}" ;;
+  *) sed -n '2,33p' "$0" ;;
 esac

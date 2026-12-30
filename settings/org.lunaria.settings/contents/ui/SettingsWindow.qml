@@ -12,6 +12,7 @@ Rectangle {
     Look {
         id: theme
         accent: backend.state.accentHex || Theme.accent
+        accentFill: backend.state.accentFill || "#2F6BEE"
     }
     Backend { id: backend }
     color: theme.window
@@ -21,20 +22,23 @@ Rectangle {
         { title: i18n("Bar"), icon: "configure-toolbars-symbolic", file: "BarPage.qml" },
         { title: i18n("Windows and motion"), icon: "window-duplicate-symbolic", file: "WindowsPage.qml" },
         { title: i18n("Lock and login"), icon: "lock-symbolic", file: "SessionPage.qml" },
-        { title: i18n("Updates"), icon: "update-none-symbolic", file: "UpdatesPage.qml" }
+        { title: i18n("Updates"), icon: "view-refresh-symbolic", file: "UpdatesPage.qml" }
     ]
     property int page: 0
 
     // KWin places the window before it has its size. Wayland ignores this.
-    Timer {
-        interval: 60
-        running: true
-        onTriggered: {
-            const w = view.Window.window;
-            if (!w) return;
-            w.x = Screen.virtualX + Math.round((Screen.width - w.width) / 2);
-            w.y = Screen.virtualY + Math.round((Screen.height - w.height) * 0.4);
-        }
+    // The size is set too, before the window shows: it would open tiny, then
+    // grow during KWin's opening animation, which leaves marks on the desktop.
+    readonly property var frame: Window.window
+    onFrameChanged: place()
+    Timer { interval: 60; running: true; onTriggered: view.place() }
+    function place() {
+        const w = frame;
+        if (!w) return;
+        w.width = Math.max(w.width, Kirigami.Units.gridUnit * 48);
+        w.height = Math.max(w.height, Kirigami.Units.gridUnit * 34);
+        w.x = Screen.virtualX + Math.round((Screen.width - w.width) / 2);
+        w.y = Screen.virtualY + Math.round((Screen.height - w.height) * 0.4);
     }
 
     RowLayout {
@@ -173,6 +177,8 @@ Rectangle {
             Text {
                 Layout.fillWidth: true
                 color: theme.text
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
                 elide: Text.ElideRight
                 text: backend.error !== "" ? backend.error
                     : i18n("Restart the bar to see this change everywhere. Your windows stay open.")

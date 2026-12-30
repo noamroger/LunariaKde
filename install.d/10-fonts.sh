@@ -9,20 +9,18 @@ packages zypper google-inter-fonts jetbrains-mono-fonts
 fonts_fetch() {
   # DM Sans: closest to the font in the videos
   local url=https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans
-  if can_download; then
+  if has_font "DM Sans"; then
+    UI_FONT="DM Sans"
+  elif can_download; then
+    say "DM Sans font…"
     mkdir -p "$DATA/fonts"
-    if has_font "DM Sans"; then
+    if curl -fsSL "$url/DMSans%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans.ttf" \
+       && curl -fsSL "$url/DMSans-Italic%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans-Italic.ttf"; then
+      fc-cache -f "$DATA/fonts" >/dev/null 2>&1 || true
       UI_FONT="DM Sans"
     else
-      say "DM Sans font…"
-      if curl -fsSL "$url/DMSans%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans.ttf" \
-         && curl -fsSL "$url/DMSans-Italic%5Bopsz,wght%5D.ttf" -o "$DATA/fonts/DMSans-Italic.ttf"; then
-        fc-cache -f "$DATA/fonts" >/dev/null 2>&1 || true
-        UI_FONT="DM Sans"
-      else
-        rm -f "$DATA/fonts/DMSans.ttf" "$DATA/fonts/DMSans-Italic.ttf"
-        warn "DM Sans not downloaded: using Inter."
-      fi
+      rm -f "$DATA/fonts/DMSans.ttf" "$DATA/fonts/DMSans-Italic.ttf"
+      warn "DM Sans not downloaded: using Inter."
     fi
   fi
   has_font "$UI_FONT" || UI_FONT="Noto Sans"
