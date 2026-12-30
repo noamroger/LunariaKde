@@ -8,6 +8,7 @@ Rectangle {
     property color tint: "transparent"
     property bool active: false
     signal clicked()
+    signal scrolled(int direction)   // wheel: 1 up, -1 down
     default property alias content: row.data
 
     implicitWidth: row.implicitWidth + height * 0.8
@@ -30,6 +31,16 @@ Rectangle {
         }
     }
 
+    // under the content, so that an item of the pill can take its own clicks
+    MouseArea {
+        id: mouse
+        anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        onClicked: pill.clicked()
+        onWheel: wheel => { if (wheel.angleDelta.y !== 0) pill.scrolled(wheel.angleDelta.y > 0 ? 1 : -1); }
+    }
+
     Row {
         id: row
         anchors.centerIn: parent
@@ -38,12 +49,4 @@ Rectangle {
 
     scale: mouse.pressed ? 0.94 : 1
     Behavior on scale { NumberAnimation { duration: Theme.durationPress; easing.type: Easing.OutCubic } }
-
-    MouseArea {
-        id: mouse
-        anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: pill.clicked()
-    }
 }
