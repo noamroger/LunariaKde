@@ -26,6 +26,8 @@ git worktree add /tmp/before origin/dev
 
 Upgrade: start a container on the old checkout, then
 `./testenv.sh cycle old --repo "$PWD/../.." 5`, which also catches a black desktop.
+Light/dark: `./testenv.sh switch new` applies the other version and comes back,
+as System Settings does, and checks that every setting followed.
 `./testenv.sh run NAME COMMAND` runs anything in the session.
 
 Containers have no network, so several can run side by side, but captures are

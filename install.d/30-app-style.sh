@@ -14,12 +14,13 @@ app_style_files() {
 
 app_style_apply() {
   plasma-apply-colorscheme "$(by_variant LunariaLight LunariaDark)" >/dev/null 2>&1 || true
+  # Always the light names: the "kvantum-dark" style adds "Dark" to them by
+  # itself. The global themes choose between the two styles, so the apps follow
+  # a light/dark switch. Dolphin has its own variant (files on a rounded card).
+  printf '[General]\ntheme=KvLunaria\n\n[Applications]\nKvLunariaFiles=dolphin\n' > "$CONF/Kvantum/kvantum.kvconfig"
   # Kvantum (rounded, flat, blue accent) when installed, Breeze otherwise
   if has_lib 'qt6/plugins/styles/*kvantum'; then
-    # Dolphin has its own variant, with the files on a rounded card
-    printf '[General]\ntheme=%s\n\n[Applications]\n%s=dolphin\n' "$(by_variant KvLunaria KvLunariaDark)" \
-      "$(by_variant KvLunariaFiles KvLunariaFilesDark)" > "$CONF/Kvantum/kvantum.kvconfig"
-    k --file kdeglobals --group KDE --key widgetStyle kvantum
+    k --file kdeglobals --group KDE --key widgetStyle "$(by_variant kvantum kvantum-dark)"
   else
     warn "Kvantum is not installed: apps keep the Breeze style."
     k --file kdeglobals --group KDE --key widgetStyle Breeze
