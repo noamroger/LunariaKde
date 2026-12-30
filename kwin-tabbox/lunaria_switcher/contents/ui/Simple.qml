@@ -26,6 +26,7 @@ Window {
         model: view.switcher.model
         currentIndex: view.switcher.currentIndex
         highlightMoveDuration: 0
+        highlightResizeDuration: 0
         highlight: Rectangle { radius: 10; color: "#4781FF" }
         delegate: Text {
             required property int index
