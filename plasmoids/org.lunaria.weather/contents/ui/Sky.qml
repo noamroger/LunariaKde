@@ -3,6 +3,7 @@
 // Everything is drawn here: no pictures.
 import QtQuick
 import QtQuick.Effects
+import "lunaria"
 
 Item {
     id: sky
@@ -20,8 +21,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0; color: sky.topColor; Behavior on color { ColorAnimation { duration: 900 } } }
-            GradientStop { position: 1; color: sky.bottomColor; Behavior on color { ColorAnimation { duration: 900 } } }
+            GradientStop { position: 0; color: sky.topColor; Behavior on color { ColorAnimation { duration: Theme.durationScene; easing.type: Easing.OutCubic } } }
+            GradientStop { position: 1; color: sky.bottomColor; Behavior on color { ColorAnimation { duration: Theme.durationScene; easing.type: Easing.OutCubic } } }
         }
     }
 
@@ -93,9 +94,9 @@ Item {
                 radius: height / 2
                 color: sky.cloudColor
                 opacity: sky.kind === "clear" && index > 3 ? 0 : 0.85
-                Behavior on opacity { NumberAnimation { duration: 900 } }
+                Behavior on opacity { NumberAnimation { duration: Theme.durationScene; easing.type: Easing.OutCubic } }
                 SequentialAnimation on drift {
-                    running: sky.animate
+                    running: sky.animate && !Theme.still
                     loops: Animation.Infinite
                     NumberAnimation { to: 0.04 * modelData[4]; duration: 26000 / modelData[4]; easing.type: Easing.InOutSine }
                     NumberAnimation { to: 0; duration: 26000 / modelData[4]; easing.type: Easing.InOutSine }
@@ -120,13 +121,14 @@ Item {
                 readonly property real r1: ((index * 7919) % 997) / 997
                 readonly property real r2: ((index * 6151) % 983) / 983
                 x: r1 * sky.width
+                y: r2 * sky.height   // when it does not fall
                 width: snow ? 4 : 1.5
                 height: snow ? 4 : 14
                 radius: snow ? 2 : 1
                 rotation: snow ? 0 : 12
                 color: Qt.rgba(1, 1, 1, snow ? 0.8 : 0.45)
                 NumberAnimation on y {
-                    running: sky.animate
+                    running: sky.animate && !Theme.still
                     loops: Animation.Infinite
                     from: -20 - drop.r2 * sky.height
                     to: sky.height + 20

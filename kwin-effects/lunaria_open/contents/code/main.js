@@ -1,10 +1,16 @@
 // Lunaria: window open / close animation.
-// Open: the window appears as a frosted, see-through glass pane that rises
-// and grows with a bounce (OutBack), then the glass clears to reveal the
-// content. Close: the window frosts over, sinks and fades out.
+// Open: the window appears as a frosted, see-through glass pane that rises and
+// grows, then the glass clears to reveal the content. Close: the window frosts
+// over, sinks a little and fades out.
 // The glass look comes from shaders/lunaria_glass.frag; without OpenGL
 // shaders the effect falls back to zoom, slide and fade only.
+// Reduced motion (set-motion.sh): a short fade, nothing moves.
 "use strict";
+
+// >>> motion tokens, written by tools/lunaria/motion.py: do not edit
+const DURATION = { press: 120, hover: 150, resize: 260, reveal: 360, leave: 200, scene: 900, loop: 1600 };
+// <<<
+const CURVE = QEasingCurve.OutCubic;
 
 const ignored = {
     "ksmserver ksmserver": true,
@@ -33,16 +39,14 @@ class LunariaOpenEffect {
         }
     }
 
-    glass(from, to, curve) {
-        return this.shader ? [{ type: Effect.ShaderUniform, uniform: "glass", from: from, to: to, curve: curve }] : [];
-    }
-
     loadConfig() {
-        this.openDuration = animationTime(effect.readConfig("OpenDuration", 520));
-        this.closeDuration = animationTime(effect.readConfig("CloseDuration", 300));
-        this.inScale = effect.readConfig("InScale", 0.74);
-        this.outScale = effect.readConfig("OutScale", 0.84);
-        this.lift = effect.readConfig("Lift", 70);
+        this.instant = animationTime(1000) <= 1;    // animation speed "Instant"
+        this.reduced = effect.readConfig("ReducedMotion", false);
+        this.openDuration = animationTime(this.reduced ? DURATION.hover : DURATION.reveal);
+        this.closeDuration = animationTime(this.reduced ? DURATION.press : DURATION.leave);
+        this.inScale = effect.readConfig("InScale", 0.9);
+        this.outScale = effect.readConfig("OutScale", 0.94);
+        this.lift = effect.readConfig("Lift", 36);
     }
 
     static wants(window) {
@@ -62,9 +66,15 @@ class LunariaOpenEffect {
         return window.normalWindow || window.dialog;
     }
 
-    force(window) {
+    run(window, duration, animations, glassFrom, glassTo) {
+        const settings = { window: window, duration: duration, curve: CURVE, animations: animations };
+        if (this.shader && !this.reduced) {
+            settings.fragmentShader = this.shader;
+            animations.push({ type: Effect.ShaderUniform, uniform: "glass", from: glassFrom, to: glassTo });
+        }
         window.setData(Effect.WindowForceBackgroundContrastRole, true);
         window.setData(Effect.WindowForceBlurRole, true);
+        return animate(settings);
     }
 
     cleanup(window) {
@@ -73,31 +83,23 @@ class LunariaOpenEffect {
     }
 
     onAdded(window) {
-        if (effects.hasActiveFullScreenEffect || !LunariaOpenEffect.wants(window) || !window.visible) {
+        if (this.instant || effects.hasActiveFullScreenEffect || !LunariaOpenEffect.wants(window) || !window.visible) {
             return;
         }
         if (effect.isGrabbed(window, Effect.WindowAddedGrabRole)) {
             return;
         }
-        this.force(window);
-        const settings = {
-            window: window,
-            duration: this.openDuration,
-            animations: [
-                { type: Effect.Scale, curve: QEasingCurve.OutBack, from: this.inScale },
-                { type: Effect.Translation, curve: QEasingCurve.OutQuart,
-                  from: { value1: 0, value2: this.lift }, to: { value1: 0, value2: 0 } },
-                { type: Effect.Opacity, curve: QEasingCurve.OutQuad, from: 0, to: 1 }
-            ].concat(this.glass(1, 0, QEasingCurve.InOutCubic))
-        };
-        if (this.shader) {
-            settings.fragmentShader = this.shader;
+        const animations = [{ type: Effect.Opacity, from: 0, to: 1 }];
+        if (!this.reduced) {
+            animations.push({ type: Effect.Scale, from: this.inScale, to: 1 },
+                            { type: Effect.Translation, from: { value1: 0, value2: this.lift },
+                              to: { value1: 0, value2: 0 } });
         }
-        window.lunariaIn = animate(settings);
+        window.lunariaIn = this.run(window, this.openDuration, animations, 1, 0);
     }
 
     onClosed(window) {
-        if (effects.hasActiveFullScreenEffect || !LunariaOpenEffect.wants(window)) {
+        if (this.instant || effects.hasActiveFullScreenEffect || !LunariaOpenEffect.wants(window)) {
             return;
         }
         if (!window.visible || window.skipsCloseAnimation) {
@@ -110,22 +112,13 @@ class LunariaOpenEffect {
             cancel(window.lunariaIn);
             delete window.lunariaIn;
         }
-        this.force(window);
-        const settings = {
-            window: window,
-            duration: this.closeDuration,
-            curve: QEasingCurve.InCubic,
-            animations: [
-                { type: Effect.Scale, to: this.outScale },
-                { type: Effect.Translation, from: { value1: 0, value2: 0 },
-                  to: { value1: 0, value2: this.lift / 2 } },
-                { type: Effect.Opacity, curve: QEasingCurve.InQuad, to: 0 }
-            ].concat(this.glass(0, 1, QEasingCurve.OutCubic))
-        };
-        if (this.shader) {
-            settings.fragmentShader = this.shader;
+        const animations = [{ type: Effect.Opacity, from: 1, to: 0 }];
+        if (!this.reduced) {
+            animations.push({ type: Effect.Scale, from: 1, to: this.outScale },
+                            { type: Effect.Translation, from: { value1: 0, value2: 0 },
+                              to: { value1: 0, value2: this.lift / 2 } });
         }
-        window.lunariaOut = animate(settings);
+        window.lunariaOut = this.run(window, this.closeDuration, animations, 0, 1);
     }
 
     onDataChanged(window, role) {

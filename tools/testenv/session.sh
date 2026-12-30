@@ -4,7 +4,8 @@
 export HOME=/home/lun SHELL=/bin/bash LANG=C.UTF-8 LC_ALL=C.UTF-8
 export XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 XDG_MENU_PREFIX=plasma-
 export XDG_SESSION_TYPE=$TYPE XDG_RUNTIME_DIR=/tmp/run-lun
-export KWIN_COMPOSE=O2 LIBGL_ALWAYS_SOFTWARE=1 QT_LOGGING_RULES='*.debug=false'
+# without a graphics card KWin skips the animations unless it is told not to
+export KWIN_COMPOSE=O2 LIBGL_ALWAYS_SOFTWARE=1 KWIN_EFFECTS_FORCE_ANIMATIONS=1 QT_LOGGING_RULES='*.debug=false'
 # SCREEN is the virtual screen. Under Wayland, KWin draws in a window that
 # fills it, so the same tools can take pictures and click.
 export SCREEN=:8 DISPLAY=:8 RES

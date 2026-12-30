@@ -6,6 +6,7 @@ import QtQuick.Effects
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
+import "lunaria"
 import "weather.js" as W
 
 Item {
@@ -58,8 +59,8 @@ Item {
         visible: width > 1
         opacity: view.sidebarShown ? 1 : 0
         clip: true
-        Behavior on width { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
-        Behavior on opacity { NumberAnimation { duration: 220 } }
+        Behavior on width { NumberAnimation { duration: Theme.durationResize; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Theme.durationLeave; easing.type: Easing.OutCubic } }
         onStandby: view.standby = true
     }
 
@@ -74,8 +75,8 @@ Item {
             anchors.fill: parent
             radius: 16
             gradient: Gradient {
-                GradientStop { position: 0.3; color: view.pal.baseTop; Behavior on color { ColorAnimation { duration: 900 } } }
-                GradientStop { position: 1; color: view.pal.baseBottom; Behavior on color { ColorAnimation { duration: 900 } } }
+                GradientStop { position: 0.3; color: view.pal.baseTop; Behavior on color { ColorAnimation { duration: Theme.durationScene; easing.type: Easing.OutCubic } } }
+                GradientStop { position: 1; color: view.pal.baseBottom; Behavior on color { ColorAnimation { duration: Theme.durationScene; easing.type: Easing.OutCubic } } }
             }
         }
 
@@ -85,7 +86,7 @@ Item {
             width: parent.width
             height: view.expandedCard !== "" ? Math.max(view.gu * 11, parent.height * 0.36)
                                              : Math.max(view.gu * 10, parent.height * 0.5)
-            Behavior on height { NumberAnimation { duration: 380; easing.type: Easing.OutCubic } }
+            Behavior on height { NumberAnimation { duration: Theme.durationReveal; easing.type: Easing.OutCubic } }
 
             Item {
                 id: heroClip
@@ -263,7 +264,7 @@ Item {
             spacing: view.gu * 0.7
             visible: !!view.d
             opacity: visible ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 400 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.durationHover; easing.type: Easing.OutCubic } }
 
             DailyCard {
                 Layout.fillWidth: true
