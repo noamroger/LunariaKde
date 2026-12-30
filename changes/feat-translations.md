@@ -15,6 +15,10 @@
 - Weather and "Do not disturb" wrote the names of the days in English in every
   language.
 - The world clocks could be one minute off ("−4 h 59" instead of "−5 h").
+- The launcher's row of categories cut its last pill when they did not all fit:
+  it now fades out on the side where there are more, and follows the wheel and
+  the keyboard.
+- Weather: "Try again" was white on white in light mode.
 
 ### For developers
 - `translations/<language>.po` holds the texts of a language, collected by
