@@ -37,7 +37,7 @@ Item {
                 GradientStop { position: 0.76; color: iris.color }
                 GradientStop { position: 1; color: Qt.rgba(iris.color.r, iris.color.g, iris.color.b, 0) }
             }
-            PathRectangle { width: 1000; height: 1000 }
+            PathSvg { path: "M0 0 H1000 V1000 H0 Z" }  // PathRectangle needs Qt 6.8
         }
     }
     NumberAnimation {

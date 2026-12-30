@@ -78,13 +78,17 @@ Item {
             if (kind != 0) {
                 return; // a fingerprint or smartcard attempt, not the password
             }
+            watchdog.stop();
             root.waiting = false;
             root.message = i18ndc(root.shellDomain, "@info:status", "Unlocking failed");
             password.reject();
             retry.restart();
         }
         function onSucceeded() {
-            if (authenticator.hadPrompt) {
+            if (root.renews) {
+                authenticator.stopAuthenticating();
+            }
+            if (authenticator.hadPrompt !== false) {
                 root.leave();
             } else {
                 root.noPassword = true;
@@ -112,9 +116,39 @@ Item {
     Timer {
         id: answer
         interval: 250
+        repeat: true
         onTriggered: {
+            if (!authenticator.inPasswordDelay) {
+                stop();
+                root.queued = false;
+                authenticator.respond(password.text);
+            }
+        }
+    }
+    // If the locker never answers, the field opens again: nobody stays locked
+    // out by a lost password.
+    Timer {
+        id: watchdog
+        interval: 20000
+        onTriggered: {
+            answer.stop();
             root.queued = false;
-            authenticator.respond(password.text);
+            root.waiting = false;
+            authenticator.startAuthenticating();
+            password.forceActiveFocus();
+        }
+    }
+    // Plasma 6.8 stops listening unless it is asked again every second
+    readonly property bool renews: authenticator.inPasswordDelay !== undefined
+    Timer {
+        interval: 1000
+        repeat: true
+        running: root.renews && root.active && !retry.running && !authenticator.unlocked
+        onTriggered: authenticator.startAuthenticating()
+    }
+    onActiveChanged: {
+        if (!active && renews) {
+            authenticator.stopAuthenticating();
         }
     }
     Timer {
@@ -151,8 +185,12 @@ Item {
         }
         root.waiting = true;
         root.message = "";
-        if (retry.running) {
+        watchdog.restart();
+        if (retry.running || authenticator.inPasswordDelay) {
             root.queued = true;
+            if (!retry.running) {
+                answer.start();
+            }
         } else {
             authenticator.respond(password.text);
         }
@@ -177,7 +215,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         opacity: root.active ? 1 : 0.6
-        Behavior on opacity { NumberAnimation { duration: 400 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.durationReveal } }
         gradient: Gradient {
             GradientStop { position: 0.0; color: Qt.rgba(0, 0, 0, 0.25) }
             GradientStop { position: 0.45; color: Qt.rgba(0, 0, 0, 0.05) }
@@ -198,8 +236,8 @@ Item {
         fontFamily: root.fontFamily
         size: big ? Math.round(118 * root.unit) : Math.round(Math.min(root.height * 0.14, 136))
         scale: root.active && !big ? 0.9 : 1
-        Behavior on y { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
+        Behavior on y { NumberAnimation { duration: Theme.durationReveal; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: Theme.durationReveal; easing.type: Easing.OutCubic } }
         layer.enabled: true
         layer.effect: MultiEffect {
             shadowEnabled: true
@@ -221,19 +259,19 @@ Item {
             item.unit = Qt.binding(() => root.unit);
         }
         opacity: shown ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 400 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.durationReveal } }
     }
 
     ColumnLayout {
         id: login
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: Math.round(root.height * 0.05) - (root.active ? 0 : 30)
+        anchors.bottomMargin: Math.round(root.height * 0.05) - (root.active ? 0 : 30) + (touchKeyboard.item && touchKeyboard.item.visible ? touchKeyboard.height : 0)
         spacing: Math.round(22 * root.unit)
         // stays "visible" while hidden so the password field gets the keys
         opacity: root.active ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 350 } }
-        Behavior on anchors.bottomMargin { NumberAnimation { duration: 450; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Theme.durationReveal } }
+        Behavior on anchors.bottomMargin { NumberAnimation { duration: Theme.durationReveal; easing.type: Easing.OutCubic } }
 
         UserBadge {
             Layout.alignment: Qt.AlignHCenter
@@ -262,6 +300,12 @@ Item {
                 focus: true
                 onTyped: root.wake()
                 onAccepted: root.unlock()
+                onTouched: {
+                    if (touchKeyboard.item) {
+                        touchKeyboard.item.wanted = true;
+                        Qt.inputMethod.show();
+                    }
+                }
                 onEscaped: {
                     root.clearPassword();
                     root.active = false;
@@ -290,7 +334,7 @@ Item {
             opacity: text.length > 0 ? 0.9 : 0
             font.family: root.fontFamily
             font.pixelSize: Math.round(16 * root.unit)
-            Behavior on opacity { NumberAnimation { duration: 200 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.durationResize } }
         }
     }
 
@@ -298,12 +342,17 @@ Item {
     Loader { id: hintLoader; source: "UnlockHint.qml" }
     readonly property string hint: hintLoader.item ? hintLoader.item.text : ""
 
-    StatusRow {
+    // Only a bonus: in a Loader, so that the password never depends on it
+    Loader {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.margins: Math.round(34 * root.unit)
-        unit: root.unit
-        fontFamily: root.fontFamily
+        asynchronous: true
+        source: "lunaria/StatusRow.qml"
+        onLoaded: {
+            item.unit = Qt.binding(() => root.unit);
+            item.fontFamily = Qt.binding(() => root.fontFamily);
+        }
     }
 
     CornerMenu {
@@ -334,11 +383,12 @@ Item {
         picture: root.picture
         label: i18nd("plasma_lookandfeel_org.kde.lookandfeel", "Shut Down")
         glyph: "M12 3 V11 M7.5 6.5 A7.5 7.5 0 1 0 16.5 6.5"
+        // the locker's own signals up to Plasma 6.6, the session library since 6.7
         entries: [
-            { on: root.suspendToRamSupported, text: i18ndc(root.shellDomain, "@action:button", "Slee&p"),
-              glyph: "M19.5 14.5 A8 8 0 1 1 10 4.5 A6.3 6.3 0 0 0 19.5 14.5 Z", run: () => root.suspendToRam() },
-            { on: root.suspendToDiskSupported, text: i18ndc(root.shellDomain, "@action:button", "&Hibernate"),
-              glyph: "M12 3 V21 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5", run: () => root.suspendToDisk() },
+            { on: root.suspendToRamSupported || (!!root.session && root.session.canSuspend), text: i18ndc(root.shellDomain, "@action:button", "Slee&p"),
+              glyph: "M19.5 14.5 A8 8 0 1 1 10 4.5 A6.3 6.3 0 0 0 19.5 14.5 Z", run: () => root.suspendToRamSupported ? root.suspendToRam() : root.session.suspend() },
+            { on: root.suspendToDiskSupported || (!!root.session && root.session.canHibernate), text: i18ndc(root.shellDomain, "@action:button", "&Hibernate"),
+              glyph: "M12 3 V21 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5", run: () => root.suspendToDiskSupported ? root.suspendToDisk() : root.session.hibernate() },
             { on: !!root.session && root.session.canSwitchUser, text: i18ndc(root.shellDomain, "@action:button", "Switch &User"),
               glyph: "M9 11 A3.5 3.5 0 1 0 8.99 11 M2.5 19.5 C2.5 13.5 15.5 13.5 15.5 19.5 M16 4.5 A3.5 3.5 0 0 1 16 11 M18.5 14.5 Q21.5 16 21.5 19.5",
               run: () => root.session.switchUser() }
@@ -355,11 +405,19 @@ Item {
         source: "LockOsd.qml"
     }
 
+    Loader {
+        id: touchKeyboard
+        width: parent.width
+        anchors.bottom: parent.bottom
+        active: Qt.platform.pluginName === "xcb"
+        source: "VirtualKeyboard.qml"
+    }
+
     Iris { id: iris; anchors.fill: parent }
 
     // the screen appears softly
     opacity: 0
-    NumberAnimation on opacity { from: 0; to: 1; duration: 450; easing.type: Easing.OutCubic }
+    NumberAnimation on opacity { from: 0; to: 1; duration: Theme.durationReveal; easing.type: Easing.OutCubic }
 
     Component.onCompleted: password.forceActiveFocus()
 }

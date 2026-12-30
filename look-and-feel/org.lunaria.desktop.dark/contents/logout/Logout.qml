@@ -18,8 +18,9 @@ import "timer.js" as Countdown
 
 Item {
     id: root
-    width: screenGeometry.width
-    height: screenGeometry.height
+    // Plasma 6.8 no longer gives the geometry: the window is the screen
+    width: typeof screenGeometry !== "undefined" ? screenGeometry.width : Screen.width
+    height: typeof screenGeometry !== "undefined" ? screenGeometry.height : Screen.height
 
     signal logoutRequested()
     signal haltRequested()
@@ -32,7 +33,11 @@ Item {
     signal lockScreenRequested()
     signal cancelSoftwareUpdateRequested()
 
-    readonly property string domain: "plasma_lookandfeel_org.kde.lookandfeel"
+    // KDE's translations moved to the shell in Plasma 6.8
+    readonly property string domain: {
+        const old = "plasma_lookandfeel_org.kde.lookandfeel";
+        return i18nd(old, "&Cancel") !== "&Cancel" ? old : "plasma_shell_org.kde.plasma.desktop";
+    }
     readonly property string fontFamily: "DM Sans"
     // 1 at 1080p
     readonly property real unit: Math.max(0.6, Math.min(width / 1920, height / 1080))
@@ -47,8 +52,7 @@ Item {
     KCoreAddons.KUser { id: user }
     SessionsModel {
         id: otherSessions
-        includeUnusedSessions: false
-        includeOwnSession: false
+        includeUnusedSessions: false    // your own session is left out by default
     }
 
     // The disc closes over the desktop, then the action runs. The timer runs
@@ -64,6 +68,16 @@ Item {
         }
     }
     Timer { id: act; interval: iris.duration + 40; onTriggered: root.pending() }
+    // Plasma 6.0 and 6.1 install updates on the plain request and do not know
+    // the other one; newer versions have closed this screen by then.
+    function withUpdates(request, plain) {
+        request();
+        fallback.plain = plain;
+        fallback.start();
+    }
+    Timer { id: fallback; property var plain; interval: 3000; onTriggered: plain() }
+    function rebootWithUpdates() { withUpdates(rebootUpdateRequested, rebootRequested); }
+    function haltWithUpdates() { withUpdates(haltUpdateRequested, haltRequested); }
 
     readonly property var actions: {
         const reboot = sdtype === ShutdownType.ShutdownTypeReboot;
@@ -80,11 +94,11 @@ Item {
               glyph: "M12 3 V21 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5",
               run: () => root.suspendRequested(4), stays: true },
             { on: maysd && updates && (reboot || showAll), text: i18ndc(domain, "@action:button Keep short", "Install Updates and Restart"),
-              glyph: updateGlyph, run: () => root.rebootUpdateRequested(), first: reboot },
+              glyph: updateGlyph, run: () => root.rebootWithUpdates(), first: reboot },
             { on: maysd && (reboot || showAll), text: showAll ? i18nd(domain, "&Restart") : i18nd(domain, "&Restart Now"),
               glyph: restartGlyph, run: () => root.rebootRequested(), first: reboot && !updates },
             { on: maysd && updates && (halt || showAll), text: i18ndc(domain, "@action:button Keep short", "Install Updates and Shut Down"),
-              glyph: updateGlyph, run: () => root.haltUpdateRequested(), first: halt || showAll },
+              glyph: updateGlyph, run: () => root.haltWithUpdates(), first: halt || showAll },
             { on: maysd && (halt || showAll), text: showAll ? i18nd(domain, "&Shut Down") : i18nd(domain, "&Shut Down Now"),
               glyph: powerGlyph, run: () => root.haltRequested(), first: (halt || showAll) && !updates },
             { on: canLogout && (logout || showAll), text: showAll ? i18nd(domain, "&Log Out") : i18nd(domain, "&Log Out Now"),
@@ -96,9 +110,9 @@ Item {
     readonly property var countdownAction: {
         switch (sdtype) {
         case ShutdownType.ShutdownTypeReboot:
-            return () => updates ? root.rebootUpdateRequested() : root.rebootRequested();
+            return () => updates ? root.rebootWithUpdates() : root.rebootRequested();
         case ShutdownType.ShutdownTypeHalt:
-            return () => updates ? root.haltUpdateRequested() : root.haltRequested();
+            return () => updates ? root.haltWithUpdates() : root.haltRequested();
         default:
             return () => root.logoutRequested();
         }

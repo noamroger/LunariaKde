@@ -14,8 +14,9 @@ Row {
 
     spacing: Math.round(14 * unit)
 
-    Loader { id: networkLoader; source: "StatusNetwork.qml" }
-    Loader { id: batteryLoader; source: "StatusBattery.qml" }
+    // Loaded in the background: a missing or slow part never holds the screen
+    Loader { id: networkLoader; asynchronous: true; source: "StatusNetwork.qml" }
+    Loader { id: batteryLoader; asynchronous: true; source: "StatusBattery.qml" }
 
     component Line: ShapePath {
         strokeWidth: 2.4
