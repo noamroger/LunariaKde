@@ -22,8 +22,8 @@ toolbutton.raised {
         background-color: var(--lunaria-button-active-checked-color);
     }
     &:visual-focus {
-        border-color: var(--lunaria-accent-color);
-        outline: 1px solid var(--lunaria-accent-color);
+        border: 2px solid var(--lunaria-accent-color);
+        outline: none;
     }
 }
 
@@ -75,9 +75,9 @@ menuitem,
 radiobutton,
 radiodelegate {
     & > indicator {
-        width: 18px;
-        height: 18px;
-        border-radius: 6px;
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
     }
     &:checked > indicator,
     &.indeterminate > indicator {
@@ -93,7 +93,7 @@ radiobutton,
 radiodelegate,
 menuitem.exclusive {
     & > indicator {
-        border-radius: 9px;
+        border-radius: 8px;
     }
 }
 
@@ -147,14 +147,6 @@ itemviewitem:highlighted {
         color: var(--lunaria-highlight-text-color);
         background-color: var(--lunaria-highlight-color);
     }
-}
-
-/* Union keeps 16 px for the boxes of a list, whatever their size here */
-itemviewitem checkbox > indicator,
-itemviewitem > indicator {
-    width: 16px;
-    height: 16px;
-    border-radius: 5px;
 }
 
 /* ---- menus and tooltips */
