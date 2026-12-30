@@ -18,7 +18,7 @@ library=org.kde.kwin.aurorae
 theme=__aurorae__svg__LunariaDark
 
 [kwinrc][WindowSwitcher]
-LayoutName=org.kde.breeze.desktop
+LayoutName=lunaria_switcher
 
 [kwinrc][DesktopSwitcher]
 LayoutName=org.kde.breeze.desktop
