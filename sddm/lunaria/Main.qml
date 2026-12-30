@@ -169,7 +169,8 @@ Rectangle {
             unit: root.unit
             fontFamily: root.fontFamily
             name: root.realName || root.userName
-            picture: root.userIcon
+            // SDDM's stand-in picture is replaced by the initial
+            picture: root.userIcon.endsWith("/faces/.face.icon") ? "" : root.userIcon
         }
 
         PasswordField {
