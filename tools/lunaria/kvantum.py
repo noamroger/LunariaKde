@@ -202,8 +202,8 @@ def drawings(p):
     s.frame("itemview-focused", i, [hover])
     s.frame("itemview-pressed", i, [paint(fill)])
     # selected without the keyboard focus. KDE's Places panel keeps the normal
-    # text colour there: the fill must stay close to the background
-    s.frame("itemview-toggled", i, [paint(accent, tint)])
+    # text colour there: solid blue suits the white text of the dark mode only
+    s.frame("itemview-toggled", i, [paint(accent, tint) if light else paint(fill)])
     s.icon("expand-itemview-normal", 8, box(0, 0, 8, 8, 0, "#000000"))
 
     # ---- table headers: flat, a hairline below, a short line between two
@@ -368,7 +368,7 @@ def settings(p):
         "button.color": p["button"], "light.color": "#FFFFFF" if light else "#33383F",
         "mid.light.color": p["alt"] if light else "#24272C", "dark.color": "#C6CED9" if light else "#050608",
         "mid.color": "#DDE3EB" if light else "#2A2E34",
-        "highlight.color": p["accent_fill"], "inactive.highlight.color": mix(p["view"], p["accent"], 0.30),
+        "highlight.color": p["accent_fill"], "inactive.highlight.color": mix(p["view"], p["accent"], 0.30) if light else p["accent_fill"],
         "text.color": fg, "window.text.color": fg, "button.text.color": fg, "disabled.text.color": faded,
         "tooltip.base.color": SHELL["alt"], "tooltip.text.color": SHELL["fg"],
         "highlight.text.color": p["sel_fg"], "inactive.highlight.text.color": fg,

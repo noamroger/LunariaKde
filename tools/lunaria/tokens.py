@@ -54,7 +54,7 @@ PALETTES = {
         "glyph": "#F2F4F7", "glyph_inactive": "#6B7480",
         "pill": "#1D2025", "pill_border": "#FFFFFF", "pill_border_op": 0.04,
         "btn_hover": "#2C3037",
-        "accent_fill": "#1D70E2",
+        "accent_fill": "#1A68D6",
         "accent_text": "#5AA3FF", "fg_muted": "#969CA5",
         "negative_text": "#F7777B", "neutral_text": "#F5B340",
         "positive_text": "#3DD68C", "visited_text": "#A68CFA",

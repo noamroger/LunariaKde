@@ -13,6 +13,7 @@
   background in the app style and the color schemes. Links, warnings, errors
   and secondary text are a little darker in light mode, and the blue behind
   white text is slightly deeper.
+- Uninstalling also removes the Kvantum setting that pointed to Lunaria.
 - Dark mode no longer has flat grey buttons.
 
 ### For developers

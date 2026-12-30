@@ -75,8 +75,8 @@ ForegroundPositive=61,214,140
 ForegroundVisited=166,140,250
 
 [Colors:Selection]
-BackgroundAlternate=29,112,226
-BackgroundNormal=29,112,226
+BackgroundAlternate=26,104,214
+BackgroundNormal=26,104,214
 DecorationFocus=47,140,255
 DecorationHover=90,163,255
 ForegroundActive=255,255,255
