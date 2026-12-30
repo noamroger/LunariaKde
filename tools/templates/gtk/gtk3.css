@@ -1,0 +1,98 @@
+/* ------------------------------------------------------------ GTK 3 only */
+
+/* windows that draw their own title bar: same rim as the frames of KWin (GTK
+   paints the last shadow on top). GTK 3
+   does not clip the content to the window, so the bottom corners stay small
+   enough for a square content to end inside the rim. */
+decoration {
+  border-radius: @@inner@@px @@inner@@px 8px 8px;
+  box-shadow: 0 6px 40px alpha(#000000, 0.16), 0 1px 14px alpha(#000000, 0.10),
+    0 0 0 @@edge@@px alpha(#000000, 0.10), 0 0 0 @@rim@@px alpha(@l_card, 0.80); }
+decoration:backdrop {
+  box-shadow: 0 6px 40px transparent, 0 1px 14px alpha(#000000, 0.12),
+    0 0 0 @@edge@@px alpha(#000000, 0.08), 0 0 0 @@rim@@px alpha(@l_card, 0.80); }
+window.csd.background { border-radius: 0 0 8px 8px; }
+window.csd.unified, window.csd.unified decoration, window.csd.unified decoration-overlay { border-radius: @@inner@@px; }
+.maximized.background, .fullscreen.background, .tiled.background, .tiled-left.background, .tiled-right.background,
+.tiled-top.background, .tiled-bottom.background { border-radius: 0; }
+.tiled decoration, .tiled-top decoration, .tiled-left decoration, .tiled-right decoration, .tiled-bottom decoration,
+.maximized decoration, .fullscreen decoration { border-radius: 0; box-shadow: 0 0 0 20px transparent; }
+.popup decoration { box-shadow: none; border-radius: @@popup@@px; }
+.ssd decoration { box-shadow: none; border-radius: 0; }
+messagedialog.csd decoration, dialog.csd.message decoration, messagedialog.csd.background { border-radius: @@inner@@px; }
+tooltip.csd decoration, .csd.popup decoration, tooltip decoration { box-shadow: none; }
+.csd headerbar.titlebar, .csd .titlebar { border-radius: @@inner@@px @@inner@@px 0 0; }
+.csd .titlebar headerbar { border-radius: 0; }
+.csd .titlebar headerbar:first-child { border-top-left-radius: @@inner@@px; }
+.csd .titlebar headerbar:last-child { border-top-right-radius: @@inner@@px; }
+.maximized headerbar, .maximized .titlebar, .fullscreen headerbar, .fullscreen .titlebar,
+.tiled headerbar, .tiled .titlebar, .tiled-left .titlebar, .tiled-right .titlebar { border-radius: 0; }
+.titlebar:not(headerbar) { padding: 0; }
+.default-decoration { padding: 2px 8px; min-height: 36px; }
+
+/* window buttons: one pill for the three. GTK draws its own icons there: hide
+   them and draw ours as the background. */
+headerbar > box.right, .titlebar > box.right, headerbar > box.left, .titlebar > box.left {
+  background-color: @l_card; border-radius: 999px; margin: 6px 0; box-shadow: 0 1px 3px alpha(#000000, 0.06); }
+headerbar button.titlebutton, .titlebar button.titlebutton {
+  background-color: transparent; background-image: none; background-repeat: no-repeat; background-position: center;
+  border: none; box-shadow: none; border-radius: 999px; margin: 0 -3px; padding: 0; min-width: 36px; min-height: 32px; color: @l_fg; }
+headerbar button.titlebutton:first-child, .titlebar button.titlebutton:first-child { margin-left: 0; }
+headerbar button.titlebutton.close, .titlebar button.titlebutton.close { margin-right: 0; }
+button.titlebutton.minimize image, button.titlebutton.maximize image, button.titlebutton.close image { opacity: 0; }
+@@buttons3@@
+
+/* menus */
+menu, .menu, .context-menu {
+  background-color: @l_card; color: @l_fg; border: 1px solid @l_line; border-radius: @@popup@@px; padding: 6px; margin: 0; }
+window.background.popup { background-color: transparent; }
+menu separator, .menu separator { background-color: @l_line; margin: 4px 6px; }
+menu menuitem, .menu menuitem { border-radius: @@item@@px; padding: 5px 9px; min-height: 20px; color: @l_fg; }
+menu menuitem:hover, .menu menuitem:hover { background-color: @l_accent; color: @l_accent_fg; }
+menu menuitem:hover label, menu menuitem:hover image, menu menuitem:hover accelerator, menu menuitem:hover arrow { color: @l_accent_fg; }
+menu menuitem:disabled, menu menuitem:disabled label { color: @l_off; background: none; }
+menuitem accelerator { color: @l_dim; }
+menuitem check, menuitem radio { min-width: 13px; min-height: 13px; }
+menubar > menuitem { border-radius: @@item@@px; padding: 5px 9px; color: @l_fg; box-shadow: none; }
+menubar > menuitem:hover { background-color: @l_hover; color: @l_fg; box-shadow: none; }
+menubar > menuitem:hover label { color: @l_fg; }
+
+popover.background {
+  background-color: @l_card; color: @l_fg; border: 1px solid @l_line; border-radius: @@popup@@px;
+  box-shadow: 0 4px 16px alpha(#000000, 0.18); padding: 4px; }
+popover.background > list, popover.background > .view, popover.background list, popover.background .view { background-color: transparent; }
+popover.background separator { background-color: @l_line; }
+modelbutton.flat, .menuitem.button.flat { border-radius: @@item@@px; padding: 5px 9px; min-height: 22px; background: none; color: @l_fg; }
+modelbutton.flat:hover, .menuitem.button.flat:hover { background-color: @l_hover; }
+
+/* combo boxes */
+combobox arrow { color: @l_dim; }
+combobox button.combo { padding: 3px 10px; }
+
+/* check boxes and bars in lists */
+treeview.view check, treeview.view radio { min-width: 15px; min-height: 15px; }
+treeview.view check:selected:not(:checked), treeview.view radio:selected:not(:checked) { border-color: @l_accent_fg; background-color: transparent; }
+treeview.view check:selected:checked, treeview.view radio:selected:checked { background-color: @l_accent_fg; color: @l_accent; border-color: @l_accent_fg; }
+treeview.view.progressbar { background-color: @l_accent; background-image: none; border-radius: 999px; }
+treeview.view.trough { background-color: @l_track; border-radius: 999px; }
+
+/* scrollbars: no groove */
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider { min-width: 4px; min-height: 4px; border-width: 2px; background-color: alpha(@l_fg, 0.35); }
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).vertical slider { min-height: 40px; }
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).horizontal slider { min-width: 40px; }
+
+/* dialogs: separate buttons instead of a split bar */
+messagedialog .dialog-action-area button, .dialog-action-area > button { border: 1px solid @l_line; border-radius: @@field@@px; margin: 0 3px; }
+messagedialog .dialog-action-area { margin: 0 10px 12px 10px; }
+messagedialog .titlebar { min-height: 12px; background: none; box-shadow: none; }
+.path-bar.linked > button, .path-bar button { border-radius: @@item@@px; border-color: transparent; background-color: transparent; margin: 0 1px; }
+.path-bar.linked > button:checked { background-color: alpha(@l_accent, 0.16); color: @l_accent; }
+.path-bar.linked > button:checked label, .path-bar.linked > button:checked image { color: @l_accent; }
+filechooser .dialog-action-box { border-top: 1px solid @l_line; }
+filechooser actionbar > revealer > box { background-color: @l_window; }
+placessidebar row { min-height: 32px; }
+
+/* libhandy */
+list.content { background-color: transparent; border: none; box-shadow: none; }
+list.content > row { background-color: @l_view; border: 1px solid @l_line; border-radius: @@card@@px; margin-bottom: 6px; }
+list.content > row:last-child { margin-bottom: 0; }

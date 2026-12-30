@@ -1,0 +1,12 @@
+@define-color theme_bg_color_breeze #0c0e11;
+@define-color theme_fg_color_breeze #f2f4f7;
+@define-color theme_base_color_breeze #17191d;
+@define-color theme_text_color_breeze #f2f4f7;
+@define-color theme_selected_bg_color_breeze #2f8cff;
+@define-color theme_selected_fg_color_breeze #ffffff;
+@define-color theme_button_background_normal_breeze #1d2025;
+@define-color link_color_breeze #5aa3ff;
+@define-color link_visited_color_breeze #a68cfa;
+@define-color error_color_breeze #f2555a;
+@define-color warning_color_breeze #f5b340;
+@define-color success_color_breeze #3dd68c;
