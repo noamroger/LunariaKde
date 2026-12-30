@@ -1,38 +1,38 @@
 # shellcheck shell=bash
-# Icon theme (Lunaria over WhiteSur or Papirus) and the launcher logo.
-ICONS_LIGHT=Papirus-Light
-ICONS_DARK=Papirus-Dark
+# Icon theme (Lunaria, or WhiteSur / Papirus with --no-icons) and the launcher logo.
+ICONS_LIGHT=breeze
+ICONS_DARK=breeze-dark
 ICONS="$ICONS_LIGHT"
 LUNARIA_ICONS=1
-packages apt papirus-icon-theme
-packages dnf papirus-icon-theme
-packages pacman papirus-icon-theme
-packages zypper papirus-icon-theme
-add_flag --no-icons LUNARIA_ICONS 0 "keep WhiteSur (or Papirus) icons, not the Lunaria icon set"
+add_flag --no-icons LUNARIA_ICONS 0 "WhiteSur (or Papirus) icons, not the Lunaria icon set"
 add_option --logo LOGO sparkle NAME "launcher logo: sparkle (default), orbit, crescent, halo, classic, or a .svg/.png file"
 
+icons_theme_installed() { # icons_theme_installed <folder name>
+  [ -d "$DATA/icons/$1" ] || [ -d "/usr/share/icons/$1" ]
+}
+
 icons_fetch() {
-  # WhiteSur icons: blue folders and glossy, rounded app icons, closest to the videos
-  if can_download; then
-    if [ -d "$DATA/icons/WhiteSur" ]; then
+  # The Lunaria set needs no other pack: Breeze, part of Plasma, has the rest
+  if [ "$LUNARIA_ICONS" = 1 ]; then return 0; fi
+  if icons_theme_installed Papirus-Light; then ICONS_LIGHT=Papirus-Light; ICONS_DARK=Papirus-Dark; fi
+  if [ -d "$DATA/icons/WhiteSur" ]; then
+    ICONS_LIGHT=WhiteSur; ICONS_DARK=WhiteSur-dark
+  elif can_download && have git; then
+    say "WhiteSur icons…"
+    if git clone -q --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git "$TMP/whitesur" \
+       && (cd "$TMP/whitesur" && ./install.sh -d "$DATA/icons" >/dev/null); then
       ICONS_LIGHT=WhiteSur; ICONS_DARK=WhiteSur-dark
-    elif have git; then
-      say "WhiteSur icons…"
-      if git clone -q --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git "$TMP/whitesur" \
-         && (cd "$TMP/whitesur" && ./install.sh -d "$DATA/icons" >/dev/null); then
-        ICONS_LIGHT=WhiteSur; ICONS_DARK=WhiteSur-dark
-      else
-        warn "WhiteSur not installed: using Papirus icons."
-      fi
+    else
+      warn "WhiteSur not installed: using ${ICONS_LIGHT%-Light} icons."
     fi
   fi
   # some WhiteSur installs only have the light variant
   if [ "$ICONS_DARK" = WhiteSur-dark ] && [ ! -d "$DATA/icons/WhiteSur-dark" ]; then ICONS_DARK=WhiteSur; fi
 }
 
-# The same drawings for both variants. Each copy falls back to the icon pack
-# that suits its colours (WhiteSur or Papirus, then Breeze) for the icons
-# Lunaria does not draw (brand logos, toolbar and status icons).
+# The same drawings for both variants. Each copy falls back to the Breeze icons
+# of its colours for what Lunaria does not draw. Applications that bring their
+# own icon (Firefox, Discord...) keep it.
 install_icon_theme() { # install_icon_theme <folder> <display name> <fallbacks>
   local dest="$DATA/icons/$1"
   local -a fallbacks
@@ -42,7 +42,7 @@ install_icon_theme() { # install_icon_theme <folder> <display name> <fallbacks>
   sed -i -e "s/^Name=.*/Name=$2/" -e "s/^Inherits=.*/Inherits=$3,hicolor/" "$dest/index.theme"
   # light symbols on the dark variant (KDE recolours them anyway, GTK does not)
   if [ "$1" = Lunaria-Dark ]; then
-    find "$dest/status" -type f -name '*.svg' -exec sed -i 's/color:#232629/color:#F2F4F7/' {} +
+    find "$dest/status" "$dest/symbols" -type f -name '*.svg' -exec sed -i 's/color:#232629/color:#F2F4F7/' {} +
   fi
   # status, action and other icons the fallback themes draw keep their own
   # look instead of a Lunaria drawing with a similar name (see the script)
@@ -54,8 +54,8 @@ icons_files() {
   local apps="$DATA/icons/hicolor/scalable/apps"
   mkdir -p "$apps"
   if [ "$LUNARIA_ICONS" = 1 ] && [ -f "$HERE/icon-theme/Lunaria/index.theme" ]; then
-    install_icon_theme Lunaria "Lunaria" "$ICONS_LIGHT,breeze"
-    install_icon_theme Lunaria-Dark "Lunaria Dark" "$ICONS_DARK,breeze-dark"
+    install_icon_theme Lunaria "Lunaria" breeze
+    install_icon_theme Lunaria-Dark "Lunaria Dark" breeze-dark,breeze
     ICONS_LIGHT=Lunaria; ICONS_DARK=Lunaria-Dark
   fi
   ICONS="$(by_variant "$ICONS_LIGHT" "$ICONS_DARK")"
