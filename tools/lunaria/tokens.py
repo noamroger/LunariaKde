@@ -19,12 +19,26 @@ PALETTES = {
         "link": "#3F78F2", "visited": "#7B5CF5",
         "negative": "#E5484D", "neutral": "#F5A524", "positive": "#30A46C",
         "sel_bg": "#4781FF", "sel_fg": "#FFFFFF",
-        "title_bg": "#F5F8FB", "title_border": "#FFFFFF", "title_border_op": 0.95,
-        "rim": 2, "outline": "#000000", "outline_op": 0.07,
-        "shadow": 0.16, "shadow_inactive": 0.09,
-        "glyph": "#111318", "glyph_inactive": "#9AA1AB",
-        "pill": "#FFFFFF", "pill_border": "#000000", "pill_border_op": 0.05,
+        "title_bg": "#F5F8FB", "outline": "#000000", "outline_op": 0.07,
+        "glyph": "#111318",
+        "pill": "#FFFFFF",
         "btn_hover": "#E8EDF4",
+        # text and fills that must reach 4.5:1 (the plain accent and status
+        # colours are too light under or as text)
+        "accent_fill": "#2F6BEE",      # behind white text
+        "accent_text": "#2F66E0", "fg_muted": "#5F6874",
+        "negative_text": "#C9343A", "neutral_text": "#A05E00",
+        "positive_text": "#1B7A4B", "visited_text": "#6A48EE",
+        "field": "#FFFFFF", "card": "#FFFFFF", "row": "#F6F8FB",
+        "ink": "#000000",              # borders and hover, at the opacities below
+        "hairline_op": 0.10, "field_border_op": 0.16,
+        "tint_op": 0.20,               # accent behind a selected or checked item
+        "hover_op": 0.05,              # "outline" colour behind a hovered item
+        "groove": "#D9E0EA",           # empty part of sliders and progress bars
+        # window frame: rim, title, pill of buttons
+        "frame_rim": "#FFFFFF", "frame_rim_op": 0.80, "shadow_set": "light",
+        "title_fg": "#1C1C1C", "title_fg_inactive": "#5C626B",
+        "glyph_unfocused": "#5C626B", "pill_shadow": 0.075,
     },
     # LunariaOS dark mode: near-black neutral windows, #17191D cards
     "dark": {
@@ -37,12 +51,23 @@ PALETTES = {
         "link": "#5AA3FF", "visited": "#A68CFA",
         "negative": "#F2555A", "neutral": "#F5B340", "positive": "#3DD68C",
         "sel_bg": "#2F8CFF", "sel_fg": "#FFFFFF",
-        "title_bg": "#0C0E11", "title_border": "#C9D3E0", "title_border_op": 0.30,
-        "rim": 2, "outline": "#000000", "outline_op": 0.5,
-        "shadow": 0.45, "shadow_inactive": 0.25,
-        "glyph": "#F2F4F7", "glyph_inactive": "#6B7480",
-        "pill": "#1D2025", "pill_border": "#FFFFFF", "pill_border_op": 0.04,
+        "title_bg": "#0C0E11", "outline": "#000000", "outline_op": 0.5,
+        "glyph": "#F2F4F7",
+        "pill": "#1D2025",
         "btn_hover": "#2C3037",
+        "accent_fill": "#1A68D6",
+        "accent_text": "#5AA3FF", "fg_muted": "#969CA5",
+        "negative_text": "#F7777B", "neutral_text": "#F5B340",
+        "positive_text": "#3DD68C", "visited_text": "#A68CFA",
+        "field": "#121418", "card": "#17191D", "row": "#1B1E22",
+        "ink": "#FFFFFF",
+        "hairline_op": 0.09, "field_border_op": 0.17,
+        "tint_op": 0.30,
+        "hover_op": 0.07,
+        "groove": "#33383F",
+        "frame_rim": "#1C1E22", "frame_rim_op": 0.87, "shadow_set": "dark",
+        "title_fg": "#FFFFFF", "title_fg_inactive": "#A3A9B2",
+        "glyph_unfocused": "#A3A9B2", "pill_shadow": 0,
     },
 }
 
@@ -60,6 +85,10 @@ SHELL = {
     "negative": "#F2555A", "neutral": "#F5B340", "positive": "#3DD68C",
     "sel_bg": "#4781FF", "sel_fg": "#FFFFFF",
     "title_bg": "#0E1923",
+    # same names as in PALETTES: here the plain colours can already be read
+    "accent_fill": "#4781FF", "accent_text": "#6FA3FA", "fg_muted": "#A7B0BC",
+    "negative_text": "#F2555A", "neutral_text": "#F5B340", "positive_text": "#3DD68C",
+    "visited_text": "#A68CFA", "row": "#1A2733",
 }
 
 # ---------------------------------------------------------------- opacity
@@ -75,19 +104,32 @@ WINDOW_OPACITY = 0.93
 
 # ---------------------------------------------------------------- radii (px)
 RADIUS = {
-    "window": 18,        # window frame
+    "window": 24,        # window frame, outside of the rim (20 inside)
     "popup": 18,         # popups of the bar (Plasma dialogs)
     "panel": 16,         # the bar itself
     "tooltip": 14,
     "card": 12,          # a card or row inside a popup
     "field": 12,         # text fields
     "item": 10,          # highlight behind a list or grid item
+    "button": 18,        # push and tool buttons: a pill up to 36 px high
+    "box": 14,           # group boxes and tab pages in the Qt apps
+    "menu": 10,          # menus and tooltips of the apps (KWin blurs 10 at most)
 }
 
 # ---------------------------------------------------------------- spacing (px)
 SPACING = {
     "popup_rim": 7,      # glass visible around the card of a popup
-    "shadow": 28,        # width of the window shadow
+    "window_shadow": 40,  # room for the shadow around a window
+}
+
+# ---------------------------------------------------------------- window frame
+WINDOW_RIM = 4           # translucent edge around a window (px)
+# Layers that add up: (darkness at the edge, width in px, falloff). The narrow
+# one is the shadow of the LunariaOS screenshots, the wide one lifts the window
+# in use above the others.
+WINDOW_SHADOW = {
+    "light": {"active": [(0.070, 16, 1), (0.075, 40, 2)], "inactive": [(0.070, 16, 1)]},
+    "dark": {"active": [(0.12, 16, 1), (0.20, 40, 2)], "inactive": [(0.12, 16, 1)]},
 }
 
 # ---------------------------------------------------------------- motion (ms)
