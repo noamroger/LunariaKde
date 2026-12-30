@@ -8,6 +8,7 @@ CornerMenu CornerMenu.qml
 Frost Frost.qml
 Iris Iris.qml
 PasswordField PasswordField.qml
+ServiceCheck ServiceCheck.qml
 SessionButton SessionButton.qml
 StatusBattery StatusBattery.qml
 StatusNetwork StatusNetwork.qml

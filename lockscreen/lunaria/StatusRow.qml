@@ -14,9 +14,17 @@ Row {
 
     spacing: Math.round(14 * unit)
 
-    // Loaded in the background: a missing or slow part never holds the screen
-    Loader { id: networkLoader; asynchronous: true; source: "StatusNetwork.qml" }
-    Loader { id: batteryLoader; asynchronous: true; source: "StatusBattery.qml" }
+    // Each part is loaded once its service has answered, so that a missing or
+    // frozen one never holds the password field
+    component Check: Loader {
+        property string service
+        readonly property bool answers: !!item && item.answers
+        Component.onCompleted: setSource("ServiceCheck.qml", { service: service })
+    }
+    Check { id: networkCheck; service: "org.freedesktop.NetworkManager" }
+    Check { id: batteryCheck; service: "org.freedesktop.UPower" }
+    Loader { id: networkLoader; active: networkCheck.answers; asynchronous: true; source: "StatusNetwork.qml" }
+    Loader { id: batteryLoader; active: batteryCheck.answers; asynchronous: true; source: "StatusBattery.qml" }
 
     component Line: ShapePath {
         strokeWidth: 2.4
