@@ -6,9 +6,13 @@ b all
 }
 /height: containment ? sidePanel\.referenceRect\.height - /{
 /y: desktop\.y + (containment ? referenceRect\.y : 0)/{
+/result += rect\.x;/{
+/sidePanel\.width, screenRect\.y, screenRect\.width - sidePanel\.width/{
 s/height: containment ? sidePanel\.referenceRect\.height - /&16 - /
 s/y: desktop\.y + (containment ? referenceRect\.y : 0)/& + 8/
 s/result += rect\.x;/result += rect.x + (sideBarOnRightEdge ? -8 : 8);/
 s/sidePanel\.width, screenRect\.y, screenRect\.width - sidePanel\.width/sidePanel.width + 8, screenRect.y, screenRect.width - sidePanel.width - 8/
+}
+}
 }
 }
