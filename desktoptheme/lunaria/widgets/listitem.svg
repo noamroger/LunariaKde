@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="327" viewBox="0 0 46 327">
+<style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#F2F5F8;}.ColorScheme-Background{color:#0E1923;}.ColorScheme-Highlight{color:#4781FF;}.ColorScheme-HighlightedText{color:#FFFFFF;}.ColorScheme-NegativeText{color:#F2555A;}</style>
+<g id="normal-topleft"><rect x="0" y="2" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 2)"></g></g>
+<g id="normal-topright"><rect x="34" y="2" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 2)"></g></g>
+<g id="normal-bottomleft"><rect x="0" y="36" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 36)"></g></g>
+<g id="normal-bottomright"><rect x="34" y="36" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 36)"></g></g>
+<g id="normal-top"><rect x="10" y="2" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 2)"></g></g>
+<g id="normal-bottom"><rect x="10" y="36" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 36)"></g></g>
+<g id="normal-left"><rect x="0" y="12" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 12)"></g></g>
+<g id="normal-right"><rect x="34" y="12" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 12)"></g></g>
+<g id="normal-center"><rect x="10" y="12" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 12)"></g></g>
+<rect id="normal-hint-left-margin" x="0" y="50" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="normal-hint-top-margin" x="0" y="56" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<rect id="normal-hint-right-margin" x="0" y="66" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="normal-hint-bottom-margin" x="0" y="72" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<g id="hover-topleft"><rect x="0" y="82" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 82)"><path d="M1 10A9 9 0 0 1 10 1L10 10Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-topright"><rect x="34" y="82" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 82)"><path d="M9 10A9 9 0 0 0 0 1L0 10Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-bottomleft"><rect x="0" y="116" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 116)"><path d="M1 0A9 9 0 0 0 10 9L10 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-bottomright"><rect x="34" y="116" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 116)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-top"><rect x="10" y="82" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 82)"><rect x="0" y="1" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-bottom"><rect x="10" y="116" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 116)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-left"><rect x="0" y="92" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 92)"><rect x="1" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-right"><rect x="34" y="92" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 92)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<g id="hover-center"><rect x="10" y="92" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 92)"><rect width="24" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+<rect id="hover-hint-left-margin" x="0" y="130" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="hover-hint-top-margin" x="0" y="136" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<rect id="hover-hint-right-margin" x="0" y="146" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="hover-hint-bottom-margin" x="0" y="152" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<g id="pressed-topleft"><rect x="0" y="162" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 162)"><path d="M1 10A9 9 0 0 1 10 1L10 10Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-topright"><rect x="34" y="162" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 162)"><path d="M9 10A9 9 0 0 0 0 1L0 10Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-bottomleft"><rect x="0" y="196" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 196)"><path d="M1 0A9 9 0 0 0 10 9L10 0Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-bottomright"><rect x="34" y="196" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 196)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-top"><rect x="10" y="162" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 162)"><rect x="0" y="1" width="24" height="9" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-bottom"><rect x="10" y="196" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 196)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-left"><rect x="0" y="172" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 172)"><rect x="1" y="0" width="9" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-right"><rect x="34" y="172" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 172)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<g id="pressed-center"><rect x="10" y="172" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 172)"><rect width="24" height="24" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.8"/></g></g>
+<rect id="pressed-hint-left-margin" x="0" y="210" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="pressed-hint-top-margin" x="0" y="216" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<rect id="pressed-hint-right-margin" x="0" y="226" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="pressed-hint-bottom-margin" x="0" y="232" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<g id="section-topleft"><rect x="0" y="242" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 242)"><path d="M1 10A9 9 0 0 1 10 1L10 10Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-topright"><rect x="34" y="242" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 242)"><path d="M9 10A9 9 0 0 0 0 1L0 10Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-bottomleft"><rect x="0" y="276" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 276)"><path d="M1 0A9 9 0 0 0 10 9L10 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-bottomright"><rect x="34" y="276" width="10" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 276)"><path d="M9 0A9 9 0 0 1 0 9L0 0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-top"><rect x="10" y="242" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 242)"><rect x="0" y="1" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-bottom"><rect x="10" y="276" width="24" height="10" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 276)"><rect x="0" y="0" width="24" height="9" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-left"><rect x="0" y="252" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 252)"><rect x="1" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-right"><rect x="34" y="252" width="10" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(34 252)"><rect x="0" y="0" width="9" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<g id="section-center"><rect x="10" y="252" width="24" height="24" fill="#000000" fill-opacity="0.002"/><g transform="translate(10 252)"><rect width="24" height="24" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/></g></g>
+<rect id="section-hint-left-margin" x="0" y="290" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="section-hint-top-margin" x="0" y="296" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<rect id="section-hint-right-margin" x="0" y="306" width="8" height="2" fill="#000000" fill-opacity="0.002"/>
+<rect id="section-hint-bottom-margin" x="0" y="312" width="2" height="6" fill="#000000" fill-opacity="0.002"/>
+<g id="separator"><rect x="0" y="322" width="24" height="1" fill="#000000" fill-opacity="0.002"/><g transform="translate(0 322)"><rect x="0" y="0" width="24" height="1" rx="0" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.1"/></g></g>
+</svg>
