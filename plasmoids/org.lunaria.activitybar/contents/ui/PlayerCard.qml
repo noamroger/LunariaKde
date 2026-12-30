@@ -61,7 +61,7 @@ GlassCard {
             anchors.fill: parent
             radius: width / 2
             color: Qt.rgba(1, 1, 1, ma.containsMouse && btn.enabledState ? 0.14 : 0)
-            Behavior on color { ColorAnimation { duration: 120 } }
+            Behavior on color { ColorAnimation { duration: Theme.durationHover } }
         }
         Glyph {
             anchors.centerIn: parent
@@ -69,7 +69,7 @@ GlassCard {
             name: btn.glyph
             color: btn.active ? card.accentLight : "white"
             scale: ma.pressed ? 0.84 : 1
-            Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutBack } }
+            Behavior on scale { NumberAnimation { duration: Theme.durationPress; easing.type: Easing.OutCubic } }
         }
         Rectangle { // "on" dot, Spotify style
             visible: btn.active
@@ -183,7 +183,7 @@ GlassCard {
                 height: width; radius: width / 2
                 color: Qt.darker(card.accent, 1.6)
                 border.color: "white"; border.width: 2.5
-                Behavior on width { NumberAnimation { duration: 120 } }
+                Behavior on width { NumberAnimation { duration: Theme.durationHover; easing.type: Easing.OutCubic } }
             }
             MouseArea {
                 id: seek
