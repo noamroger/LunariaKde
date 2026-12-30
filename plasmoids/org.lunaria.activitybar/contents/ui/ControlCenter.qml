@@ -17,6 +17,7 @@ GlassCard {
     readonly property var network: bar.network
     readonly property var bluetooth: bar.bluetooth
     readonly property var volume: bar.volume
+    property bool noClipboard: false
     readonly property var brightness: brightnessLoader.item
     readonly property var power: powerLoader.item
     readonly property var night: nightLoader.item
@@ -224,6 +225,7 @@ GlassCard {
             IconButton {
                 icon: "edit-paste-symbolic"
                 label: i18n("Clipboard")
+                visible: !card.noClipboard
                 onClicked: card.go("clipboard")
             }
             IconButton {
@@ -259,7 +261,11 @@ GlassCard {
             else source = "";
         }
         // a library is missing (Plasma 6.0 has no clipboard module)
-        onStatusChanged: if (status === Loader.Error) card.page = ""
+        onStatusChanged: {
+            if (status !== Loader.Error) return;
+            if (card.page === "clipboard") card.noClipboard = true;
+            card.page = "";
+        }
         focus: true
     }
     onPageChanged: pages.load()
