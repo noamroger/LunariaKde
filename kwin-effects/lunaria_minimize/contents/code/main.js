@@ -1,130 +1,98 @@
 // Lunaria: minimize / restore windows to and from their taskbar icon.
-// Minimize: the window shrinks while sliding toward the icon (InQuart curve).
-// Restore: it springs out of the icon with a bounce (OutBack).
+// Minimize: the window shrinks into the icon. Restore: it comes back out of it.
 // On the way the window turns into frosted glass (shaders/lunaria_glass.frag).
+// A window without an icon in the bar shrinks a little and fades on the spot.
+// Reduced motion (set-motion.sh): a short fade, nothing moves.
 "use strict";
 
-const lunariaMinimize = {
-    loadConfig() {
-        lunariaMinimize.minDuration = animationTime(effect.readConfig("MinimizeDuration", 420));
-        lunariaMinimize.restoreDuration = animationTime(effect.readConfig("RestoreDuration", 480));
-    },
+// >>> motion tokens, written by tools/lunaria/motion.py: do not edit
+const DURATION = { press: 120, hover: 150, resize: 260, reveal: 360, leave: 200, scene: 900, loop: 1600 };
+// <<<
+const CURVE = QEasingCurve.OutCubic;
 
-    shader: 0,
+class LunariaMinimizeEffect {
+    constructor() {
+        effect.configChanged.connect(this.loadConfig.bind(this));
+        effect.animationEnded.connect(window => window.setData(Effect.WindowForceBlurRole, null));
+        this.loadConfig();
+        this.shader = LunariaMinimizeEffect.loadShader();
+        effects.windowAdded.connect(this.manage.bind(this));
+        for (const window of effects.stackingOrder) {
+            this.manage(window);
+        }
+    }
 
-    loadShader() {
+    static loadShader() {
         try {
-            lunariaMinimize.shader = effect.addFragmentShader(
-                Effect.MapTexture | Effect.Modulate | Effect.AdjustSaturation, "lunaria_glass.frag");
+            return effect.addFragmentShader(Effect.MapTexture | Effect.Modulate | Effect.AdjustSaturation,
+                                            "lunaria_glass.frag");
         } catch (e) {
             print("Lunaria: glass shader unavailable, using a plain animation: " + e);
-            lunariaMinimize.shader = 0;
+            return 0;
         }
-    },
+    }
 
-    run(window, duration, animations, glassFrom, glassTo, glassCurve) {
-        const settings = { window: window, duration: duration, keepAlive: false, animations: animations };
-        if (lunariaMinimize.shader) {
-            settings.fragmentShader = lunariaMinimize.shader;
-            animations.push({ type: Effect.ShaderUniform, uniform: "glass",
-                              from: glassFrom, to: glassTo, curve: glassCurve });
-        }
-        return animate(settings);
-    },
+    loadConfig() {
+        this.instant = animationTime(1000) <= 1;    // animation speed "Instant"
+        this.reduced = effect.readConfig("ReducedMotion", false);
+        this.duration = animationTime(this.reduced ? DURATION.hover : DURATION.reveal);
+    }
 
-    offset(windowRect, iconRect) {
-        return {
-            value1: iconRect.x - windowRect.x - (windowRect.width - iconRect.width) / 2,
-            value2: iconRect.y - windowRect.y - (windowRect.height - iconRect.height) / 2
-        };
-    },
-
-    minimize(window) {
-        if (effects.hasActiveFullScreenEffect) {
-            return;
-        }
-        const icon = window.iconGeometry;
-        if (icon.width == 0 || icon.height == 0) {
-            return;
-        }
-        if (window.lunariaRestore) {
-            if (redirect(window.lunariaRestore, Effect.Backward)) {
-                return;
-            }
-            cancel(window.lunariaRestore);
-            delete window.lunariaRestore;
-        }
-        if (window.lunariaMin) {
-            if (redirect(window.lunariaMin, Effect.Forward)) {
-                return;
-            }
-            cancel(window.lunariaMin);
-        }
-        const rect = window.geometry;
-        window.setData(Effect.WindowForceBlurRole, true);
-        window.lunariaMin = lunariaMinimize.run(window, lunariaMinimize.minDuration, [
-                { type: Effect.Size, curve: QEasingCurve.InQuart,
-                  from: { value1: rect.width, value2: rect.height },
-                  to: { value1: icon.width, value2: icon.height } },
-                { type: Effect.Translation, curve: QEasingCurve.InCubic,
-                  from: { value1: 0, value2: 0 }, to: lunariaMinimize.offset(rect, icon) },
-                { type: Effect.Opacity, curve: QEasingCurve.InQuint, from: 1, to: 0 }
-            ], 0, 1, QEasingCurve.OutCubic);
-    },
-
-    restore(window) {
-        if (effects.hasActiveFullScreenEffect) {
-            return;
-        }
-        const icon = window.iconGeometry;
-        if (icon.width == 0 || icon.height == 0) {
-            return;
-        }
-        if (window.lunariaMin) {
-            if (redirect(window.lunariaMin, Effect.Backward)) {
-                return;
-            }
-            cancel(window.lunariaMin);
-            delete window.lunariaMin;
-        }
-        if (window.lunariaRestore) {
-            if (redirect(window.lunariaRestore, Effect.Forward)) {
-                return;
-            }
-            cancel(window.lunariaRestore);
-        }
-        const rect = window.geometry;
-        window.setData(Effect.WindowForceBlurRole, true);
-        window.lunariaRestore = lunariaMinimize.run(window, lunariaMinimize.restoreDuration, [
-                { type: Effect.Size, curve: QEasingCurve.OutBack,
-                  from: { value1: icon.width, value2: icon.height },
-                  to: { value1: rect.width, value2: rect.height } },
-                { type: Effect.Translation, curve: QEasingCurve.OutCubic,
-                  from: lunariaMinimize.offset(rect, icon), to: { value1: 0, value2: 0 } },
-                { type: Effect.Opacity, curve: QEasingCurve.OutCubic, from: 0, to: 1 }
-            ], 1, 0, QEasingCurve.InOutCubic);
-    },
-
-    watch(window) {
+    manage(window) {
         window.minimizedChanged.connect(() => {
             if (window.minimized) {
-                lunariaMinimize.minimize(window);
+                this.start(window, "lunariaMin", "lunariaRestore");
             } else {
-                lunariaMinimize.restore(window);
+                this.start(window, "lunariaRestore", "lunariaMin");
             }
         });
-    },
-
-    init() {
-        effect.configChanged.connect(lunariaMinimize.loadConfig);
-        effect.animationEnded.connect(window => window.setData(Effect.WindowForceBlurRole, null));
-        effects.windowAdded.connect(lunariaMinimize.watch);
-        for (const window of effects.stackingOrder) {
-            lunariaMinimize.watch(window);
-        }
-        lunariaMinimize.loadConfig();
-        lunariaMinimize.loadShader();
     }
-};
 
-lunariaMinimize.init();
+    // name: the animation to start, opposite: the one it undoes
+    start(window, name, opposite) {
+        if (this.instant || effects.hasActiveFullScreenEffect) {
+            return;
+        }
+        if (window[opposite]) {
+            if (redirect(window[opposite], Effect.Backward)) {
+                return;
+            }
+            cancel(window[opposite]);
+            delete window[opposite];
+        }
+        if (window[name]) {
+            if (redirect(window[name], Effect.Forward)) {
+                return;
+            }
+            cancel(window[name]);
+        }
+        const out = name === "lunariaMin";
+        const step = (settings, shown, hidden) => Object.assign(settings, out ? { from: shown, to: hidden }
+                                                                              : { from: hidden, to: shown });
+        const animations = [step({ type: Effect.Opacity }, 1, 0)];
+        const icon = window.iconGeometry;
+        const rect = window.geometry;
+        if (this.reduced) {
+            // only the fade
+        } else if (icon.width == 0 || icon.height == 0) {
+            animations.push(step({ type: Effect.Scale }, 1, 0.9));
+        } else {
+            animations.push(
+                step({ type: Effect.Size }, { value1: rect.width, value2: rect.height },
+                     { value1: icon.width, value2: icon.height }),
+                step({ type: Effect.Translation }, { value1: 0, value2: 0 },
+                     { value1: icon.x - rect.x - (rect.width - icon.width) / 2,
+                       value2: icon.y - rect.y - (rect.height - icon.height) / 2 }));
+        }
+        const settings = { window: window, duration: this.duration, curve: CURVE, keepAlive: false,
+                           animations: animations };
+        if (this.shader && !this.reduced) {
+            settings.fragmentShader = this.shader;
+            animations.push(step({ type: Effect.ShaderUniform, uniform: "glass" }, 0, 1));
+        }
+        window.setData(Effect.WindowForceBlurRole, true);
+        window[name] = animate(settings);
+    }
+}
+
+new LunariaMinimizeEffect();

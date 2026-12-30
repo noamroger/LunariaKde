@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
+        "Category": "Appearance",
+        "Description": "Windows glide to their new size: maximized, full screen, half or quarter of the screen",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-effect-maximize",
+        "Id": "lunaria_resize",
+        "License": "GPL-2.0-or-later",
+        "Name": "Lunaria maximize, full screen and tiling"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "maximize",
+    "X-Plasma-API": "javascript"
+}

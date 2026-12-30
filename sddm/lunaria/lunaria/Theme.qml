@@ -31,4 +31,9 @@ QtObject {
     readonly property int durationHover: 150
     readonly property int durationResize: 260
     readonly property int durationReveal: 360
+    readonly property int durationLeave: 200
+    readonly property int durationScene: 900
+    readonly property int durationLoop: 1600
+    readonly property bool reducedMotion: false
+    readonly property bool still: false
 }

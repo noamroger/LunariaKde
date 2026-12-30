@@ -25,7 +25,11 @@ switcher_apply() {
 }
 
 switcher_remove() {
-  local group
+  local group applied="${XDG_CONFIG_HOME:-$HOME/.config}/kdedefaults/kwinrc"
+  # the copy Plasma made of the global theme's settings
+  if [ "$(kread --file "$applied" --group TabBox --key LayoutName)" = "$SWITCHER" ]; then
+    k --file "$applied" --group TabBox --key LayoutName --delete
+  fi
   for group in TabBox TabBoxAlternative; do
     if [ "$(kread --file kwinrc --group "$group" --key LayoutName)" = "$SWITCHER" ]; then
       k --file kwinrc --group "$group" --key LayoutName --delete

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
+import "lunaria"
 import "weather.js" as W
 
 Rectangle {
@@ -20,7 +21,7 @@ Rectangle {
 
     radius: 16
     color: dark ? "#262d3b" : "#F4F7FB"
-    Behavior on color { ColorAnimation { duration: 400 } }
+    Behavior on color { ColorAnimation { duration: Theme.durationScene; easing.type: Easing.OutCubic } }
 
     component SideRow: MouseArea {
         id: r
@@ -38,7 +39,7 @@ Rectangle {
             radius: 12
             color: r.selected ? bar.accent : bar.ink
             opacity: r.selected ? 1 : r.pressed ? 0.1 : r.containsMouse ? 0.05 : 0
-            Behavior on opacity { NumberAnimation { duration: 150 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.durationHover; easing.type: Easing.OutCubic } }
         }
         RowLayout {
             anchors.fill: parent

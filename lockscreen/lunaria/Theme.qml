@@ -2,6 +2,7 @@
 // Lunaria design tokens (tools/lunaria/tokens.py).
 pragma Singleton
 import QtQuick
+import org.kde.kirigami as Kirigami
 
 QtObject {
     readonly property color accent: "#4781FF"   // buttons that are on, selections, progress
@@ -27,8 +28,18 @@ QtObject {
     readonly property int radiusPlasma_button: 7
     readonly property int popupRim: 7   // glass visible around a popup's card
 
-    readonly property int durationPress: 120
-    readonly property int durationHover: 150
-    readonly property int durationResize: 260
-    readonly property int durationReveal: 360
+    // set-motion.sh writes true here: fades stay, movements go
+    readonly property bool reducedMotion: false
+    // 1 = KDE's normal animation speed; Plasma updates it live
+    readonly property real speed: Kirigami.Units.longDuration / 200
+    // true: nothing may move by itself (put it in the "running" of endless animations)
+    readonly property bool still: reducedMotion || Kirigami.Units.longDuration <= 1
+    function time(ms, moves) { return moves && reducedMotion ? 1 : Math.max(1, Math.round(ms * speed)) }
+    readonly property int durationPress: time(120, false)
+    readonly property int durationHover: time(150, false)
+    readonly property int durationResize: time(260, true)
+    readonly property int durationReveal: time(360, true)
+    readonly property int durationLeave: time(200, false)
+    readonly property int durationScene: time(900, false)
+    readonly property int durationLoop: time(1600, true)
 }
