@@ -1,0 +1,39 @@
+# Test session
+
+Runs Lunaria in a real Plasma 6.6 session inside Docker (Ubuntu 26.04), under
+X11 or Wayland, without a screen. Needs Docker, git, curl, and Python with
+Pillow for `compare.py`.
+
+```bash
+cd tools/testenv
+./testenv.sh build                        # once, about 5 minutes
+./testenv.sh start new                    # light, X11, this checkout
+./testenv.sh start newdark --dark --wayland
+./testenv.sh shot new after               # pictures in $WORK/out/after-*.png
+```
+
+Behind a proxy with its own certificate: `CA_BUNDLE=/path/ca.crt ./testenv.sh build`.
+
+Before and after:
+
+```bash
+git worktree add /tmp/before origin/dev
+./testenv.sh start old --repo /tmp/before
+./testenv.sh shot old before
+./compare.py $WORK/out/before $WORK/out/after
+./testenv.sh snapshot old old.txt; ./testenv.sh snapshot new new.txt; diff old.txt new.txt
+```
+
+Upgrade: start a container on the old checkout, then
+`./testenv.sh cycle old --repo "$PWD/../.." 5`, which also catches a black desktop.
+`./testenv.sh run NAME COMMAND` runs anything in the session.
+
+Containers have no network, so several can run side by side, but captures are
+only reliable with two or three at a time on four cores.
+
+Limits: under Wayland, KWin has no graphics card and draws without effects
+(no blur, no window animation): check those under X11. No NetworkManager, sound card, battery or desktop portal, so the
+matching cards and the dark mode of libadwaita need a real PC.
+The clock, the blinking cursor and the blur make small differences.
+The lock screen sometimes shows the light wallpaper in the test window; 1.8.5
+does it too.
