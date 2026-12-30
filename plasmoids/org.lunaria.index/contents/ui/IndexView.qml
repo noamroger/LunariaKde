@@ -19,7 +19,6 @@ import org.kde.coreaddons as KCoreAddons
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.private.sessions as Sessions
 import "lunaria"
-import "strings.js" as Strings
 
 FocusScope {
     id: view
@@ -32,8 +31,8 @@ FocusScope {
     readonly property bool listMode: Plasmoid.configuration.listView
     readonly property real gu: Kirigami.Units.gridUnit
 
-    readonly property var categories: [tr("All apps"), ...library.categories.map(c => tr(c.name))]
-    readonly property var sections: category === 0 ? library.home.map(s => ({ title: s.title ? tr(s.title) : "", entries: s.entries }))
+    readonly property var categories: [i18n("All apps"), ...library.categories.map(c => i18n(c.name))]
+    readonly property var sections: category === 0 ? library.home.map(s => ({ title: s.title ? i18n(s.title) : "", entries: s.entries }))
         : [{ title: "", entries: library.categories[category - 1]?.entries ?? [] }]
     onCategoriesChanged: if (category >= categories.length) category = 0
 
@@ -42,9 +41,6 @@ FocusScope {
     implicitWidth: Math.round(gu * 27)
     implicitHeight: Math.round(gu * 31)
 
-    function tr(text) {
-        return Strings.tr(text, Qt.locale().name);
-    }
     function reset() {
         powerMenu.close();
         searchField.text = "";
@@ -81,7 +77,6 @@ FocusScope {
     AppMenu {
         id: appMenu
         favorites: view.library.favoritesModel
-        tr: view.tr
         onActionTriggered: view.closeRequested()
     }
 
@@ -92,8 +87,8 @@ FocusScope {
         SearchBox {
             id: searchField
             Layout.fillWidth: true
-            placeholderText: view.tr("Search anything")
-            clearText: view.tr("Clear")
+            placeholderText: i18n("Search anything")
+            clearText: i18nc("@action:button", "Clear")
             focus: true
             KeyNavigation.tab: view.searching ? powerButton : pills
             onTextChanged: {
@@ -194,7 +189,7 @@ FocusScope {
             Layout.fillHeight: true
             model: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
             querying: runnerModel.querying ?? false    // Plasma 6.6 and later
-            emptyText: view.tr("No results")
+            emptyText: i18n("No results")
             onLaunched: entry => view.launch(entry)
             onMenuRequested: (entry, item, x, y) => appMenu.popup(entry, item, x, y)
         }
@@ -255,7 +250,7 @@ FocusScope {
             BarButton {
                 id: powerButton
                 icon.name: "system-shutdown-symbolic"
-                text: view.tr("Power")
+                text: i18nc("sleep, log out, shut down", "Power")
                 checked: powerMenu.visible
                 KeyNavigation.backtab: view.searching ? searchField : pills
                 KeyNavigation.tab: filesButton
@@ -265,7 +260,6 @@ FocusScope {
                 PowerMenu {
                     id: powerMenu
                     sessions: sessionManagement
-                    tr: view.tr
                     x: powerButton.width - width
                     y: -height - Math.round(view.gu * 0.3)
                     onActionTriggered: view.closeRequested()
@@ -275,7 +269,7 @@ FocusScope {
             BarButton {
                 id: filesButton
                 icon.name: "folder-symbolic"
-                text: view.tr("Files")
+                text: i18n("Files")
                 KeyNavigation.tab: layoutButton
                 onClicked: {
                     view.closeRequested();
@@ -285,7 +279,7 @@ FocusScope {
             BarButton {
                 id: layoutButton
                 icon.name: view.listMode ? "view-app-grid-symbolic" : "view-list-details-symbolic"
-                text: view.listMode ? view.tr("Show as grid") : view.tr("Show as list")
+                text: view.listMode ? i18n("Show as grid") : i18n("Show as list")
                 KeyNavigation.tab: searchField
                 onClicked: Plasmoid.configuration.listView = !Plasmoid.configuration.listView
             }

@@ -6,8 +6,8 @@
     python3 tools/generate.py aurorae qml     only these generators
 
 A generator is a module of tools/lunaria/ with a generate() function: adding
-the file is enough. tools/icons.py and tools/splash.py run as well ("icons",
-"splash"). Commit the result: CI checks that it is up to date.
+the file is enough. tools/icons.py, tools/splash.py and tools/translations.py
+run as well ("icons", "splash", "translations"). Commit the result: CI checks that it is up to date.
 
 Pictures are rendered apart: tools/render-wallpapers.sh, tools/render-splash.sh.
 """
@@ -19,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCRIPTS = ("icons", "splash")
+SCRIPTS = ("icons", "splash", "translations")     # the last one completes files of the others
 
 
 def main(wanted):
@@ -34,10 +34,10 @@ def main(wanted):
     unknown = set(wanted) - set(generators)
     if unknown:
         sys.exit(f"Unknown generator: {', '.join(sorted(unknown))} (choose from: {', '.join(sorted(generators))})")
-    for name, run in generators.items():
-        if not wanted or name in wanted:
-            run()
-    print("generated:", ", ".join(n for n in generators if not wanted or n in wanted))
+    chosen = [n for n in generators if not wanted or n in wanted or n == "translations"]
+    for name in chosen:
+        generators[name]()
+    print("generated:", ", ".join(chosen))
 
 
 if __name__ == "__main__":

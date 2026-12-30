@@ -39,6 +39,9 @@ jobs:
       - name: Readable text with any accent colour
         run: PATH="/usr/bin:$PATH" tools/check-accents.sh
 
+      - name: Translations keep the values of the English texts
+        run: python3 tools/translations.py --check
+
       - name: Valid JSON
         run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
 

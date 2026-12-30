@@ -3,6 +3,7 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Application Launchers",
+        "Description[fr]": "Lunaria Index : lanceur d’applis avec recherche, catégories et grille d’applis (s’ouvre avec la touche Méta)",
         "Description": "Lunaria Index: app launcher with search, category pills and an app grid (opens with the Meta key)",
         "Icon": "lunaria-start",
         "Id": "org.lunaria.index",

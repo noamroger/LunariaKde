@@ -189,7 +189,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     spacing: view.gu * 0.4
                     QQC2.Label {
-                        text: view.d ? W.label(view.d.code, view.d.isDay) : ""
+                        text: view.d ? i18n(W.label(view.d.code, view.d.isDay)) : ""
                         color: "white"
                         font.pixelSize: view.gu * 1.05
                     }

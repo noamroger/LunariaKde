@@ -52,41 +52,41 @@ ColumnLayout {
         Layout.fillWidth: true
 
         Choice {
-            Kirigami.FormData.label: "Picture:"
-            model: [{ value: "auto", text: "Follows the sun" }, { value: "day", text: "Always day" },
-                    { value: "evening", text: "Always evening" }, { value: "night", text: "Always night" }]
+            Kirigami.FormData.label: i18nd("lunaria", "Picture:")
+            model: [{ value: "auto", text: i18nd("lunaria", "Follows the sun") }, { value: "day", text: i18nd("lunaria", "Always day") },
+                    { value: "evening", text: i18nd("lunaria", "Always evening") }, { value: "night", text: i18nd("lunaria", "Always night") }]
             current: root.cfg_Moment
             onPicked: value => root.cfg_Moment = value
         }
         QQC2.Label {
             visible: root.cfg_Moment === "auto" && !hours.checked && root.sun !== null
             opacity: 0.7
-            text: !root.sun ? "" : root.sun.always === "day" ? "The sun does not set today"
-                : root.sun.always === "night" ? "The sun does not rise today"
-                : `${Place.name}: sunrise at ${root.clock(root.sun.sunrise)}, sunset at ${root.clock(root.sun.sunset)}`
+            text: !root.sun ? "" : root.sun.always === "day" ? i18nd("lunaria", "The sun does not set today")
+                : root.sun.always === "night" ? i18nd("lunaria", "The sun does not rise today")
+                : i18nd("lunaria", "%1: sunrise at %2, sunset at %3", Place.name, root.clock(root.sun.sunrise), root.clock(root.sun.sunset))
         }
         QQC2.CheckBox {
             id: hours
             visible: root.cfg_Moment === "auto"
-            text: "Choose the hours"
+            text: i18nd("lunaria", "Choose the hours")
         }
         RowLayout {
             visible: root.cfg_Moment === "auto" && hours.checked
-            QQC2.Label { text: "Sunrise" }
+            QQC2.Label { text: i18nd("lunaria", "Sunrise") }
             TimeBox { value: root.cfg_Sunrise; onValueModified: root.cfg_Sunrise = value }
-            QQC2.Label { text: "Sunset" }
+            QQC2.Label { text: i18nd("lunaria", "Sunset") }
             TimeBox { value: root.cfg_Sunset; onValueModified: root.cfg_Sunset = value }
         }
         Choice {
-            Kirigami.FormData.label: "Version:"
-            model: [{ value: "auto", text: "Same as the color scheme" }, { value: "light", text: "Light" },
-                    { value: "dark", text: "Dark" }]
+            Kirigami.FormData.label: i18nd("lunaria", "Version:")
+            model: [{ value: "auto", text: i18nd("lunaria", "Same as the color scheme") }, { value: "light", text: i18ndc("lunaria", "version of the wallpaper", "Light") },
+                    { value: "dark", text: i18ndc("lunaria", "version of the wallpaper", "Dark") }]
             current: root.cfg_Version
             onPicked: value => root.cfg_Version = value
         }
         RowLayout {
-            Kirigami.FormData.label: "Screen:"
-            QQC2.CheckBox { id: corners; text: "Rounded corners" }
+            Kirigami.FormData.label: i18nd("lunaria", "Screen:")
+            QQC2.CheckBox { id: corners; text: i18nd("lunaria", "Rounded corners") }
             QQC2.Slider {
                 id: radius
                 enabled: corners.checked
@@ -114,7 +114,7 @@ ColumnLayout {
             width: grid.cellWidth
             height: grid.cellHeight
             padding: 8
-            text: modelData
+            text: i18nd("lunaria", modelData)
             checkable: false
             Accessible.role: Accessible.RadioButton
             Accessible.checked: chosen
@@ -159,7 +159,7 @@ ColumnLayout {
                 QQC2.Label {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: card.modelData
+                    text: card.text
                     font.bold: card.chosen
                 }
             }

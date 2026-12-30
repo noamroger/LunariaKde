@@ -2,7 +2,9 @@
   "KPackageStructure": "Plasma/Wallpaper",
   "KPlugin": {
     "Id": "org.lunaria.dynamic",
+    "Name[fr]": "Lunaria dynamique",
     "Name": "Lunaria Dynamic",
+    "Description[fr]": "Des fonds d’écran Lunaria qui passent du jour au soir puis à la nuit avec le soleil",
     "Description": "Lunaria wallpapers that go from day to evening to night with the sun",
     "Icon": "preferences-desktop-wallpaper",
     "Authors": [{"Name": "Noam"}],

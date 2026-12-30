@@ -58,7 +58,7 @@ ColumnLayout {
                     primary: true
                     visible: page.canUpdate
                     enabled: !settings.busy && !settings.working
-                    text: i18n("Update")
+                    text: i18nc("@action:button", "Update")
                     onClicked: settings.terminal("update")
                 }
             }

@@ -158,7 +158,7 @@ ColumnLayout {
                         look: page.look
                         implicitWidth: 100
                         pictureHeight: 60
-                        text: modelData
+                        text: i18n(modelData)
                         checked: page.now.live.wallpaper === modelData
                         onClicked: settings.setLive("wallpaper", modelData, "wallpaper")
                         Kirigami.ShadowedImage {

@@ -38,15 +38,3 @@ function dayGap(from, to) {
     return Math.round((Date.UTC(to.getFullYear(), to.getMonth(), to.getDate())
                      - Date.UTC(from.getFullYear(), from.getMonth(), from.getDate())) / 86400000);
 }
-
-const SMALL = ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
-const TENS = ["", "", "twenty", "thirty", "forty", "fifty"];
-
-// the "text" clock style, as in lockscreen/Clock.qml
-function words(d) {
-    const m = d.getMinutes();
-    const minutes = m === 0 ? "o'clock" : m < 10 ? "oh " + SMALL[m] : m < 20 ? SMALL[m]
-        : TENS[Math.floor(m / 10)] + (m % 10 ? "-" + SMALL[m % 10] : "");
-    return SMALL[d.getHours() % 12] + " " + minutes;
-}

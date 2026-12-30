@@ -3,10 +3,12 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Utilities",
+        "Description[fr]": "Couleur d’accent, mode sombre, barre, animations, écran de verrouillage et mises à jour de Lunaria",
         "Description": "Accent colour, dark mode, bar, animations, lock screen and updates of Lunaria",
         "Icon": "lunaria-settings",
         "Id": "org.lunaria.settings",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Réglages Lunaria",
         "Name": "Lunaria Settings",
         "Version": "1.0"
     },

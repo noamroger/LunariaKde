@@ -24,6 +24,7 @@ its own files.
 | A colour, radius, spacing or duration | `tools/lunaria/tokens.py` | a value copied into a widget or an SVG |
 | Colour schemes, window frames, Plasma style | the generator in `tools/lunaria/` | the generated files |
 | A component used by several widgets | `tools/qml/` | the `lunaria/` folders, which are copies |
+| A translation | `translations/<language>.po`, the `msgstr` lines ([how](TRANSLATIONS.md)) | the `.mo` files, `Name[fr]` in a package |
 | The bar | your part in `tools/layout.d/` | the two `*-layout.js` |
 | Plasma's lock screen, panel window, widget explorer | `shell/contents/`, preferably a `.sed` patch | |
 
@@ -32,6 +33,9 @@ its own files.
 - In QML, `import "lunaria"` gives `Theme` (`Theme.accent`, `Theme.radiusCard`,
   `Theme.durationHover`...), `GlassCard`, `Pill`, `RoundButton`, `GlassSlider`
   and `GlassSwitch`. The generator puts the folder next to the file.
+- Texts are in English in the code, inside `i18n()`. `generate.py` adds them to
+  `translations/*.po`. Leave room for longer languages: elide or wrap, never
+  a fixed width.
 - Add tokens at the end of their group, and do not change the value of an
   existing one without checking everything that uses it.
 
@@ -41,6 +45,7 @@ its own files.
 python3 tools/generate.py      # then commit what changed
 tools/check-modules.sh
 tools/changelog.py --check
+python3 tools/translations.py --check   # and translate the new texts into French
 ```
 
 Compare with `main` in the test session ([how](../tools/testenv/README.md)), light

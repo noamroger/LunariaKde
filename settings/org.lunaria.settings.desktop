@@ -1,12 +1,16 @@
 [Desktop Entry]
 Type=Application
 Name=Lunaria Settings
+Name[fr]=Réglages Lunaria
 GenericName=Theme Settings
+GenericName[fr]=Réglages du thème
 Comment=Accent colour, dark mode, bar, animations, lock screen and updates of Lunaria
+Comment[fr]=Couleur d’accent, mode sombre, barre, animations, écran de verrouillage et mises à jour de Lunaria
 Exec=plasmawindowed org.lunaria.settings
 Icon=lunaria-settings
 Terminal=false
 Categories=Qt;KDE;Settings;DesktopSettings;
 Keywords=lunaria;theme;accent;colour;color;dark;bar;logo;clock;animations;
+Keywords[fr]=lunaria;thème;accent;couleur;sombre;clair;barre;logo;horloge;animations;fond;verrouillage;mise à jour;
 OnlyShowIn=KDE;
 SingleMainWindow=true

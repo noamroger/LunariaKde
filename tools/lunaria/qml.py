@@ -4,6 +4,8 @@ Plasma packages cannot share files, so the kit is copied into a "lunaria"
 folder next to every QML file that has `import "lunaria"`. Never edit those
 copies: edit tools/qml/ or tokens.py and run tools/generate.py qml.
 
+A script (.js) of tools/qml/ is only copied where a file imports it.
+
 The components of tools/qml/session/ only go to the session screens (lock,
 login, logout): they work without Kirigami, which a login screen may lack."""
 import glob
@@ -86,6 +88,11 @@ def generate():
         shutil.rmtree(os.path.join(folder, "lunaria"), ignore_errors=True)
         used = any(re.search(r'^import "lunaria"', read(f), re.M) for f in glob.glob(folder + "/*.qml"))
         files = session if folder in session_folders else common
+        for path in glob.glob(os.path.join(ROOT, "tools/qml/*.js")):
+            name = os.path.basename(path)
+            if any(f'import "lunaria/{name}"' in read(f) for f in glob.glob(folder + "/*.qml")):
+                write(os.path.join(os.path.relpath(folder, ROOT), "lunaria", name),
+                      NOTE.format(f"tools/qml/{name}") + read(path))
         for name, text in files.items() if used else ():
             if name == "Theme.qml" and os.path.relpath(folder, ROOT).startswith("sddm"):
                 text = NOTE.format("tools/lunaria/tokens.py") + theme(plain=True)

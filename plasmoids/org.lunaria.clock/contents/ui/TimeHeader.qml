@@ -4,8 +4,8 @@ import QtQuick
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasma5support as P5Support
-import "format.js" as Format
 import "lunaria"
+import "lunaria/words.js" as Words
 
 Item {
     id: header
@@ -41,7 +41,7 @@ Item {
         PlasmaComponents.Label {
             readonly property string time: header.clock.timeText(header.clock.now)
             width: parent.width
-            text: header.style === "text" ? Format.words(header.clock.now)
+            text: header.style === "text" ? Words.time(header.clock.now, Qt.locale().name).join(" ")
                 : header.style === "stacked" ? time.replace(/[:.h]/, "\n") : time
             color: Theme.glassText
             font.pixelSize: header.gu * (header.style === "bold" ? 3.6 : header.style === "stacked" ? 2.1

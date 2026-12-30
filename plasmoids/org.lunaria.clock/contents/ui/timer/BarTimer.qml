@@ -10,6 +10,7 @@ Item {
     id: bar
     readonly property bool active: TimerStore.active
     readonly property bool done: TimerStore.phase === "done"
+    TimerWords { }
     implicitWidth: pill.implicitWidth
     implicitHeight: Kirigami.Units.gridUnit * 1.6
 

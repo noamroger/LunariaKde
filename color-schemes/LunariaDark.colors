@@ -133,6 +133,7 @@ ForegroundVisited=166,140,250
 [General]
 ColorScheme=LunariaDark
 Name=Lunaria Dark
+Name[fr]=Lunaria sombre
 shadeSortColumn=true
 
 [KDE]

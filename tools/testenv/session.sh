@@ -2,6 +2,12 @@
 # In the container, as user lun: session.sh [install.sh options]
 # TYPE=x11|wayland, RES=WIDTHxHEIGHT
 export HOME=/home/lun SHELL=/bin/bash LANG=C.UTF-8 LC_ALL=C.UTF-8
+if [ -n "${LANGUAGE:-}" ]; then
+  unset LC_ALL
+  LANG="$(locale -a | grep -i "^${LANGUAGE}_.*utf" | head -1)"; export LANG LANGUAGE
+else
+  unset LANGUAGE
+fi
 export XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 XDG_MENU_PREFIX=plasma-
 export XDG_SESSION_TYPE=$TYPE XDG_RUNTIME_DIR=/tmp/run-lun
 # without a graphics card KWin skips the animations unless it is told not to

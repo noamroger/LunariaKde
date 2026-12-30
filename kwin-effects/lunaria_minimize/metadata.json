@@ -3,11 +3,13 @@
     "KPlugin": {
         "Authors": [{ "Name": "Noam", "Email": "contact@noamroger.fr" }],
         "Category": "Appearance",
+        "Description[fr]": "Réduction à la Lunaria : la fenêtre plonge dans son icône de la barre des tâches comme du verre dépoli, et en ressort",
         "Description": "Lunaria-style minimize: the window dives into its taskbar icon as frosted glass, and comes back out of it",
         "EnabledByDefault": false,
         "Icon": "preferences-system-windows-effect-squash",
         "Id": "lunaria_minimize",
         "License": "GPL-2.0-or-later",
+        "Name[fr]": "Réduction Lunaria",
         "Name": "Lunaria minimize"
     },
     "X-KDE-Ordering": 60,

@@ -63,7 +63,7 @@ Card {
                         }
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: day.index === 0 ? i18n("Today") : W.weekday(day.modelData.time, card.d.offset)
+                            text: day.index === 0 ? i18n("Today") : Qt.locale().dayName(W.weekday(day.modelData.time, card.d.offset), Locale.ShortFormat)
                             color: card.inkSoft
                             elide: Text.ElideRight
                             font.pixelSize: Kirigami.Units.gridUnit * 0.82
