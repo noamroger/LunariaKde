@@ -89,8 +89,11 @@ Item {
         // the time in words
         Line {
             visible: clock.style === "text"
-            text: Words.time(clock.now, Qt.locale().name).join("\n")
-            font.pixelSize: Math.round(clock.size * 0.62)
+            readonly property var words: Words.time(clock.now, Qt.locale().name)
+            // smaller for the longest French hours ("vingt et une heures")
+            readonly property int letters: Math.max(15, words[0].length, words[1].length)
+            text: words.join("\n")
+            font.pixelSize: Math.round(clock.size * 0.62 * 15 / letters)
             font.weight: Font.DemiBold
         }
         // date below (inverted, text)

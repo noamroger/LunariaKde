@@ -209,7 +209,7 @@ GlassCard {
             TextButton {
                 visible: card.bar.hasBattery
                 icon: card.bar.batteryIcon()
-                text: card.bar.batteryPercent + "%"
+                text: i18n("%1%", card.bar.batteryPercent)
                 onClicked: card.go("power")
             }
             PlasmaComponents.Label {

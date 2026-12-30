@@ -99,7 +99,7 @@ msgstr "Afficher les applis en arrière-plan"
 
 #: plasmoids/org.lunaria.activitybar/contents/ui/ConfigGeneral.qml
 msgid "Plasma's system tray is hidden while this is on. It comes back when you edit the panel."
-msgstr "La boîte à miniatures de Plasma est masquée tant que cette option est activée. Elle revient quand vous modifiez la barre."
+msgstr "La boîte à miniatures de Plasma est masquée tant que cette option est activée. Elle revient quand vous modifiez le panneau."
 
 #: plasmoids/org.lunaria.activitybar/contents/ui/ConfigGeneral.qml
 msgid "Phone:"
@@ -147,7 +147,7 @@ msgstr "Éclairage nocturne"
 
 #: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
 msgid "Power mode"
-msgstr "Mode d’énergie"
+msgstr "Énergie"
 
 #: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
 #: plasmoids/org.lunaria.activitybar/contents/ui/PowerPage.qml
@@ -178,6 +178,18 @@ msgstr "Luminosité"
 #: settings/org.lunaria.settings/contents/ui/BarPage.qml
 msgid "Background apps"
 msgstr "Applis en arrière-plan"
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/SliderRow.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+#: lockscreen/lunaria/StatusRow.qml
+#: sddm/lunaria/lunaria/StatusRow.qml
+#: shell/contents/osd/Osd.qml
+#: look-and-feel/org.lunaria.desktop/contents/logout/lunaria/StatusRow.qml
+#: look-and-feel/org.lunaria.desktop.dark/contents/logout/lunaria/StatusRow.qml
+msgid "%1%"
+msgstr "%1 %"
 
 #: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
 msgid "System settings"
@@ -1550,7 +1562,7 @@ msgstr "Reconfigurer la barre"
 
 #: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
 msgid "Off: an update never touches your panels, and does not add what is new in them"
-msgstr "Désactivé : une mise à jour ne touche jamais à vos tableaux de bord et n’y ajoute pas les nouveautés"
+msgstr "Désactivé : une mise à jour ne touche jamais à vos panneaux et n’y ajoute pas les nouveautés"
 
 #: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
 msgid "Union app style"

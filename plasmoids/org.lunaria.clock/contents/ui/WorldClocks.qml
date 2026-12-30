@@ -65,7 +65,8 @@ Section {
             delegate: Rectangle {
                 id: row
                 required property string modelData
-                readonly property int minutes: Math.round((there.dateTime - card.clock.now) / 60000)
+                // a multiple of 15 minutes in every time zone: the two clocks are not read at the same second
+                readonly property int minutes: Math.round((there.dateTime - card.clock.now) / 900000) * 15
                 readonly property int days: Format.dayGap(card.clock.now, there.dateTime)
                 width: ListView.view.width
                 height: Math.floor(card.gu * 2.15)

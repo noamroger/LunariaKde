@@ -180,6 +180,18 @@ msgid "Background apps"
 msgstr ""
 
 #: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/SliderRow.qml
+#: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
+#: plasmoids/org.lunaria.notifications/contents/ui/NotificationCard.qml
+#: lockscreen/lunaria/StatusRow.qml
+#: sddm/lunaria/lunaria/StatusRow.qml
+#: shell/contents/osd/Osd.qml
+#: look-and-feel/org.lunaria.desktop/contents/logout/lunaria/StatusRow.qml
+#: look-and-feel/org.lunaria.desktop.dark/contents/logout/lunaria/StatusRow.qml
+msgid "%1%"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/ControlCenter.qml
 msgid "System settings"
 msgstr ""
 

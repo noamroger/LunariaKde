@@ -140,7 +140,7 @@ PlasmaCore.Dialog {
                     visible: osd.showingProgress
                     width: widest.width
                     horizontalAlignment: Text.AlignRight
-                    text: pill.percent + "%"
+                    text: i18nd("lunaria", "%1%", pill.percent)
                     color: pill.loud ? Theme.neutral : Theme.glassText
                     font.weight: Font.DemiBold
                     TextMetrics { id: widest; font: percentLabel.font; text: "100% " }
