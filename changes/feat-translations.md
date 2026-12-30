@@ -14,6 +14,7 @@
 ### Fixed
 - Weather and "Do not disturb" wrote the names of the days in English in every
   language.
+- The world clocks could be one minute off ("−4 h 59" instead of "−5 h").
 
 ### For developers
 - `translations/<language>.po` holds the texts of a language, collected by
