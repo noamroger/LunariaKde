@@ -193,7 +193,7 @@ FocusScope {
             Layout.fillWidth: true
             Layout.fillHeight: true
             model: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
-            querying: runnerModel.querying
+            querying: runnerModel.querying ?? false    // Plasma 6.6 and later
             emptyText: view.tr("No results")
             onLaunched: entry => view.launch(entry)
             onMenuRequested: (entry, item, x, y) => appMenu.popup(entry, item, x, y)
@@ -230,7 +230,8 @@ FocusScope {
                     source: kuser.faceIconUrl
                     sourceSize: Qt.size(width * 2, height * 2)
                     fillMode: Image.PreserveAspectCrop
-                    visible: status === Image.Ready
+                    // no "status" before Plasma 6.2
+                    visible: String(source).length > 0 && (face.status === undefined || face.status === Image.Ready)
                 }
             }
             PC3.Label {

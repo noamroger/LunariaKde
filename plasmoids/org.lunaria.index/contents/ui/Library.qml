@@ -99,6 +99,11 @@ Item {
         target: rootModel
         function onRefreshed() { allApps.model = rootModel.count > 0 ? rootModel.modelForRow(0) : null; }
     }
+    // hidden apps shown again from the settings: Plasma reads the list only here
+    Connections {
+        target: Plasmoid.configuration
+        function onHiddenApplicationsChanged() { Qt.callLater(rootModel.refresh); }
+    }
 
     function sortByCategory() {
         const found = {};
