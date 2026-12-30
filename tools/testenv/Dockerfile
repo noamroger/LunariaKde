@@ -8,3 +8,6 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get install -y -qq plasma-desktop plasma-
 RUN dpkg -l | grep -cE 'plasma|dolphin|kvantum'
 # GTK apps: the portal tells libadwaita about the dark mode
 RUN DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xdg-desktop-portal xdg-desktop-portal-kde xdg-desktop-portal-gtk flatpak gtk-4-examples procps || true
+# --hardware: simulated Wi-Fi, Bluetooth, battery, sound and phone (hardware.py)
+RUN DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-dbusmock python3-dbus python3-gi kdeconnect wireplumber pulseaudio-utils || true
+RUN printf '<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd"><busconfig><policy context="default"><allow own="*"/><allow send_destination="*" eavesdrop="true"/><allow eavesdrop="true"/></policy></busconfig>' > /etc/dbus-1/system.d/zz-testenv.conf

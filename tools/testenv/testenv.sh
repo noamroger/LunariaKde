@@ -2,7 +2,7 @@
 # Runs Lunaria in a real Plasma session inside Docker, without a screen.
 #
 #   testenv.sh build                               image "lunaria-plasma" (about 5 min, once)
-#   testenv.sh start NAME [--wayland] [--dark] [--repo DIR] [--size 1600x900] [-- install.sh options]
+#   testenv.sh start NAME [--wayland] [--dark] [--repo DIR] [--size 1600x900] [--hardware] [-- install.sh options]
 #   testenv.sh shot NAME PREFIX [shell|apps|gtk|session|all]   pictures in $WORK/out
 #   testenv.sh cycle NAME [--repo DIR] [N]         reinstalls N times, checks bar and wallpaper
 #   testenv.sh switch NAME                         light/dark switch and back, checks the settings
@@ -36,13 +36,14 @@ case "$cmd" in
     docker build --network host --build-arg P="${HTTPS_PROXY:-}" -t "$IMAGE" "$tmp"
     ;;
   start)
-    name="$1"; shift; repo="$ROOT"; type=x11; size=1600x900; args=()
+    name="$1"; shift; repo="$ROOT"; type=x11; size=1600x900; hardware=; args=()
     while [ $# -gt 0 ]; do
       case "$1" in
         --wayland) type=wayland ;;
         --dark) args+=(--dark) ;;
         --repo) repo="$(cd "$2" && pwd)"; shift ;;
         --size) size="$2"; shift ;;
+        --hardware) hardware=1 ;;
         --) shift; args+=("$@"); break ;;
         *) echo "Unknown option: $1" >&2; exit 1 ;;
       esac
@@ -55,7 +56,7 @@ case "$cmd" in
     # the obex service restarts forever without bluetooth
     docker exec "$name" bash -c 'useradd -m -s /bin/bash lun; mkdir -p /run/dbus /tmp/.X11-unix; chmod 1777 /tmp/.X11-unix; dbus-daemon --system --fork
       rm -f /usr/share/dbus-1/services/org.bluez.obex.service'
-    docker exec -d -u lun -e RES="$size" -e TYPE="$type" "$name" /testenv/session.sh "${args[@]}"
+    docker exec -d -u lun -e RES="$size" -e TYPE="$type" -e HARDWARE="$hardware" "$name" /testenv/session.sh "${args[@]}"
     for _ in $(seq 180); do docker exec "$name" test -f /tmp/ready && break; sleep 1; done
     docker exec "$name" cat /tmp/install.log
     docker exec "$name" grep -qx 'install rc 0' /tmp/install.log

@@ -5,12 +5,15 @@
 import QtQuick
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
+import "lunaria"
 
 T.Popup {
     id: menu
 
     // Sessions.SessionManagement from IndexView
     property var sessions
+
+    property var tr: text => text
 
     // Emitted after an action ran, so the launcher can close
     signal actionTriggered()
@@ -51,11 +54,11 @@ T.Popup {
     }
 
     enter: Transition {
-        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Kirigami.Units.shortDuration }
-        NumberAnimation { property: "scale"; from: 0.92; to: 1; duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic }
+        NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Theme.durationHover; easing.type: Easing.OutCubic }
+        NumberAnimation { property: "scale"; from: 0.92; to: 1; duration: Theme.durationHover; easing.type: Easing.OutCubic }
     }
     exit: Transition {
-        NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Kirigami.Units.shortDuration }
+        NumberAnimation { property: "opacity"; from: 1; to: 0; duration: Theme.durationHover; easing.type: Easing.OutCubic }
     }
     // grow out of the power button (bottom-right corner)
     transformOrigin: T.Popup.BottomRight
@@ -67,24 +70,30 @@ T.Popup {
         keyNavigationEnabled: true
         currentIndex: -1
         model: [
-            { action: "suspend", text: i18n("Sleep"), icon: "system-suspend-symbolic",
+            { action: "suspend", text: menu.tr("Sleep"), icon: "system-suspend-symbolic",
               fallback: "system-suspend", available: !menu.sessions || menu.sessions.canSuspend },
-            { action: "logout", text: i18n("Log out"), icon: "system-log-out-symbolic",
+            { action: "logout", text: menu.tr("Log out"), icon: "system-log-out-symbolic",
               fallback: "system-log-out", available: !menu.sessions || menu.sessions.canLogout },
-            { action: "shutdown", text: i18n("Shut down"), icon: "system-shutdown-symbolic",
+            { action: "shutdown", text: menu.tr("Shut down"), icon: "system-shutdown-symbolic",
               fallback: "system-shutdown", available: !menu.sessions || menu.sessions.canShutdown }
         ].filter(entry => entry.available)
-        delegate: ListRow {
+        delegate: ResultRow {
             required property int index
             required property var modelData
             width: ListView.view.width
-            implicitHeight: Math.round(menu.gu * 2.1)
-            iconName: modelData.icon
+            icon: modelData.icon
             fallbackIcon: modelData.fallback
-            text: modelData.text
+            title: modelData.text
             current: ListView.isCurrentItem
-            onHoveredChanged: if (hovered) ListView.view.currentIndex = index
-            onTriggered: menu.run(modelData.action)
+            pressed: mouse.pressed
+            MouseArea {
+                id: mouse
+                parent: body
+                anchors.fill: parent
+                hoverEnabled: true
+                onEntered: list.currentIndex = index
+                onClicked: menu.run(modelData.action)
+            }
         }
         Keys.onReturnPressed: if (currentIndex >= 0) menu.run(model[currentIndex].action)
         Keys.onEnterPressed: event => Keys.returnPressed(event)
