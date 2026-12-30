@@ -13,7 +13,7 @@ Status: **Done** (shipped), **New** (added in this release),
 | # | Feature in the videos | Lunaria | Status |
 |---|---|---|---|
 | 1 | **Login screen**: wallpaper, date and a large clock at the top, avatar + user name and a rounded password field centered at the bottom, small round buttons in the bottom corners | SDDM theme `lunaria` (`sddm/lunaria`, Qt 6 / SDDM 0.21+): session and user buttons bottom left, restart and shut down bottom right. Installed with sudo, `--no-sddm` skips it | New |
-| 2 | **Lock screen**: same layout as the login screen, the clock moves up when the password field appears | `lockscreen/LockScreen.qml`. Plasma 6 reads the lock screen from the shell package, so `lunaria-lockscreen.sh` (run at login from `~/.config/plasma-workspace/env`) copies that package to `~/.local/share` with the Lunaria lock screen in it | New |
+| 2 | **Lock screen**: same layout as the login screen, the clock moves up when the password field appears | `lockscreen/LockScreen.qml`. Plasma 6 reads the lock screen from the shell package, so `lunaria-shell.sh` (run at login from `~/.config/plasma-workspace/env`) copies that package to `~/.local/share` with the Lunaria lock screen in it | New |
 | 4 | **Start animation** while the desktop loads: blue orb on a pale sky | Lunaria KSplash theme inside both global themes (`contents/splash`), light and dark | New |
 | 3 | **Clock styles** (Customization app, WIP in the video): Classic, Inverted, Stacked, Text ("twelve o'clock"), One | `set-clock-style.sh classic\|inverted\|stacked\|text\|one` changes both the lock screen and the login screen | New |
 

@@ -46,7 +46,7 @@ jobs:
           mkdir -p dist/lunaria-kde
           for f in *; do
             case "$f" in
-              dist|tools|docs) ;;
+              dist|tools|docs|changes) ;;
               *) cp -r "$f" dist/lunaria-kde/ ;;
             esac
           done
