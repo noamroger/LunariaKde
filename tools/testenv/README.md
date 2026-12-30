@@ -12,6 +12,14 @@ cd tools/testenv
 ./testenv.sh shot new after               # pictures in $WORK/out/after-*.png
 ```
 
+`start NAME --hardware` adds simulated hardware (`hardware.py`): Wi-Fi networks,
+Bluetooth devices, a battery, power profiles, two screens with a brightness,
+sound outputs, a microphone and a phone (KDE Connect). Every action that reaches
+the brightness, power profile or phone services is written to
+`/tmp/hardware.log` in the container; NetworkManager and BlueZ calls are in
+`/tmp/mock-networkmanager.log` and `/tmp/mock-bluez5.log`. It proves that a
+button calls the right service, not that a real device obeys.
+
 Behind a proxy with its own certificate: `CA_BUNDLE=/path/ca.crt ./testenv.sh build`.
 
 Before and after:
@@ -37,8 +45,8 @@ Containers have no network, so several can run side by side, but captures are
 only reliable with two or three at a time on four cores.
 
 Limits: under Wayland, KWin has no graphics card and draws without effects
-(no blur, no window animation): check those under X11. No NetworkManager, sound card, or battery, so the
-matching cards need a real PC.
+(no blur, no window animation): check those under X11. No NetworkManager, sound card or battery without `--hardware`; even with it,
+real devices need a real PC.
 The clock, the blinking cursor and the blur make small differences.
 KWin leaves its scripted effects off without a graphics card; start it with
 `KWIN_EFFECTS_FORCE_ANIMATIONS=1` to see them.
