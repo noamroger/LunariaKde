@@ -1,0 +1,146 @@
+// Lunaria: a window that KWin resizes glides to its new place, with a cross-fade
+// between its old and new content. Replaces KWin's "Maximize" and "Full Screen",
+// and also covers what KWin does not animate: windows sent to a half or a
+// quarter of the screen, and back.
+// Reduced motion (set-motion.sh): only the cross-fade.
+"use strict";
+
+// >>> motion tokens, written by tools/lunaria/motion.py: do not edit
+const DURATION = { press: 120, hover: 150, resize: 260, reveal: 360, leave: 200, scene: 900, loop: 1600 };
+// <<<
+const CURVE = QEasingCurve.OutCubic;
+const JUMP = 40;        // px: less is a window that adjusts itself
+
+const near = (a, b) => Math.abs(a - b) <= 2;
+const copy = rect => ({ x: rect.x, y: rect.y, width: rect.width, height: rect.height });
+
+// true when the window fills the screen, or a half or a quarter of it. Effects
+// cannot ask KWin for its tiles or for the room left by the bar: this allows
+// for a bar and for gaps between tiles.
+function isSnapped(rect, window) {
+    const area = window.screen ? window.screen.geometry : null;
+    if (!area || !area.width || !area.height) {
+        return false;
+    }
+    const about = (size, whole) => size > whole * 0.86 || (size > whole * 0.42 && size <= whole * 0.5);
+    const touches = (start, size, from, whole) => Math.abs(start - from) <= whole * 0.03
+        || Math.abs(start + size - from - whole) <= whole * 0.12;
+    return about(rect.width, area.width) && about(rect.height, area.height)
+        && touches(rect.x, rect.width, area.x, area.width) && touches(rect.y, rect.height, area.y, area.height);
+}
+
+class LunariaResizeEffect {
+    constructor() {
+        effect.configChanged.connect(this.loadConfig.bind(this));
+        effect.animationEnded.connect(this.onEnded.bind(this));
+        this.loadConfig();
+        effects.windowAdded.connect(this.manage.bind(this));
+        for (const window of effects.stackingOrder) {
+            this.manage(window);
+        }
+    }
+
+    loadConfig() {
+        this.instant = animationTime(1000) <= 1;    // animation speed "Instant"
+        this.reduced = effect.readConfig("ReducedMotion", false);
+        this.duration = animationTime(this.reduced ? DURATION.hover : DURATION.resize);
+    }
+
+    manage(window) {
+        window.windowMaximizedStateAboutToChange.connect(this.onAboutToMaximize.bind(this));
+        window.windowMaximizedStateChanged.connect(this.onMaximized.bind(this));
+        window.windowFrameGeometryChanged.connect(this.onGeometryChanged.bind(this));
+    }
+
+    wants(window) {
+        return !this.instant && window.visible && window.managed && !window.minimized
+            && (window.normalWindow || window.dialog) && !effects.hasActiveFullScreenEffect;
+    }
+
+    stop(window) {
+        for (const name of ["lunariaMove", "lunariaFade"]) {
+            if (window[name]) {
+                cancel(window[name]);
+                delete window[name];
+            }
+        }
+    }
+
+    onEnded(window) {
+        window.setData(Effect.WindowForceBlurRole, null);
+        delete window.lunariaFrom;
+        delete window.lunariaTarget;
+    }
+
+    // keeps a picture of the window as it is now, and fades it out
+    fade(window) {
+        window.lunariaFade = animate({ window: window, duration: this.duration, curve: CURVE,
+                                       animations: [{ type: Effect.CrossFadePrevious, from: 0, to: 1 }] });
+    }
+
+    glide(window, from) {
+        const to = window.geometry;
+        window.lunariaTarget = copy(to);
+        window.setData(Effect.WindowForceBlurRole, true);
+        if (!this.reduced) {
+            window.lunariaMove = animate({ window: window, duration: this.duration, curve: CURVE, animations: [
+                { type: Effect.Size, from: { value1: from.width, value2: from.height },
+                  to: { value1: to.width, value2: to.height } },
+                { type: Effect.Translation, to: { value1: 0, value2: 0 },
+                  from: { value1: from.x - to.x - (to.width - from.width) / 2,
+                          value2: from.y - to.y - (to.height - from.height) / 2 } }
+            ] });
+        }
+        // both end on the same frame
+        if (window.lunariaFade) {
+            retarget(window.lunariaFade, 1, this.duration);
+        }
+    }
+
+    // KWin says it before maximizing: the picture has the old size
+    onAboutToMaximize(window) {
+        if (!this.wants(window)) {
+            return;
+        }
+        this.stop(window);
+        window.lunariaFrom = copy(window.geometry);
+        this.fade(window);
+    }
+
+    onMaximized(window) {
+        if (!window.lunariaFrom) {
+            return;
+        }
+        const from = window.lunariaFrom;
+        delete window.lunariaFrom;
+        this.glide(window, from);
+    }
+
+    // full screen, halves and quarters: only told once it is done
+    onGeometryChanged(window, old) {
+        if (window.lunariaFrom) {
+            return;     // onMaximized comes next
+        }
+        const now = window.geometry;
+        const target = window.lunariaTarget;
+        if (target && near(now.width, target.width) && near(now.height, target.height)) {
+            return;
+        }
+        if (target) {
+            this.stop(window);      // resized again on the way
+            this.onEnded(window);
+        }
+        if (!this.wants(window) || window.move || window.resize) {
+            return;
+        }
+        const jump = Math.max(Math.abs(now.width - old.width), Math.abs(now.height - old.height));
+        if (jump < JUMP || !(isSnapped(now, window) || isSnapped(old, window))) {
+            return;
+        }
+        this.stop(window);
+        this.fade(window);
+        this.glide(window, old);
+    }
+}
+
+new LunariaResizeEffect();

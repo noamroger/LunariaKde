@@ -1,5 +1,15 @@
 # shellcheck shell=bash
-# KWin effects: Lunaria open/close and minimize animations, blur, popups.
+# KWin effects: the Lunaria animations (windows, menus, minimize, maximize),
+# blur, popups of the bar, desktops.
+# The speed is the one of System Settings (Animation speed): never set it here.
+
+# >>> motion tokens, written by tools/lunaria/motion.py: do not edit
+EFFECTS_POPUP_IN=360
+EFFECTS_POPUP_OUT=200
+# <<<
+MOTION=""
+add_flag --reduce-motion MOTION reduced "fades only: windows, menus and widgets do not move"
+add_flag --full-motion MOTION full "all the animations (default; kept at the next update)"
 
 effects_files() {
   local dir
@@ -11,25 +21,43 @@ effects_files() {
 
 effects_apply() {
   local name
-  for name in lunaria_open lunaria_minimize blur contrast fadingpopups slidingpopups \
-              maximize dimscreen slide overview; do
+  # slidingpopups, slide and fadedesktop: see set-motion.sh
+  for name in lunaria_open lunaria_minimize lunaria_popups lunaria_resize blur contrast dimscreen overview; do
     k --file kwinrc --group Plugins --key "${name}Enabled" true
   done
-  for name in scale glide squash magiclamp; do
+  # replaced by the ones above (slidingnotifications: Plasma 6.8, the Lunaria
+  # notifications slide in by themselves)
+  for name in scale glide squash magiclamp fadingpopups maximize fullscreen slidingnotifications; do
     k --file kwinrc --group Plugins --key "${name}Enabled" false
   done
   k --file kwinrc --group Effect-blur --key BlurStrength 13
   k --file kwinrc --group Effect-blur --key NoiseStrength 2
   k --file kwinrc --group Effect-slide --key HorizontalGap 48
   k --file kwinrc --group Effect-slide --key SlideBackground false
-  k --file kdeglobals --group KDE --key AnimationDurationFactor 1
+  # KWin multiplies these by the animation speed
+  k --file kwinrc --group Effect-slidingpopups --key SlideInTime "$EFFECTS_POPUP_IN"
+  k --file kwinrc --group Effect-slidingpopups --key SlideOutTime "$EFFECTS_POPUP_OUT"
+}
+
+effects_finish() {
+  # without an option, the choice made before is kept
+  "$HERE/set-motion.sh" "${MOTION:-saved}" >/dev/null || warn "The kind of animations was not changed."
 }
 
 effects_remove() {
+  local name
   # the Lunaria effects off, the default ones back on
   k --file kwinrc --group Plugins --key lunaria_openEnabled false
   k --file kwinrc --group Plugins --key lunaria_minimizeEnabled false
   k --file kwinrc --group Plugins --key scaleEnabled true
   k --file kwinrc --group Plugins --key magiclampEnabled true
+  if ! in_backup kwinrc; then
+    for name in lunaria_popups lunaria_resize fadingpopups maximize fullscreen slidingnotifications \
+                slidingpopups slide fadedesktop; do
+      k --file kwinrc --group Plugins --key "${name}Enabled" --delete
+    done
+    k --file kwinrc --group Effect-slidingpopups --key SlideInTime --delete
+    k --file kwinrc --group Effect-slidingpopups --key SlideOutTime --delete
+  fi
   rm -rf "$DATA"/kwin*/effects/lunaria_*
 }

@@ -60,7 +60,7 @@ Item {
             blur: card.blur
         }
         opacity: card.reveal
-        scale: 0.9 + 0.1 * card.reveal
+        scale: Theme.reducedMotion ? 1 : 0.9 + 0.1 * card.reveal
     }
 
     // where the card sits inside the popup window
@@ -82,7 +82,7 @@ Item {
 
     ParallelAnimation {
         id: intro
-        NumberAnimation { target: card; property: "reveal"; from: 0; to: 1; duration: Theme.durationReveal; easing.type: Easing.OutCubic }
-        NumberAnimation { target: card; property: "blur"; from: 1; to: 0; duration: 520; easing.type: Easing.OutQuad }
+        NumberAnimation { target: card; property: "reveal"; from: 0; to: 1; duration: Theme.reducedMotion ? Theme.durationHover : Theme.durationReveal; easing.type: Easing.OutCubic }
+        NumberAnimation { target: card; property: "blur"; from: Theme.reducedMotion ? 0 : 1; to: 0; duration: Theme.durationReveal; easing.type: Easing.OutCubic }
     }
 }

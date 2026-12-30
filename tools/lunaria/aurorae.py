@@ -5,7 +5,7 @@ theme uses only what both Aurorae engines read: the first one (Plasma 6.0 to
 6.5) and "v2" (Plasma 6.6 and later).
 """
 from .common import rgb, write
-from .tokens import (PALETTES, RADIUS, SPACING, WINDOW_OPACITY, WINDOW_RIM,
+from .tokens import (DURATION, PALETTES, RADIUS, SPACING, WINDOW_OPACITY, WINDOW_RIM,
                      WINDOW_SHADOW)
 
 CENTER = 40                       # stretched part of the frame, any size works
@@ -213,7 +213,7 @@ def aurorae(key):
     write(f"{base}/{name}rc",
           "[General]\n"
           f"ActiveTextColor={rgb(p['title_fg'])}\nInactiveTextColor={rgb(p['title_fg_inactive'])}\n"
-          "TitleAlignment=Center\nTitleVerticalAlignment=Center\nAnimation=160\n"
+          f"TitleAlignment=Center\nTitleVerticalAlignment=Center\nAnimation={DURATION['hover']}\n"
           "UseTextShadow=false\nHaloActive=false\nHaloInactive=false\n"
           "Shadow=true\nDecorationPosition=0\n\n"
           "[Layout]\n"
