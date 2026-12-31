@@ -14,12 +14,15 @@
 #     wallpaper    Arc, Dunes, Silk, Halo or Clouds
 #     motion       full or reduced
 #     clock        style of the clock of the lock screen (see set-clock-style.sh)
+#     update-check true or false: look for a new version once a day
 #     part:NAME    a part of the theme, for the next update: part:FIREFOX_THEME true
 #   lunaria-settings.sh pick accent|logo a window to choose a colour or a picture
 #   lunaria-settings.sh login            gives the login screen the same look (asks
 #                                        for your password)
 #   lunaria-settings.sh restart          restarts Plasma, for what it reads at startup
 #   lunaria-settings.sh latest           the version of the last release (asks GitHub)
+#   lunaria-settings.sh news             the version to announce, if there is one: the bar
+#                                        runs it every hour, it asks GitHub once a day
 #   lunaria-settings.sh update | apply   in a terminal window: the last version, or
 #                                        the installation again with your choices
 #   lunaria-settings.sh status           how the last one went, as JSON (dismiss forgets it)
@@ -119,6 +122,7 @@ get() {
     "$(login_state)" "$(quote "$HERE")"
   printf '"picker": %s, "union": %s, "lockClock": %s, ' "$(have kdialog && echo true || echo false)" \
     "$({ have union-styletool || [ "$UNION" = 1 ]; } && echo true || echo false)" "$(has_lock_screen && echo true || echo false)"
+  printf '"updateCheck": %s, "newVersion": %s, ' "$(flag "$UPDATE_CHECK")" "$(quote "$(known_version)")"
   printf '"parts": {'
   for v in $PARTS; do printf '%s"%s": %s' "$sep" "$v" "$(flag "${!v}")"; sep=", "; done
   printf '}, "live": %s}\n' "$(bar_state)"
@@ -238,6 +242,10 @@ set_one() {
       is_bool "$2"
       k --file kwinrc --group Plugins --key "${DESKTOP_OSD}Enabled" "$2"
       reconfigure_kwin ;;
+    update-check)
+      is_bool "$2"
+      UPDATE_CHECK="$([ "$2" = true ] && echo 1 || echo 0)"
+      save_options ;;
     part:*) set_part "${1#part:}" "$2" ;;
     *) fail "Unknown setting: $1" ;;
   esac
@@ -269,6 +277,12 @@ in_terminal() { # in_terminal NAME COMMAND...: a window that stays open at the e
     (trap - INT; exec "$@"); code=$?; end; trap - EXIT
     echo; [ "$code" = 0 ] || echo "It stopped with an error ($code)."
     printf "Press Enter to close this window. "; read -r _'
+  # Started from a notification, the window belongs to Plasma, and systemd would
+  # close it with Plasma, which restarts during an update: give it its own place.
+  local own=()
+  if have systemd-run && systemd-run --user --scope --collect --quiet true >/dev/null 2>&1; then
+    own=(systemd-run --user --scope --collect --quiet --slice=app.slice)
+  fi
   set -- bash -c "$line" lunaria "$JOB" "$name" "$@"
   if have konsole; then set -- konsole --hide-menubar -e "$@"
   elif have x-terminal-emulator; then set -- x-terminal-emulator -e "$@"
@@ -276,7 +290,7 @@ in_terminal() { # in_terminal NAME COMMAND...: a window that stays open at the e
   else fail_as 13 "No terminal was found."; fi
   mkdir -p "${JOB%/*}"
   echo "starting $(date +%s) $name" > "$JOB"
-  setsid -f "$@" >/dev/null 2>&1 </dev/null
+  setsid -f ${own[@]+"${own[@]}"} "$@" >/dev/null 2>&1 </dev/null
 }
 # status: {"job": update|apply|"", "state": running|ok|failed|"", "version": ...}
 status() {
@@ -292,6 +306,8 @@ status() {
   printf '{"job": %s, "state": "%s", "version": %s}\n' "$(quote "$name")" "$state" "$(quote "$(cat "$HERE/VERSION" 2>/dev/null || true)")"
 }
 update() {
+  # the button of a notification can come after the one of the app
+  case "$(status)" in *'"state": "running"'*) return 0 ;; esac
   local script="$DATA/lunaria/update.sh"
   mkdir -p "${script%/*}"
   # get.sh replaces the folder it is in
@@ -304,6 +320,42 @@ update() {
 latest() {
   curl -fsS --max-time 15 https://api.github.com/repos/noamroger/LunariaKde/releases/latest \
     | sed -n 's/.*"tag_name": *"v\{0,1\}\([^"]*\)".*/\1/p' | head -1
+}
+
+# The daily check. NEWS holds when GitHub last answered, the version it gave, and
+# the last version announced: each one is announced once.
+NEWS="$DATA/lunaria/update-check"
+is_version() { [[ "$1" =~ ^[0-9]+(\.[0-9]+)+$ ]]; }
+newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -1)" = "$1" ]; }
+known_version() { # the newer version that the last check found, if any
+  local found="" mine
+  mine="$(cat "$HERE/VERSION" 2>/dev/null || true)"
+  if [ -r "$NEWS" ]; then read -r _ found _ < "$NEWS" || true; fi
+  if is_version "$found" && is_version "$mine" && newer "$found" "$mine"; then printf '%s' "$found"; fi
+}
+news() {
+  local checked=0 found=- announced=- now answer version age
+  # a development version has no newer release to wait for
+  if [ "$UPDATE_CHECK" = 0 ] || ! is_version "$(cat "$HERE/VERSION" 2>/dev/null)"; then return 0; fi
+  mkdir -p "${NEWS%/*}"
+  # one bar per screen can ask at the same time
+  exec 9> "$NEWS.lock"
+  if have flock; then flock -n 9 || return 0; fi
+  if [ -r "$NEWS" ]; then read -r checked found announced < "$NEWS" || true; fi
+  [[ "$checked" =~ ^[0-9]+$ ]] || checked=0
+  now="$(date +%s)"; age=$((now - checked))
+  # 20 hours: a computer used at the same time each day is checked each day
+  if [ "$age" -ge 0 ] && [ "$age" -lt 72000 ]; then return 0; fi
+  # no answer: the bar asks again in an hour
+  answer="$(latest 2>/dev/null)" || return 0
+  is_version "$answer" || return 0
+  found="$answer"
+  echo "$now $found ${announced:--}" > "$NEWS"
+  version="$(known_version)"
+  if [ -z "$version" ] || [ "$version" = "$announced" ]; then return 0; fi
+  case "$(status)" in *'"state": "running"'*) return 0 ;; esac
+  echo "$now $found $version" > "$NEWS"
+  echo "$version"
 }
 
 open_page() { # open_page KCM: a page of System Settings
@@ -331,10 +383,11 @@ case "${1:-}" in
   login) login_screen ;;
   restart) restart_shell ;;
   latest) latest ;;
+  news) news ;;
   update) update ;;
   apply) in_terminal apply "$HERE/install.sh" ;;
   status) status ;;
   dismiss) rm -f "$JOB" ;;
   open) open_page "${2:-}" ;;
-  *) sed -n '2,33p' "$0" ;;
+  *) sed -n '2,36p' "$0" ;;
 esac

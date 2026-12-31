@@ -55,6 +55,8 @@ QtObject {
             try {
                 state = JSON.parse(out);
                 ready = true;
+                // what the daily check of the bar found
+                if (latestVersion === "") latestVersion = state.newVersion || "";
             } catch (e) {
                 failed = !ready;
             }

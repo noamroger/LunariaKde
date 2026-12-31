@@ -368,6 +368,24 @@ msgstr "Réactiver le microphone"
 msgid "Mute the microphone"
 msgstr "Couper le microphone"
 
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+msgid "Lunaria %1 is available"
+msgstr "Lunaria %1 est disponible"
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+msgid "The update opens a terminal and keeps all your choices."
+msgstr "La mise à jour ouvre un terminal et conserve tous vos choix."
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+msgid "What's new"
+msgstr "Nouveautés"
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgctxt "@action:button"
+msgid "Update"
+msgstr "Mettre à jour"
+
 #: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
 msgid "Fully charged"
 msgstr "Batterie pleine"
@@ -1492,9 +1510,12 @@ msgid "Check"
 msgstr "Vérifier"
 
 #: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
-msgctxt "@action:button"
-msgid "Update"
-msgstr "Mettre à jour"
+msgid "Look for updates every day"
+msgstr "Rechercher les mises à jour chaque jour"
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "A notification offers the new version. Nothing is installed without you."
+msgstr "Une notification propose la nouvelle version. Rien n’est installé sans vous."
 
 #: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
 msgid "Parts of the theme"
@@ -1960,6 +1981,18 @@ msgstr "Lunaria Soie (nuit)"
 #: aurorae/LunariaDark/metadata.desktop
 msgid "Lunaria window decoration"
 msgstr "Décoration de fenêtres Lunaria"
+
+#: plasmoids/org.lunaria.activitybar/contents/notify/lunaria_updates.notifyrc
+msgid "Lunaria updates"
+msgstr "Mises à jour de Lunaria"
+
+#: plasmoids/org.lunaria.activitybar/contents/notify/lunaria_updates.notifyrc
+msgid "New version"
+msgstr "Nouvelle version"
+
+#: plasmoids/org.lunaria.activitybar/contents/notify/lunaria_updates.notifyrc
+msgid "A new version of Lunaria is available"
+msgstr "Une nouvelle version de Lunaria est disponible"
 
 #: plasmoids/org.lunaria.clock/contents/notify/lunaria_clock.notifyrc
 msgid "Timer finished"
