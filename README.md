@@ -1,5 +1,14 @@
 # Lunaria for KDE Plasma 6
 
+> [!IMPORTANT]
+> **This is not LunariaOS, and it is not made by its team.** It is an unofficial, personal project. It is not affiliated with, endorsed by or supported by LunariaOS or the Dimension Team.
+>
+> **It is made with AI.** The code, the drawings and the texts are written by an AI, directed by one person. Expect rough edges.
+>
+> **What it is for:** enjoying a similar look on KDE Plasma while waiting for the official release of LunariaOS. It is a theme based on what their public videos show, not a preview of the real system, which will be its own thing. When it comes out, use the original.
+>
+> Please do not report problems with this theme to the LunariaOS team: [open an issue here](https://github.com/noamroger/LunariaKde/issues) instead.
+
 An all-in-one theme that brings the LunariaOS look (as shown in the videos on its website) to any Linux distribution running KDE Plasma 6. Colors, shapes, layout and animations are matched to the LunariaOS presentation videos. The wallpapers, launcher icon, window decorations and effects are original work: no LunariaOS logo or wallpaper is copied.
 
 ![Lunaria light: Dolphin and the music player of the Activity Bar](docs/preview.png)
