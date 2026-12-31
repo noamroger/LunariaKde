@@ -52,3 +52,34 @@ Compare with `main` in the test session ([how](../tools/testenv/README.md)), lig
 and dark: pictures (`shot`, `compare.py`) and installed files (`snapshot`). Only
 what your branch is about may differ. If you touched the installer, also test an
 upgrade from the last release, `cycle`, and `uninstall.sh`.
+
+## Repository layout
+
+```
+get.sh                     one-line install, update and uninstall
+install.sh, uninstall.sh   run the modules of install.d/ (one part of the theme each)
+set-*.sh                   launcher logo, clock style, animations
+settings/                  Lunaria Settings and the scripts behind it
+look-and-feel/             light and dark global themes: bar layout, loading and logout screens
+color-schemes/, kvantum/, union/, apps/, konsole/    KDE and Qt apps
+gtk/, firefox/             GTK apps and Firefox
+aurorae/                   window frames
+kwin-effects/, kwin-tabbox/, kwin-scripts/    animations, Alt+Tab, desktop indicator
+desktoptheme/              Plasma's own widgets, bar and popups
+plasmoids/                 Index, Activity Bar, clock, notifications, weather, separator, spacer
+krunner/, shell/           changes to KRunner and to Plasma's shell, applied at each login
+lockscreen/, sddm/         lock and login screens
+icon-theme/, icons/        icon set and launcher logos
+wallpapers/, wallpaper-plugin/    pictures and the dynamic wallpaper
+translations/              one .po file per language
+changes/                   release notes in progress, one file per branch
+tools/                     generators, design tokens, checks, test session
+docs/                      contributing, features, translations, pictures
+```
+
+## Releases
+
+- `main` = production. Every push to `main` runs the checks, then, if the number in `VERSION` is new, publishes the `vX.Y.Z` release with the `lunaria-kde.tar.gz` archive. The one-line install uses that release.
+- `dev` = work in progress. The checks (CI) run on every push, and `get.sh --dev` installs it.
+- To ship a version: work on `dev`, bump `VERSION`, run `tools/changelog.py X.Y.Z` to turn `changes/` into its section of `CHANGELOG.md` (it becomes the release notes), then merge `dev` into `main`.
+- Colors and shapes live in `tools/lunaria/tokens.py`, the drawings in the generators next to it. After a change, run `python3 tools/generate.py` and commit the generated files (CI checks they are up to date). Wallpaper PNGs are rendered with `tools/render-wallpapers.sh` (needs Node and Playwright).

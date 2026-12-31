@@ -1,5 +1,7 @@
 # LunariaOS features and how Lunaria reproduces them
 
+This is an unofficial theme, not affiliated with LunariaOS or the Dimension Team.
+
 This catalog lists every feature visible in the LunariaOS presentation videos
 (kept outside the repository as reference material) and how this theme
 reproduces it on KDE Plasma 6. Nothing from LunariaOS is copied: logos,
