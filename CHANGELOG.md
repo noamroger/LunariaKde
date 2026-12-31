@@ -25,9 +25,16 @@ icons. A settings app now holds every choice, in one window.
   set of icons.
 - **New window frame, Alt+Tab and animations**, one motion for the whole desktop.
 - **A wallpaper that follows the sun**, in five sets.
+- **Lunaria tells you when a new version is out**, and installs it only if you ask.
 - **Updates keep your choices**, and one that fails puts the previous version back.
 
 ### Lunaria Settings and updates
+- **Lunaria tells you when a new version is out.** Once a day the bar asks GitHub
+  for the last release, and a notification offers "Update" and "What's new". The
+  update opens a terminal and keeps your choices; nothing is installed without
+  you. Each version is announced once. Turn it off in Lunaria Settings, under
+  Updates, or with `--no-update-check`. Development versions (`--dev`) do not
+  check. Lunaria 1.8.5 and older need one last update by hand to get this.
 - **Lunaria Settings: every choice in one window, without a terminal.** Open it
   from the launcher, or in System Settings under Appearance & Style. It sets
   light, dark or automatic, the accent colour, the transparency, the density, the
@@ -275,6 +282,9 @@ icons. A settings app now holds every choice, in one window.
 - Outside English, the "One" clock writes the day before the month.
 
 ### Fixed
+- **One highlight per button in the bar.** An open popup lit up two backgrounds,
+  one of them off centre, behind the bell, the music pill and the status pill.
+  Only the button itself lights up now, and the clock has the same pill.
 - **Uninstalling gives your old desktop back completely.** Plasma could write its
   settings again while the old ones were being restored: two bars on top of each
   other, one of them with broken widgets. The fonts, the blur strength and the
@@ -333,6 +343,8 @@ icons. A settings app now holds every choice, in one window.
   and 6.3 (Debian 13), at 100, 125 and 150 %, with one and two screens. Real
   Wi-Fi, Bluetooth, batteries, brightness keys, sleep and SDDM were simulated or
   only read in the code.
+- The check for new releases was only tried against a stand-in for GitHub: a real
+  one needs a release newer than the installed one.
 - The lock, logout and login screens were also checked against the files of
   Plasma 6.0 to 6.8. On Plasma 6.0 the lock screen stays KDE's own.
 - Dolphin 26.12 draws its files up to the edges of the window: the rounded card
@@ -357,6 +369,8 @@ icons. A settings app now holds every choice, in one window.
   ```
 
 ### For developers
+- `tools/qml/OwnHighlight.qml` hides Plasma's own tile behind a widget that draws
+  its highlight itself.
 - `testenv.sh start NAME --scale 1.25` runs a Wayland session at that scale, and
   `testenv.sh shot` also takes System Monitor, Discover, Okular, KCalc, KRunner,
   the file dialog and a message box.
