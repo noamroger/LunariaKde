@@ -7,6 +7,9 @@ on `main` (CI checks it).
 
 ## 2.0.0
 
+*Unofficial theme, made with AI. It is not affiliated with LunariaOS or the
+Dimension Team, and only fills the wait for the official release.*
+
 Lunaria 2.0 is a rewrite of nearly everything you see. What still looked like
 stock KDE has been redrawn in the style of LunariaOS: the apps, the windows, the
 notifications, the clock, the control center, Alt+Tab, the GTK apps and the
