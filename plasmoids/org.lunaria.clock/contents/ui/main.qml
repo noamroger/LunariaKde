@@ -74,6 +74,17 @@ PlasmoidItem {
             horizontalAlignment: Text.AlignHCenter
             width: compact.vertical ? compact.width - 4 : implicitWidth
         }
+        OwnHighlight { expanded: root.expanded }
+        // the same pill as in the Activity Bar, around the text
+        Rectangle {
+            anchors.centerIn: parent
+            width: compact.vertical ? parent.width : row.implicitWidth + Kirigami.Units.smallSpacing * 5
+            height: compact.vertical ? parent.height
+                : Math.round(Math.max(Kirigami.Units.gridUnit * 1.3, Math.min(parent.height * 0.64, Kirigami.Units.gridUnit * 1.7)))
+            radius: compact.vertical ? Theme.radiusItem : height / 2
+            color: Qt.rgba(1, 1, 1, compact.containsMouse || root.expanded ? 0.14 : 0)
+            Behavior on color { ColorAnimation { duration: Theme.durationHover } }
+        }
         Grid {
             id: row
             anchors.centerIn: parent
