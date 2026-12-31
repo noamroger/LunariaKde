@@ -2,7 +2,7 @@
 
 An all-in-one theme that brings the look of LunariaOS, as shown in the videos on its website, to any Linux distribution with KDE Plasma 6. It covers the whole desktop: windows, KDE and GTK apps, bar, launcher, notifications, control center, lock and login screens, icons, wallpapers and animations. Everything is original work: no logo, wallpaper or code of LunariaOS is copied.
 
-![Lunaria light: files, the bar and its pills](docs/preview.png)
+![Lunaria light: files and the music player of the bar](docs/preview.png)
 
 ![Lunaria dark: the control center](docs/preview-dark.png)
 
@@ -14,7 +14,7 @@ An all-in-one theme that brings the look of LunariaOS, as shown in the videos on
 
 ![Window animations](docs/animations.gif)
 
-> Captured on Lunaria 2.0 in a Plasma 6.6 test session with simulated hardware.
+> Captured on Lunaria 2.0 in a Plasma 6.6 test session. The hardware, the track and the weather are simulated, and the animations are slowed down.
 
 ## Install in one line
 
