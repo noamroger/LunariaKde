@@ -77,6 +77,7 @@ PlasmoidItem {
     Loader { id: brightnessLoader; source: "BrightnessSource.qml" }
     Loader { id: powerLoader; source: "PowerSource.qml" }
     Loader { id: clipboardLoader; source: "ClipboardSource.qml" }
+    Loader { source: "UpdateSource.qml"; onLoaded: item.run = root.run }
     Loader { id: trayLoader }        // last: it asks which parts loaded
     readonly property var network: networkLoader.item
     readonly property var volume: volumeLoader.item

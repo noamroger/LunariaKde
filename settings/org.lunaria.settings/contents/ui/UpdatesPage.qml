@@ -63,6 +63,18 @@ ColumnLayout {
                 }
             }
         }
+        SettingRow {
+            look: page.look
+            visible: !page.fromDev
+            title: i18n("Look for updates every day")
+            note: i18n("A notification offers the new version. Nothing is installed without you.")
+            Switch {
+                look: page.look
+                label: i18n("Look for updates every day")
+                checked: page.now.updateCheck === true
+                onToggled: on => settings.set("update-check", on, "updateCheck")
+            }
+        }
     }
     Card {
         look: page.look

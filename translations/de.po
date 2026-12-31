@@ -368,6 +368,24 @@ msgstr ""
 msgid "Mute the microphone"
 msgstr ""
 
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+msgid "Lunaria %1 is available"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+msgid "The update opens a terminal and keeps all your choices."
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+msgid "What's new"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/ui/UpdateSource.qml
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgctxt "@action:button"
+msgid "Update"
+msgstr ""
+
 #: plasmoids/org.lunaria.activitybar/contents/ui/main.qml
 msgid "Fully charged"
 msgstr ""
@@ -1492,8 +1510,11 @@ msgid "Check"
 msgstr ""
 
 #: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
-msgctxt "@action:button"
-msgid "Update"
+msgid "Look for updates every day"
+msgstr ""
+
+#: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
+msgid "A notification offers the new version. Nothing is installed without you."
 msgstr ""
 
 #: settings/org.lunaria.settings/contents/ui/UpdatesPage.qml
@@ -1959,6 +1980,18 @@ msgstr ""
 #: aurorae/Lunaria/metadata.desktop
 #: aurorae/LunariaDark/metadata.desktop
 msgid "Lunaria window decoration"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/notify/lunaria_updates.notifyrc
+msgid "Lunaria updates"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/notify/lunaria_updates.notifyrc
+msgid "New version"
+msgstr ""
+
+#: plasmoids/org.lunaria.activitybar/contents/notify/lunaria_updates.notifyrc
+msgid "A new version of Lunaria is available"
 msgstr ""
 
 #: plasmoids/org.lunaria.clock/contents/notify/lunaria_clock.notifyrc
