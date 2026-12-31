@@ -3,6 +3,7 @@ FieldBackground FieldBackground.qml
 GlassCard GlassCard.qml
 GlassSlider GlassSlider.qml
 GlassSwitch GlassSwitch.qml
+OwnHighlight OwnHighlight.qml
 Pill Pill.qml
 ResultRow ResultRow.qml
 RoundButton RoundButton.qml

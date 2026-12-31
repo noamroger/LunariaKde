@@ -185,6 +185,8 @@ PlasmoidItem {
             font.pointSize: compact.fontSize
         }
 
+        OwnHighlight { expanded: root.expanded }
+
         RowLayout {
             id: pills
             anchors.verticalCenter: parent.verticalCenter

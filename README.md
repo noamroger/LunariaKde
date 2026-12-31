@@ -84,6 +84,8 @@ To go back to an older version, uninstall, then install with `--version v1.8.5`.
 
 **Lunaria Settings**, in the launcher and in *System Settings › Appearance & Style*, changes the version, accent colour, transparency, density, wallpaper, logo, bar, animations, Alt+Tab and lock screen clock, and updates the theme. An update keeps your choices, and one that fails brings the previous version back.
 
+Once a day, Lunaria asks GitHub if a new release is out and shows a notification with **Update** and **What's new**. Nothing is installed without you. Turn it off under *Updates*, or with `--no-update-check`. Versions installed with `--dev` do not check, and 1.8.5 or older needs one last manual update to get this.
+
 | Keys | Action |
 |---|---|
 | `Super` | Index, the launcher |
@@ -119,6 +121,7 @@ curl -fsSL https://raw.githubusercontent.com/noamroger/LunariaKde/main/get.sh | 
 | `--no-flatpak` | do not let Flatpak apps read the GTK theme |
 | `--no-app-layouts` | keep the toolbars and menus of the KDE apps as they are |
 | `--no-notifications` | keep Plasma's notification popups and volume indicator |
+| `--no-update-check` | do not look for new releases |
 | `--no-icons` | WhiteSur (or Papirus) icons instead of the Lunaria icon set |
 | `--no-sddm` | keep your login screen (the Lunaria one is installed system-wide with `sudo`) |
 | `--no-packages` | do not install any package |
