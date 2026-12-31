@@ -1,0 +1,11 @@
+[Global]
+IconName=lunaria-settings
+Name=Lunaria updates
+Name[fr]=Mises à jour de Lunaria
+
+[Event/newVersion]
+Name=New version
+Name[fr]=Nouvelle version
+Comment=A new version of Lunaria is available
+Comment[fr]=Une nouvelle version de Lunaria est disponible
+Action=Popup
