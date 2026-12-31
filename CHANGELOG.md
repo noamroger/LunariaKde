@@ -338,11 +338,12 @@ icons. A settings app now holds every choice, in one window.
   Lunaria themes it has just removed.
 
 ### Known limits
-- **Not tried on a real computer yet.** Everything was tested in complete Plasma
-  sessions without a graphics card: 6.6 (Ubuntu 26.04), 6.8 (Fedora 45 and Arch)
-  and 6.3 (Debian 13), at 100, 125 and 150 %, with one and two screens. Real
-  Wi-Fi, Bluetooth, batteries, brightness keys, sleep and SDDM were simulated or
-  only read in the code.
+- **Tried on one real computer only.** The bar, the notifications, the timer
+  sound, the lock screen and Alt+Tab work there. Everything else was tested in
+  complete Plasma sessions without a graphics card: 6.6 (Ubuntu 26.04), 6.8
+  (Fedora 45 and Arch) and 6.3 (Debian 13), at 100, 125 and 150 %, with one and
+  two screens. There, Wi-Fi, Bluetooth, batteries, brightness keys, sleep and
+  SDDM were simulated or only read in the code.
 - The check for new releases was only tried against a stand-in for GitHub: a real
   one needs a release newer than the installed one.
 - The lock, logout and login screens were also checked against the files of
