@@ -147,7 +147,7 @@ STATES = {"normal": 0.72, "focused": 1.0, "pressed": 1.0, "toggled": 1.0, "disab
 
 
 # ------------------------------------------------------------------ drawings
-def drawings(p, view):
+def drawings(p, view, white_selection=False):
     s = Svg()
     fg, edge = p["fg"], p["ink"]
     accent, fill, tint = p["accent"], p["accent_fill"], p["tint_op"]
@@ -202,8 +202,9 @@ def drawings(p, view):
     s.frame("itemview-focused", i, [hover])
     s.frame("itemview-pressed", i, [paint(fill)])
     # selected without the keyboard focus. KDE's Places panel keeps the normal
-    # text colour there: solid blue suits the white text of the dark mode only
-    s.frame("itemview-toggled", i, [paint(accent, tint) if light else paint(fill)])
+    # text colour there: solid blue suits the white text of the dark mode only,
+    # and the Kirigami apps, which always write the selected row in white
+    s.frame("itemview-toggled", i, [paint(accent, tint) if light and not white_selection else paint(fill)])
     s.icon("expand-itemview-normal", 8, box(0, 0, 8, 8, 0, "#000000"))
 
     # ---- table headers: flat, a hairline below, a short line between two
@@ -327,7 +328,7 @@ OPAQUE = ("kaffeine,kmplayer,subtitlecomposer,kdenlive,vlc,smplayer,smplayer2,av
           "obs,krita,gimp,blender,showfoto,gwenview,okular,kwrite,kate,kdevelop,libreoffice,soffice,steam")
 
 
-def settings(p, view):
+def settings(p, view, white_selection=False):
     light = p["id"] == "LunariaLight"
     fg = p["fg"]
     faded = fg + ("99" if light else "8C")   # disabled text
@@ -441,7 +442,7 @@ def settings(p, view):
         "Progressbar": {**button, **frame("progress", 0, 0), "text.margin": 0, **text(), **rounded(4)},
         "ProgressbarContents": {**button, **frame("progress-pattern", 0, 0), **rounded(4)},
         "ItemView": {**button, **frame("itemview", 4, 5), "text.margin.top": 0, "text.margin.bottom": 0,
-                     "text.margin.left": 6, "text.margin.right": 6, **text(fg, fg, pressed, fg),
+                     "text.margin.left": 6, "text.margin.right": 6, **text(fg, fg, pressed, pressed if white_selection else fg),
                      "min_height": "+0.4font", **rounded(RADIUS["item"])},
         "Splitter": {**button, "frame": "false", "interior.element": "splitter", "indicator.element": "splitter-grip",
                      "indicator.size": 32},
@@ -471,13 +472,15 @@ def settings(p, view):
 # Border of the lists and other views: (margin around it, corner radius). The
 # content starts after both, and every small frame of an app loses that much:
 # above 4 px the swatches of the color dialog shrink to dashes. Dolphin has its
-# own variant (install.d/30-app-style.sh), where the files get a real card.
-VIEWS = {"KvLunaria": (0, 4), "KvLunariaFiles": (5, 12)}
+# own variant (install.d/30-app-style.sh), where the files get a real card, and
+# the Kirigami apps have one for the selected row of their lists.
+VIEWS = {"KvLunaria": (0, 4), "KvLunariaFiles": (5, 12), "KvLunariaKirigami": (0, 4)}
 
 
 def generate():
     for base, view in VIEWS.items():
         for p, suffix in ((PALETTES["light"], ""), (PALETTES["dark"], "Dark")):
             name = base + suffix
-            write(f"kvantum/{name}/{name}.svg", drawings(p, view))
-            write(f"kvantum/{name}/{name}.kvconfig", settings(p, view))
+            white = base == "KvLunariaKirigami"
+            write(f"kvantum/{name}/{name}.svg", drawings(p, view, white))
+            write(f"kvantum/{name}/{name}.kvconfig", settings(p, view, white))

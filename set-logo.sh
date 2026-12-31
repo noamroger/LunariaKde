@@ -48,5 +48,7 @@ echo "Launcher logo set to: $LOGO"
 if [ "$RELOAD" = 1 ] && pgrep -x plasmashell >/dev/null; then
   echo "Restarting Plasma to show it…"
   if command -v kquitapp6 >/dev/null; then kquitapp6 plasmashell >/dev/null 2>&1 || true; fi
-  if command -v kstart >/dev/null; then kstart plasmashell >/dev/null 2>&1; else (setsid plasmashell >/dev/null 2>&1 &); fi
+  # a second one started too early would quit at once
+  for _ in $(seq 20); do pgrep -u "$(id -u)" -x plasmashell >/dev/null || break; sleep 0.5; done
+  if command -v kstart >/dev/null; then kstart plasmashell >/dev/null 2>&1 || true; else (setsid plasmashell >/dev/null 2>&1 &); fi
 fi

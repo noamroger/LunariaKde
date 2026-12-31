@@ -119,6 +119,8 @@ PlasmoidItem {
         Accessible.description: root.toolTipSubText
         Accessible.onPressAction: root.expanded = !root.expanded
 
+        OwnHighlight { expanded: root.expanded }
+
         Rectangle {
             id: ring
             // a clear gap after the clock, the ring near the bar's end

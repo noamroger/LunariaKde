@@ -106,7 +106,7 @@ look_accent() { # look_accent HEX
   for variant in light dark; do
     suffix=""; if [ "$variant" = dark ]; then suffix=Dark; fi
     look_sed "$1" "$variant" > "$TMP/look.sed"
-    sed -i -f "$TMP/look.sed" "$CONF/Kvantum"/KvLunaria{,Files}$suffix/* \
+    sed -i -f "$TMP/look.sed" "$CONF/Kvantum"/KvLunaria{,Files,Kirigami}$suffix/* \
       "$DATA/color-schemes/Lunaria$([ "$variant" = dark ] && echo Dark || echo Light).colors"
   done
   look_sed "$1" shell > "$TMP/look.sed"

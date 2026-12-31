@@ -70,10 +70,22 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
 # ------------------------------------------------------------ packages
 # Each package is installed on its own so one missing name does not block the rest.
+has_package() { # has_package <package manager> <name>
+  case "$1" in
+    apt)    [ "$(dpkg-query -W -f '${db:Status-Status}' "$2" 2>/dev/null)" = installed ] ;;
+    pacman) pacman -Q "$2" >/dev/null 2>&1 ;;
+    *)      rpm -q "$2" >/dev/null 2>&1 ;;
+  esac
+}
 install_packages() { # install_packages <package manager>
-  local p
-  # shellcheck disable=SC2086
+  local p missing=()
   for p in ${PKGS[$1]}; do
+    has_package "$1" "$p" || missing+=("$p")
+  done
+  # nothing to install: no password asked
+  if [ ${#missing[@]} -eq 0 ]; then return 0; fi
+  if [ "$1" = apt ]; then sudo apt-get update -qq || true; fi
+  for p in "${missing[@]}"; do
     case "$1" in
       apt)    sudo apt-get install -y -qq "$p" >/dev/null 2>&1 ;;
       dnf)    sudo dnf install -y -q "$p" >/dev/null 2>&1 ;;
@@ -83,10 +95,8 @@ install_packages() { # install_packages <package manager>
   done
 }
 if [ "$PACKAGES" = 1 ]; then
-  say "Installing packages (window decoration engine, Kvantum, fonts, fallback icons)…"
-  if have apt-get; then
-    sudo apt-get update -qq || true
-    install_packages apt
+  say "Checking packages (window decoration engine, Kvantum, fonts…)…"
+  if have apt-get; then install_packages apt
   elif have dnf; then install_packages dnf
   elif have pacman; then install_packages pacman
   elif have zypper; then install_packages zypper

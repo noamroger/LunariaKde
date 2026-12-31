@@ -27,7 +27,10 @@ cp -R /w/dl/ws /tmp/ws; (cd /tmp/ws && ./install.sh -d $D/icons >/dev/null 2>&1)
 echo hello > $HOME/Documents/notes.txt; echo x > $HOME/Desktop/todo.txt
 cp /repo/docs/preview.png $HOME/Pictures/shot.png
 
-Xvfb $SCREEN -screen 0 ${RES}x24 +extension GLX +extension Composite >/tmp/x.log 2>&1 & sleep 1.5
+# at 125 %, KWin's window has 1.25 times as many pixels as RES says
+SCALE=${SCALE:-1}
+pixels() { awk -v n="$1" -v s="$SCALE" 'BEGIN { print int(n * s) }'; }
+Xvfb $SCREEN -screen 0 "$(pixels "${RES%x*}")x$(pixels "${RES#*x}")x24" +extension GLX +extension Composite >/tmp/x.log 2>&1 & sleep 1.5
 # no automatic lock in the middle of the pictures
 kwriteconfig6 --file kscreenlockerrc --group Daemon --key Autolock false
 export -p > /tmp/env.sh
@@ -42,11 +45,12 @@ fi
 
 start_kwin() {
   if [ "$TYPE" = wayland ]; then
-    kwin_wayland --x11-display $SCREEN --width ${RES%x*} --height ${RES#*x} --socket wayland-0 --xwayland --xwayland-display :7 >/tmp/kwin.log 2>&1 &
+    kwin_wayland --scale "$SCALE" --x11-display $SCREEN --width ${RES%x*} --height ${RES#*x} --socket wayland-0 --xwayland --xwayland-display :7 >/tmp/kwin.log 2>&1 &
   else
     kwin_x11 --replace >/tmp/kwin.log 2>&1 &
   fi
   sleep 3
+  if [ "$SCALE" != 1 ]; then kscreen-doctor "output.1.scale.$SCALE"; fi
 }
 start_shell() { plasmashell >/tmp/plasmashell.log 2>&1 & sleep 7; }
 
